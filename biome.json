@@ -6,7 +6,17 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["packages/**", "!**/node_modules", "!**/dist", "!packages/ui/src/styles/tokens.css"]
+    "includes": [
+      "packages/**",
+      "experiments/frontend/**",
+      "!**/.next",
+      "!**/routeTree.gen.ts",
+      "!**/next-env.d.ts",
+      "!**/bench/results",
+      "!**/node_modules",
+      "!**/dist",
+      "!packages/ui/src/styles/tokens.css"
+    ]
   },
   "formatter": {
     "enabled": true,

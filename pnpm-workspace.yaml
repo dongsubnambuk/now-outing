@@ -1,2 +1,4 @@
 packages:
   - "packages/*"
+  # T01 프레임워크 비교 실험(정식 서비스 소스 아님)
+  - "experiments/frontend/*"

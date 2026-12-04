@@ -1,0 +1,28 @@
+{
+  "name": "@now-exp/vite",
+  "version": "0.0.0",
+  "private": true,
+  "description": "T01 후보 A: React + Vite 8 + TanStack Router(SPA). mock 벤치마크",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 4411 --strictPort --host 127.0.0.1",
+    "build": "vite build",
+    "start": "vite preview --port 4401 --strictPort --host 127.0.0.1",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@now-exp/shared": "workspace:*",
+    "@now/ui": "workspace:*",
+    "@tanstack/react-query": "5.108.4",
+    "@tanstack/react-router": "1.170.46",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.0"
+  }
+}

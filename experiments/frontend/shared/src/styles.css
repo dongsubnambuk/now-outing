@@ -1,0 +1,103 @@
+/* T01 실험 화면 배치. 컴포넌트 스타일은 @now/ui */
+body {
+  max-width: var(--now-content-max);
+  margin: 0 auto;
+  min-height: 100dvh;
+}
+.x-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--now-space-3);
+  padding: 0 var(--now-gutter) var(--now-space-10);
+}
+.x-regions,
+.x-list,
+.x-stops {
+  display: flex;
+  flex-direction: column;
+  gap: var(--now-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* PlaceRow의 3차 글자색은 카드(surface) 위에서만 대비 4.5:1을 넘는다(DESIGN.md) */
+.x-list {
+  padding: var(--now-space-2) var(--now-space-4);
+  border-radius: var(--now-radius-card);
+  background: var(--now-color-surface);
+}
+.x-region {
+  display: flex;
+  align-items: center;
+  min-height: var(--now-control-lg);
+  padding: 0 var(--now-space-4);
+  border-radius: var(--now-radius-control);
+  background: var(--now-color-surface);
+  color: var(--now-color-text);
+  font: var(--now-text-body-strong);
+  text-decoration: none;
+}
+.x-search {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font: var(--now-text-label);
+  color: var(--now-color-text-secondary);
+}
+.x-search input {
+  min-height: var(--now-control-md);
+  padding: 0 var(--now-space-4);
+  border: 1px solid var(--now-color-line-strong);
+  border-radius: var(--now-radius-control);
+  background: var(--now-color-surface);
+  color: var(--now-color-text);
+  font: var(--now-text-body);
+}
+.x-map {
+  position: relative;
+  border-radius: var(--now-radius-card);
+  overflow: hidden;
+}
+.x-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.x-map__bg {
+  fill: var(--now-color-surface-sunk);
+}
+.x-pin {
+  fill: var(--now-color-line-strong);
+}
+.x-pin.is-on {
+  fill: var(--now-color-primary);
+}
+.x-map__label {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--now-color-surface);
+  color: var(--now-color-text-secondary);
+  font: var(--now-text-caption);
+}
+.x-count {
+  font: var(--now-text-title2);
+}
+.x-h2 {
+  font: var(--now-text-heading);
+  margin-bottom: var(--now-space-3);
+}
+.x-stops li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--now-space-3) var(--now-space-4);
+  border-radius: var(--now-radius-control);
+  background: var(--now-color-surface);
+}
+.x-stops span {
+  color: var(--now-color-text-secondary);
+  font: var(--now-text-label);
+}
