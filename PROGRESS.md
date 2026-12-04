@@ -10,7 +10,7 @@
 | T01-UI D0 레퍼런스 조사 | DONE 1차 (무료 대체 경로, 30건). 진행/재계산 실제 앱 화면은 NO_EVIDENCE |
 | T01-UI D1 디자인 방향 | DONE. A/B 반려 → C/D 제출 → **승인(2026-12-04)**: C 라이트 + D 스타일 다크 + Pretendard (ADR-019) |
 | D2 디자인 시스템 `packages/ui` | DONE (갤러리 기준). 토큰·컴포넌트·Playwright QA 완료. 실제 기기 미검증. production 화면 미작성 |
-| 프레임워크 실측 비교 (T01) | TODO — 환경 차단 해소, 디자인 승인과 독립 진행 가능 |
+| 프레임워크 실측 비교 (T01) | DONE (mock 벤치마크, 2026-12-04). 기능 14/14 동등. ADR-021 제안: Vite + TanStack Router 유지, **사용자 승인 대기** |
 | API 계약 및 전국 실데이터 검증 | TODO: 인증키/요금/권한 및 샘플링 필요 |
 | 정식 프로젝트 초기화/DB/프론트/백엔드 | TODO |
 | 실제 사용자 검증/공개 배포 | TODO |
@@ -73,6 +73,43 @@
   2. T02/T03 API 계약·전국 데이터 검증
   3. production 화면은 T01 결정 후 시작한다
 - 사용자 결정 필요: Mobbin·Figma 연결 여부(비용)
+
+### 2026-12-04 / T01 프레임워크 비교
+- 요청: "now-outing에 push하고 T01 진행해"
+- push: `dongsubnambuk/now-outing`의 `claude/now-phase0` 브랜치. 원격 초기 커밋(README)을 병합해 main으로 PR을 열 수 있다. main에는 push하지 않았다
+- 변경 파일:
+  - `experiments/frontend/{shared,server,vite,start,next,bench}`(신규)
+  - `pnpm-workspace.yaml`(experiments 추가), `package.json`(루트 스크립트는 packages만, `exp:typecheck` 추가), `biome.json`(experiments 포함), `.gitignore`(.next, .tanstack)
+  - 문서: `docs/03`(T01 실측 결과), `DECISIONS.md`(ADR-003 상태, ADR-021)
+- 버전: 7일 이상 지난 최신 안정판. React 19.3.1, Vite 8.4.0, TanStack Router 1.170.46, Query 5.108.4, Start 1.169.7, Next 16.4.6, zod 4.6.7, Lighthouse 13.6.0
+- 실행 명령과 결과 (실제 실행):
+  - `node experiments/frontend/bench/spec-run.ts`: 세 앱 14/14
+  - `RUNS=5 node measure.ts all`: build, load, lighthouse, filter, realtime, hmr 완료
+    - seo는 1차 실행 때 hmr 단계가 Next 빌드 산출물을 지워 실패했다. 재빌드 후 `node measure.ts seo`로 다시 실행했다
+  - `node complexity.ts`
+  - `pnpm audit`: 취약점 0
+  - `pnpm exp:typecheck`: 통과
+  - `pnpm lint`: 오류 0
+- 측정 중 발견한 문제:
+  - 1차 측정 도중 lint가 세 앱 모두 컴포넌트 안에서 Link 컴포넌트를 만드는 문제를 찾았다(렌더마다 재마운트 가능)
+  - 측정을 중단하고 모듈 수준 컴포넌트와 useMemo로 고쳤다. 수정 뒤 전체를 다시 측정했다. 1차 결과는 버렸다
+- 주요 결과(상세 `docs/03`):
+
+  | 항목 | Vite | Start | Next |
+  |---|---|---|---|
+  | JS gzip | 137.9KB | 153.9KB | 191.0KB |
+  | 필터 p95 (CPU 4x) | 185ms | 185ms | 244ms |
+  | 실시간 p95 | 약 25ms | 약 25ms | 약 25ms |
+  | LCP | 906ms | 2,260ms | 1,413ms |
+  | SSR HTML | 없음 | 있음 | 있음 |
+- 미실행/한계:
+  - 실제 기기와 망, INP(RUM)
+  - 지도 SDK 2차 실험(T02 이후)
+  - Supabase Realtime 실연동
+  - PWA
+  - Start 실제 배포 어댑터
+- 사용자 승인 필요: ADR-021(Vite 유지, Start는 SEO 확장 경로, Next 제외). 승인 전에는 T04(정식 저장소·CI)를 시작하지 않는다
+- 다음 작업: T02 API 제공처 계약 확인, T03 전국 데이터 샘플링(인증키 필요 시 BLOCKED)
 
 ## 작업 기록 템플릿
 

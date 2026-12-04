@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-04T12:45:29.705Z",
+ "out": {
+  "vite": {
+   "shellFiles": 3,
+   "shellNonEmptyLines": 138,
+   "files": [
+    "index.html",
+    "src/main.tsx",
+    "vite.config.ts"
+   ],
+   "directDeps": 6,
+   "directDevDeps": 5,
+   "prodPackagesTransitive": 21
+  },
+  "start": {
+   "shellFiles": 8,
+   "shellNonEmptyLines": 124,
+   "files": [
+    "src/app.css",
+    "src/router.tsx",
+    "src/routes/__root.tsx",
+    "src/routes/c.$id.tsx",
+    "src/routes/index.tsx",
+    "src/routes/j.$token.tsx",
+    "src/routes/r.$region.tsx",
+    "vite.config.ts"
+   ],
+   "directDeps": 8,
+   "directDevDeps": 6,
+   "prodPackagesTransitive": 143
+  },
+  "next": {
+   "shellFiles": 9,
+   "shellNonEmptyLines": 126,
+   "files": [
+    "app/c/[id]/page.tsx",
+    "app/j/[token]/page.tsx",
+    "app/layout.tsx",
+    "app/page.tsx",
+    "app/providers.tsx",
+    "app/r/[region]/page.tsx",
+    "app/server-api.ts",
+    "app/views.tsx",
+    "next.config.ts"
+   ],
+   "directDeps": 6,
+   "directDevDeps": 4,
+   "prodPackagesTransitive": 65
+  }
+ }
+}

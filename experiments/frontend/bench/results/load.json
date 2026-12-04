@@ -1,0 +1,3139 @@
+{
+ "env": {
+  "date": "2026-12-04T12:27:28.344Z",
+  "node": "v22.23.5",
+  "cpus": 4,
+  "runs": 5,
+  "note": "클라우드 컨테이너(공유 CPU). 절대값보다 같은 조건의 상대 비교로 본다. mock API 지연 100ms"
+ },
+ "summary": {
+  "vite": {
+   "/": {
+    "requests": 10,
+    "jsFiles": 1,
+    "jsRaw": 445639,
+    "jsGzip": 137864,
+    "jsBrotli": 119250,
+    "htmlRaw": 421,
+    "totalRaw": 710854,
+    "totalGzip": 343080,
+    "idleExtraRequests": 0,
+    "idleExtraRaw": 0
+   },
+   "/r/seoul": {
+    "requests": 9,
+    "jsFiles": 1,
+    "jsRaw": 445639,
+    "jsGzip": 137864,
+    "jsBrotli": 119250,
+    "htmlRaw": 421,
+    "totalRaw": 683890,
+    "totalGzip": 316088,
+    "idleExtraRequests": 0,
+    "idleExtraRaw": 0
+   }
+  },
+  "start": {
+   "/": {
+    "requests": 11,
+    "jsFiles": 2,
+    "jsRaw": 495194,
+    "jsGzip": 153810,
+    "jsBrotli": 132837,
+    "htmlRaw": 5859,
+    "totalRaw": 765847,
+    "totalGzip": 361465,
+    "idleExtraRequests": 0,
+    "idleExtraRaw": 0
+   },
+   "/r/seoul": {
+    "requests": 10,
+    "jsFiles": 2,
+    "jsRaw": 495372,
+    "jsGzip": 153929,
+    "jsBrotli": 132937,
+    "htmlRaw": 292779,
+    "totalRaw": 1025981,
+    "totalGzip": 358436,
+    "idleExtraRequests": 0,
+    "idleExtraRaw": 0
+   }
+  },
+  "next": {
+   "/": {
+    "requests": 27,
+    "jsFiles": 10,
+    "jsRaw": 639786,
+    "jsGzip": 190963,
+    "jsBrotli": 164803,
+    "htmlRaw": 8260,
+    "totalRaw": 918666,
+    "totalGzip": 402249,
+    "idleExtraRequests": 0,
+    "idleExtraRaw": 0
+   },
+   "/r/seoul": {
+    "requests": 20,
+    "jsFiles": 10,
+    "jsRaw": 639786,
+    "jsGzip": 190963,
+    "jsBrotli": 164803,
+    "htmlRaw": 311385,
+    "totalRaw": 1190860,
+    "totalGzip": 395116,
+    "idleExtraRequests": 0,
+    "idleExtraRaw": 0
+   }
+  }
+ },
+ "raw": {
+  "vite": {
+   "/": [
+    {
+     "requests": 10,
+     "jsFiles": 1,
+     "jsRaw": 445639,
+     "jsGzip": 137864,
+     "jsBrotli": 119250,
+     "htmlRaw": 421,
+     "totalRaw": 710854,
+     "totalGzip": 343080,
+     "idleExtraRequests": 0,
+     "idleExtraRaw": 0,
+     "files": [
+      {
+       "url": "/",
+       "type": "document",
+       "bytes": 421,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/index-CbYD7oiI.css",
+       "type": "stylesheet",
+       "bytes": 81098,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/index-nFZaI731.js",
+       "type": "script",
+       "bytes": 445639,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.91-Csm0YNoH.woff2",
+       "type": "font",
+       "bytes": 37996,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.89-DOzqWPpX.woff2",
+       "type": "font",
+       "bytes": 21864,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.88-CqX6JSgh.woff2",
+       "type": "font",
+       "bytes": 25640,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.90-BF7RiZjm.woff2",
+       "type": "font",
+       "bytes": 20852,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.87-Lzui2vbK.woff2",
+       "type": "font",
+       "bytes": 24664,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.86-XG7lTN_6.woff2",
+       "type": "font",
+       "bytes": 25716,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.83-DF-zBLLe.woff2",
+       "type": "font",
+       "bytes": 26964,
+       "phase": "load"
+      }
+     ]
+    },
+    {
+     "requests": 10,
+     "jsFiles": 1,
+     "jsRaw": 445639,
+     "jsGzip": 137864,
+     "jsBrotli": 119250,
+     "htmlRaw": 421,
+     "totalRaw": 710854,
+     "totalGzip": 343080,
+     "idleExtraRequests": 0,
+     "idleExtraRaw": 0,
+     "files": [
+      {
+       "url": "/",
+       "type": "document",
+       "bytes": 421,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/index-CbYD7oiI.css",
+       "type": "stylesheet",
+       "bytes": 81098,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/index-nFZaI731.js",
+       "type": "script",
+       "bytes": 445639,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.91-Csm0YNoH.woff2",
+       "type": "font",
+       "bytes": 37996,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.90-BF7RiZjm.woff2",
+       "type": "font",
+       "bytes": 20852,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.89-DOzqWPpX.woff2",
+       "type": "font",
+       "bytes": 21864,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.88-CqX6JSgh.woff2",
+       "type": "font",
+       "bytes": 25640,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.86-XG7lTN_6.woff2",
+       "type": "font",
+       "bytes": 25716,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.87-Lzui2vbK.woff2",
+       "type": "font",
+       "bytes": 24664,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.83-DF-zBLLe.woff2",
+       "type": "font",
+       "bytes": 26964,
+       "phase": "load"
+      }
+     ]
+    },
+    {
+     "requests": 10,
+     "jsFiles": 1,
+     "jsRaw": 445639,
+     "jsGzip": 137864,
+     "jsBrotli": 119250,
+     "htmlRaw": 421,
+     "totalRaw": 710854,
+     "totalGzip": 343080,
+     "idleExtraRequests": 0,
+     "idleExtraRaw": 0,
+     "files": [
+      {
+       "url": "/",
+       "type": "document",
+       "bytes": 421,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/index-CbYD7oiI.css",
+       "type": "stylesheet",
+       "bytes": 81098,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/index-nFZaI731.js",
+       "type": "script",
+       "bytes": 445639,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.90-BF7RiZjm.woff2",
+       "type": "font",
+       "bytes": 20852,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.89-DOzqWPpX.woff2",
+       "type": "font",
+       "bytes": 21864,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.88-CqX6JSgh.woff2",
+       "type": "font",
+       "bytes": 25640,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.91-Csm0YNoH.woff2",
+       "type": "font",
+       "bytes": 37996,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.87-Lzui2vbK.woff2",
+       "type": "font",
+       "bytes": 24664,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.86-XG7lTN_6.woff2",
+       "type": "font",
+       "bytes": 25716,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.83-DF-zBLLe.woff2",
+       "type": "font",
+       "bytes": 26964,
+       "phase": "load"
+      }
+     ]
+    },
+    {
+     "requests": 10,
+     "jsFiles": 1,
+     "jsRaw": 445639,
+     "jsGzip": 137864,
+     "jsBrotli": 119250,
+     "htmlRaw": 421,
+     "totalRaw": 710854,
+     "totalGzip": 343080,
+     "idleExtraRequests": 0,
+     "idleExtraRaw": 0,
+     "files": [
+      {
+       "url": "/",
+       "type": "document",
+       "bytes": 421,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/index-CbYD7oiI.css",
+       "type": "stylesheet",
+       "bytes": 81098,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/index-nFZaI731.js",
+       "type": "script",
+       "bytes": 445639,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.90-BF7RiZjm.woff2",
+       "type": "font",
+       "bytes": 20852,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.91-Csm0YNoH.woff2",
+       "type": "font",
+       "bytes": 37996,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.89-DOzqWPpX.woff2",
+       "type": "font",
+       "bytes": 21864,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.88-CqX6JSgh.woff2",
+       "type": "font",
+       "bytes": 25640,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.87-Lzui2vbK.woff2",
+       "type": "font",
+       "bytes": 24664,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.83-DF-zBLLe.woff2",
+       "type": "font",
+       "bytes": 26964,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.86-XG7lTN_6.woff2",
+       "type": "font",
+       "bytes": 25716,
+       "phase": "load"
+      }
+     ]
+    },
+    {
+     "requests": 10,
+     "jsFiles": 1,
+     "jsRaw": 445639,
+     "jsGzip": 137864,
+     "jsBrotli": 119250,
+     "htmlRaw": 421,
+     "totalRaw": 710854,
+     "totalGzip": 343080,
+     "idleExtraRequests": 0,
+     "idleExtraRaw": 0,
+     "files": [
+      {
+       "url": "/",
+       "type": "document",
+       "bytes": 421,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/index-CbYD7oiI.css",
+       "type": "stylesheet",
+       "bytes": 81098,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/index-nFZaI731.js",
+       "type": "script",
+       "bytes": 445639,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.91-Csm0YNoH.woff2",
+       "type": "font",
+       "bytes": 37996,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.90-BF7RiZjm.woff2",
+       "type": "font",
+       "bytes": 20852,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.89-DOzqWPpX.woff2",
+       "type": "font",
+       "bytes": 21864,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.88-CqX6JSgh.woff2",
+       "type": "font",
+       "bytes": 25640,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.83-DF-zBLLe.woff2",
+       "type": "font",
+       "bytes": 26964,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.87-Lzui2vbK.woff2",
+       "type": "font",
+       "bytes": 24664,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.86-XG7lTN_6.woff2",
+       "type": "font",
+       "bytes": 25716,
+       "phase": "load"
+      }
+     ]
+    }
+   ],
+   "/r/seoul": [
+    {
+     "requests": 9,
+     "jsFiles": 1,
+     "jsRaw": 445639,
+     "jsGzip": 137864,
+     "jsBrotli": 119250,
+     "htmlRaw": 421,
+     "totalRaw": 683890,
+     "totalGzip": 316088,
+     "idleExtraRequests": 0,
+     "idleExtraRaw": 0,
+     "files": [
+      {
+       "url": "/r/seoul",
+       "type": "document",
+       "bytes": 421,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/index-CbYD7oiI.css",
+       "type": "stylesheet",
+       "bytes": 81098,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/index-nFZaI731.js",
+       "type": "script",
+       "bytes": 445639,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.91-Csm0YNoH.woff2",
+       "type": "font",
+       "bytes": 37996,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.88-CqX6JSgh.woff2",
+       "type": "font",
+       "bytes": 25640,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.89-DOzqWPpX.woff2",
+       "type": "font",
+       "bytes": 21864,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.86-XG7lTN_6.woff2",
+       "type": "font",
+       "bytes": 25716,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.87-Lzui2vbK.woff2",
+       "type": "font",
+       "bytes": 24664,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.90-BF7RiZjm.woff2",
+       "type": "font",
+       "bytes": 20852,
+       "phase": "load"
+      }
+     ]
+    },
+    {
+     "requests": 9,
+     "jsFiles": 1,
+     "jsRaw": 445639,
+     "jsGzip": 137864,
+     "jsBrotli": 119250,
+     "htmlRaw": 421,
+     "totalRaw": 683890,
+     "totalGzip": 316088,
+     "idleExtraRequests": 0,
+     "idleExtraRaw": 0,
+     "files": [
+      {
+       "url": "/r/seoul",
+       "type": "document",
+       "bytes": 421,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/index-CbYD7oiI.css",
+       "type": "stylesheet",
+       "bytes": 81098,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/index-nFZaI731.js",
+       "type": "script",
+       "bytes": 445639,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.91-Csm0YNoH.woff2",
+       "type": "font",
+       "bytes": 37996,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.89-DOzqWPpX.woff2",
+       "type": "font",
+       "bytes": 21864,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.90-BF7RiZjm.woff2",
+       "type": "font",
+       "bytes": 20852,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.88-CqX6JSgh.woff2",
+       "type": "font",
+       "bytes": 25640,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.87-Lzui2vbK.woff2",
+       "type": "font",
+       "bytes": 24664,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.86-XG7lTN_6.woff2",
+       "type": "font",
+       "bytes": 25716,
+       "phase": "load"
+      }
+     ]
+    },
+    {
+     "requests": 9,
+     "jsFiles": 1,
+     "jsRaw": 445639,
+     "jsGzip": 137864,
+     "jsBrotli": 119250,
+     "htmlRaw": 421,
+     "totalRaw": 683890,
+     "totalGzip": 316088,
+     "idleExtraRequests": 0,
+     "idleExtraRaw": 0,
+     "files": [
+      {
+       "url": "/r/seoul",
+       "type": "document",
+       "bytes": 421,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/index-CbYD7oiI.css",
+       "type": "stylesheet",
+       "bytes": 81098,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/index-nFZaI731.js",
+       "type": "script",
+       "bytes": 445639,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.91-Csm0YNoH.woff2",
+       "type": "font",
+       "bytes": 37996,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.90-BF7RiZjm.woff2",
+       "type": "font",
+       "bytes": 20852,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.88-CqX6JSgh.woff2",
+       "type": "font",
+       "bytes": 25640,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.87-Lzui2vbK.woff2",
+       "type": "font",
+       "bytes": 24664,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.86-XG7lTN_6.woff2",
+       "type": "font",
+       "bytes": 25716,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.89-DOzqWPpX.woff2",
+       "type": "font",
+       "bytes": 21864,
+       "phase": "load"
+      }
+     ]
+    },
+    {
+     "requests": 9,
+     "jsFiles": 1,
+     "jsRaw": 445639,
+     "jsGzip": 137864,
+     "jsBrotli": 119250,
+     "htmlRaw": 421,
+     "totalRaw": 683890,
+     "totalGzip": 316088,
+     "idleExtraRequests": 0,
+     "idleExtraRaw": 0,
+     "files": [
+      {
+       "url": "/r/seoul",
+       "type": "document",
+       "bytes": 421,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/index-CbYD7oiI.css",
+       "type": "stylesheet",
+       "bytes": 81098,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/index-nFZaI731.js",
+       "type": "script",
+       "bytes": 445639,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.91-Csm0YNoH.woff2",
+       "type": "font",
+       "bytes": 37996,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.90-BF7RiZjm.woff2",
+       "type": "font",
+       "bytes": 20852,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.89-DOzqWPpX.woff2",
+       "type": "font",
+       "bytes": 21864,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.88-CqX6JSgh.woff2",
+       "type": "font",
+       "bytes": 25640,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.86-XG7lTN_6.woff2",
+       "type": "font",
+       "bytes": 25716,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.87-Lzui2vbK.woff2",
+       "type": "font",
+       "bytes": 24664,
+       "phase": "load"
+      }
+     ]
+    },
+    {
+     "requests": 9,
+     "jsFiles": 1,
+     "jsRaw": 445639,
+     "jsGzip": 137864,
+     "jsBrotli": 119250,
+     "htmlRaw": 421,
+     "totalRaw": 683890,
+     "totalGzip": 316088,
+     "idleExtraRequests": 0,
+     "idleExtraRaw": 0,
+     "files": [
+      {
+       "url": "/r/seoul",
+       "type": "document",
+       "bytes": 421,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/index-CbYD7oiI.css",
+       "type": "stylesheet",
+       "bytes": 81098,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/index-nFZaI731.js",
+       "type": "script",
+       "bytes": 445639,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.91-Csm0YNoH.woff2",
+       "type": "font",
+       "bytes": 37996,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.90-BF7RiZjm.woff2",
+       "type": "font",
+       "bytes": 20852,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.89-DOzqWPpX.woff2",
+       "type": "font",
+       "bytes": 21864,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.88-CqX6JSgh.woff2",
+       "type": "font",
+       "bytes": 25640,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.87-Lzui2vbK.woff2",
+       "type": "font",
+       "bytes": 24664,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.86-XG7lTN_6.woff2",
+       "type": "font",
+       "bytes": 25716,
+       "phase": "load"
+      }
+     ]
+    }
+   ]
+  },
+  "start": {
+   "/": [
+    {
+     "requests": 11,
+     "jsFiles": 2,
+     "jsRaw": 495194,
+     "jsGzip": 153810,
+     "jsBrotli": 132837,
+     "htmlRaw": 5859,
+     "totalRaw": 765847,
+     "totalGzip": 361465,
+     "idleExtraRequests": 0,
+     "idleExtraRaw": 0,
+     "files": [
+      {
+       "url": "/",
+       "type": "document",
+       "bytes": 5859,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/app-CbYD7oiI.css",
+       "type": "stylesheet",
+       "bytes": 81098,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/routes-Przo8cGT.js",
+       "type": "script",
+       "bytes": 71,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/index-BX2yRKze.js",
+       "type": "script",
+       "bytes": 495123,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.91-Csm0YNoH.woff2",
+       "type": "font",
+       "bytes": 37996,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.90-BF7RiZjm.woff2",
+       "type": "font",
+       "bytes": 20852,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.89-DOzqWPpX.woff2",
+       "type": "font",
+       "bytes": 21864,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.88-CqX6JSgh.woff2",
+       "type": "font",
+       "bytes": 25640,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.87-Lzui2vbK.woff2",
+       "type": "font",
+       "bytes": 24664,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.86-XG7lTN_6.woff2",
+       "type": "font",
+       "bytes": 25716,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.83-DF-zBLLe.woff2",
+       "type": "font",
+       "bytes": 26964,
+       "phase": "load"
+      }
+     ]
+    },
+    {
+     "requests": 11,
+     "jsFiles": 2,
+     "jsRaw": 495194,
+     "jsGzip": 153810,
+     "jsBrotli": 132837,
+     "htmlRaw": 5859,
+     "totalRaw": 765847,
+     "totalGzip": 361467,
+     "idleExtraRequests": 0,
+     "idleExtraRaw": 0,
+     "files": [
+      {
+       "url": "/",
+       "type": "document",
+       "bytes": 5859,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/routes-Przo8cGT.js",
+       "type": "script",
+       "bytes": 71,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/app-CbYD7oiI.css",
+       "type": "stylesheet",
+       "bytes": 81098,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.91-Csm0YNoH.woff2",
+       "type": "font",
+       "bytes": 37996,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/index-BX2yRKze.js",
+       "type": "script",
+       "bytes": 495123,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.90-BF7RiZjm.woff2",
+       "type": "font",
+       "bytes": 20852,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.89-DOzqWPpX.woff2",
+       "type": "font",
+       "bytes": 21864,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.88-CqX6JSgh.woff2",
+       "type": "font",
+       "bytes": 25640,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.87-Lzui2vbK.woff2",
+       "type": "font",
+       "bytes": 24664,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.86-XG7lTN_6.woff2",
+       "type": "font",
+       "bytes": 25716,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.83-DF-zBLLe.woff2",
+       "type": "font",
+       "bytes": 26964,
+       "phase": "load"
+      }
+     ]
+    },
+    {
+     "requests": 11,
+     "jsFiles": 2,
+     "jsRaw": 495194,
+     "jsGzip": 153810,
+     "jsBrotli": 132837,
+     "htmlRaw": 5859,
+     "totalRaw": 765847,
+     "totalGzip": 361469,
+     "idleExtraRequests": 0,
+     "idleExtraRaw": 0,
+     "files": [
+      {
+       "url": "/",
+       "type": "document",
+       "bytes": 5859,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/routes-Przo8cGT.js",
+       "type": "script",
+       "bytes": 71,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/app-CbYD7oiI.css",
+       "type": "stylesheet",
+       "bytes": 81098,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.91-Csm0YNoH.woff2",
+       "type": "font",
+       "bytes": 37996,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/index-BX2yRKze.js",
+       "type": "script",
+       "bytes": 495123,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.88-CqX6JSgh.woff2",
+       "type": "font",
+       "bytes": 25640,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.90-BF7RiZjm.woff2",
+       "type": "font",
+       "bytes": 20852,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.89-DOzqWPpX.woff2",
+       "type": "font",
+       "bytes": 21864,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.87-Lzui2vbK.woff2",
+       "type": "font",
+       "bytes": 24664,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.86-XG7lTN_6.woff2",
+       "type": "font",
+       "bytes": 25716,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.83-DF-zBLLe.woff2",
+       "type": "font",
+       "bytes": 26964,
+       "phase": "load"
+      }
+     ]
+    },
+    {
+     "requests": 11,
+     "jsFiles": 2,
+     "jsRaw": 495194,
+     "jsGzip": 153810,
+     "jsBrotli": 132837,
+     "htmlRaw": 5859,
+     "totalRaw": 765847,
+     "totalGzip": 361464,
+     "idleExtraRequests": 0,
+     "idleExtraRaw": 0,
+     "files": [
+      {
+       "url": "/",
+       "type": "document",
+       "bytes": 5859,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/routes-Przo8cGT.js",
+       "type": "script",
+       "bytes": 71,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/app-CbYD7oiI.css",
+       "type": "stylesheet",
+       "bytes": 81098,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/index-BX2yRKze.js",
+       "type": "script",
+       "bytes": 495123,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.91-Csm0YNoH.woff2",
+       "type": "font",
+       "bytes": 37996,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.90-BF7RiZjm.woff2",
+       "type": "font",
+       "bytes": 20852,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.89-DOzqWPpX.woff2",
+       "type": "font",
+       "bytes": 21864,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.86-XG7lTN_6.woff2",
+       "type": "font",
+       "bytes": 25716,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.87-Lzui2vbK.woff2",
+       "type": "font",
+       "bytes": 24664,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.88-CqX6JSgh.woff2",
+       "type": "font",
+       "bytes": 25640,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.83-DF-zBLLe.woff2",
+       "type": "font",
+       "bytes": 26964,
+       "phase": "load"
+      }
+     ]
+    },
+    {
+     "requests": 11,
+     "jsFiles": 2,
+     "jsRaw": 495194,
+     "jsGzip": 153810,
+     "jsBrotli": 132837,
+     "htmlRaw": 5859,
+     "totalRaw": 765847,
+     "totalGzip": 361465,
+     "idleExtraRequests": 0,
+     "idleExtraRaw": 0,
+     "files": [
+      {
+       "url": "/",
+       "type": "document",
+       "bytes": 5859,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/routes-Przo8cGT.js",
+       "type": "script",
+       "bytes": 71,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/app-CbYD7oiI.css",
+       "type": "stylesheet",
+       "bytes": 81098,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/index-BX2yRKze.js",
+       "type": "script",
+       "bytes": 495123,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.90-BF7RiZjm.woff2",
+       "type": "font",
+       "bytes": 20852,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.91-Csm0YNoH.woff2",
+       "type": "font",
+       "bytes": 37996,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.88-CqX6JSgh.woff2",
+       "type": "font",
+       "bytes": 25640,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.89-DOzqWPpX.woff2",
+       "type": "font",
+       "bytes": 21864,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.87-Lzui2vbK.woff2",
+       "type": "font",
+       "bytes": 24664,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.86-XG7lTN_6.woff2",
+       "type": "font",
+       "bytes": 25716,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.83-DF-zBLLe.woff2",
+       "type": "font",
+       "bytes": 26964,
+       "phase": "load"
+      }
+     ]
+    }
+   ],
+   "/r/seoul": [
+    {
+     "requests": 10,
+     "jsFiles": 2,
+     "jsRaw": 495372,
+     "jsGzip": 153929,
+     "jsBrotli": 132937,
+     "htmlRaw": 292779,
+     "totalRaw": 1025981,
+     "totalGzip": 358436,
+     "idleExtraRequests": 0,
+     "idleExtraRaw": 0,
+     "files": [
+      {
+       "url": "/r/seoul",
+       "type": "document",
+       "bytes": 292779,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/app-CbYD7oiI.css",
+       "type": "stylesheet",
+       "bytes": 81098,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/r._region-BXcKfsET.js",
+       "type": "script",
+       "bytes": 249,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.90-BF7RiZjm.woff2",
+       "type": "font",
+       "bytes": 20852,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.91-Csm0YNoH.woff2",
+       "type": "font",
+       "bytes": 37996,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/index-BX2yRKze.js",
+       "type": "script",
+       "bytes": 495123,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.89-DOzqWPpX.woff2",
+       "type": "font",
+       "bytes": 21864,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.86-XG7lTN_6.woff2",
+       "type": "font",
+       "bytes": 25716,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.87-Lzui2vbK.woff2",
+       "type": "font",
+       "bytes": 24664,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.88-CqX6JSgh.woff2",
+       "type": "font",
+       "bytes": 25640,
+       "phase": "load"
+      }
+     ]
+    },
+    {
+     "requests": 10,
+     "jsFiles": 2,
+     "jsRaw": 495372,
+     "jsGzip": 153929,
+     "jsBrotli": 132937,
+     "htmlRaw": 292779,
+     "totalRaw": 1025981,
+     "totalGzip": 358437,
+     "idleExtraRequests": 0,
+     "idleExtraRaw": 0,
+     "files": [
+      {
+       "url": "/r/seoul",
+       "type": "document",
+       "bytes": 292779,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/r._region-BXcKfsET.js",
+       "type": "script",
+       "bytes": 249,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/app-CbYD7oiI.css",
+       "type": "stylesheet",
+       "bytes": 81098,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.90-BF7RiZjm.woff2",
+       "type": "font",
+       "bytes": 20852,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.91-Csm0YNoH.woff2",
+       "type": "font",
+       "bytes": 37996,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/index-BX2yRKze.js",
+       "type": "script",
+       "bytes": 495123,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.88-CqX6JSgh.woff2",
+       "type": "font",
+       "bytes": 25640,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.89-DOzqWPpX.woff2",
+       "type": "font",
+       "bytes": 21864,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.86-XG7lTN_6.woff2",
+       "type": "font",
+       "bytes": 25716,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.87-Lzui2vbK.woff2",
+       "type": "font",
+       "bytes": 24664,
+       "phase": "load"
+      }
+     ]
+    },
+    {
+     "requests": 10,
+     "jsFiles": 2,
+     "jsRaw": 495372,
+     "jsGzip": 153929,
+     "jsBrotli": 132937,
+     "htmlRaw": 292779,
+     "totalRaw": 1025981,
+     "totalGzip": 358435,
+     "idleExtraRequests": 0,
+     "idleExtraRaw": 0,
+     "files": [
+      {
+       "url": "/r/seoul",
+       "type": "document",
+       "bytes": 292779,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/app-CbYD7oiI.css",
+       "type": "stylesheet",
+       "bytes": 81098,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/r._region-BXcKfsET.js",
+       "type": "script",
+       "bytes": 249,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/index-BX2yRKze.js",
+       "type": "script",
+       "bytes": 495123,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.90-BF7RiZjm.woff2",
+       "type": "font",
+       "bytes": 20852,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.89-DOzqWPpX.woff2",
+       "type": "font",
+       "bytes": 21864,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.91-Csm0YNoH.woff2",
+       "type": "font",
+       "bytes": 37996,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.88-CqX6JSgh.woff2",
+       "type": "font",
+       "bytes": 25640,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.86-XG7lTN_6.woff2",
+       "type": "font",
+       "bytes": 25716,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.87-Lzui2vbK.woff2",
+       "type": "font",
+       "bytes": 24664,
+       "phase": "load"
+      }
+     ]
+    },
+    {
+     "requests": 10,
+     "jsFiles": 2,
+     "jsRaw": 495372,
+     "jsGzip": 153929,
+     "jsBrotli": 132937,
+     "htmlRaw": 292779,
+     "totalRaw": 1025981,
+     "totalGzip": 358435,
+     "idleExtraRequests": 0,
+     "idleExtraRaw": 0,
+     "files": [
+      {
+       "url": "/r/seoul",
+       "type": "document",
+       "bytes": 292779,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/app-CbYD7oiI.css",
+       "type": "stylesheet",
+       "bytes": 81098,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/r._region-BXcKfsET.js",
+       "type": "script",
+       "bytes": 249,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/index-BX2yRKze.js",
+       "type": "script",
+       "bytes": 495123,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.90-BF7RiZjm.woff2",
+       "type": "font",
+       "bytes": 20852,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.89-DOzqWPpX.woff2",
+       "type": "font",
+       "bytes": 21864,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.91-Csm0YNoH.woff2",
+       "type": "font",
+       "bytes": 37996,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.88-CqX6JSgh.woff2",
+       "type": "font",
+       "bytes": 25640,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.86-XG7lTN_6.woff2",
+       "type": "font",
+       "bytes": 25716,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.87-Lzui2vbK.woff2",
+       "type": "font",
+       "bytes": 24664,
+       "phase": "load"
+      }
+     ]
+    },
+    {
+     "requests": 10,
+     "jsFiles": 2,
+     "jsRaw": 495372,
+     "jsGzip": 153929,
+     "jsBrotli": 132937,
+     "htmlRaw": 292779,
+     "totalRaw": 1025981,
+     "totalGzip": 358436,
+     "idleExtraRequests": 0,
+     "idleExtraRaw": 0,
+     "files": [
+      {
+       "url": "/r/seoul",
+       "type": "document",
+       "bytes": 292779,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/app-CbYD7oiI.css",
+       "type": "stylesheet",
+       "bytes": 81098,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/r._region-BXcKfsET.js",
+       "type": "script",
+       "bytes": 249,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.90-BF7RiZjm.woff2",
+       "type": "font",
+       "bytes": 20852,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.91-Csm0YNoH.woff2",
+       "type": "font",
+       "bytes": 37996,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.89-DOzqWPpX.woff2",
+       "type": "font",
+       "bytes": 21864,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.87-Lzui2vbK.woff2",
+       "type": "font",
+       "bytes": 24664,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.88-CqX6JSgh.woff2",
+       "type": "font",
+       "bytes": 25640,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/PretendardVariable.subset.86-XG7lTN_6.woff2",
+       "type": "font",
+       "bytes": 25716,
+       "phase": "load"
+      },
+      {
+       "url": "/assets/index-BX2yRKze.js",
+       "type": "script",
+       "bytes": 495123,
+       "phase": "load"
+      }
+     ]
+    }
+   ]
+  },
+  "next": {
+   "/": [
+    {
+     "requests": 27,
+     "jsFiles": 10,
+     "jsRaw": 639786,
+     "jsGzip": 190963,
+     "jsBrotli": 164803,
+     "htmlRaw": 8260,
+     "totalRaw": 918666,
+     "totalGzip": 402249,
+     "idleExtraRequests": 0,
+     "idleExtraRaw": 0,
+     "files": [
+      {
+       "url": "/",
+       "type": "document",
+       "bytes": 8260,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/0wav7ew3g5g83.css",
+       "type": "stylesheet",
+       "bytes": 81628,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/241raa9l-xf7w.js",
+       "type": "script",
+       "bytes": 5363,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/43_-3vlzycbng.js",
+       "type": "script",
+       "bytes": 34643,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+       "type": "script",
+       "bytes": 9974,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/2ar_opll1ovco.js",
+       "type": "script",
+       "bytes": 164041,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/24j2io-j289sz.js",
+       "type": "script",
+       "bytes": 13989,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/3dqabr22-xq19.js",
+       "type": "script",
+       "bytes": 15354,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/3med85jlbljsc.js",
+       "type": "script",
+       "bytes": 19660,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/2obsm-w5fo1he.js",
+       "type": "script",
+       "bytes": 2050,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/1hdir59va0x6-.js",
+       "type": "script",
+       "bytes": 229282,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/0zvzir40nn44u.js",
+       "type": "script",
+       "bytes": 145430,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.90.1kt2p7gqo-ty1.woff2",
+       "type": "font",
+       "bytes": 20852,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.89.1epab-vcunkfo.woff2",
+       "type": "font",
+       "bytes": 21864,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.91.130hqdrq941zw.woff2",
+       "type": "font",
+       "bytes": 37996,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.87.1_fd8he4pz2ym.woff2",
+       "type": "font",
+       "bytes": 24664,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.88.1yj5itwobcnml.woff2",
+       "type": "font",
+       "bytes": 25640,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.86.0os6bexur6-au.woff2",
+       "type": "font",
+       "bytes": 25716,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.83.2pkzd_vg0x177.woff2",
+       "type": "font",
+       "bytes": 26964,
+       "phase": "load"
+      },
+      {
+       "url": "/r/seoul?_rsc=5CB68i4pnAekjehf",
+       "type": "fetch",
+       "bytes": 298,
+       "phase": "load"
+      },
+      {
+       "url": "/r/busan?_rsc=5CB68i4pnAekjehf",
+       "type": "fetch",
+       "bytes": 298,
+       "phase": "load"
+      },
+      {
+       "url": "/r/jeju?_rsc=5CB68i4pnAekjehf",
+       "type": "fetch",
+       "bytes": 297,
+       "phase": "load"
+      },
+      {
+       "url": "/j/demo-0001?_rsc=5CB68i4pnAekjehf",
+       "type": "fetch",
+       "bytes": 301,
+       "phase": "load"
+      },
+      {
+       "url": "/r/seoul?_rsc=tXyZJ52UQVBCVsD3",
+       "type": "fetch",
+       "bytes": 1025,
+       "phase": "load"
+      },
+      {
+       "url": "/r/busan?_rsc=tXyZJ52UQVBCVsD3",
+       "type": "fetch",
+       "bytes": 1025,
+       "phase": "load"
+      },
+      {
+       "url": "/r/jeju?_rsc=tXyZJ52UQVBCVsD3",
+       "type": "fetch",
+       "bytes": 1024,
+       "phase": "load"
+      },
+      {
+       "url": "/j/demo-0001?_rsc=tXyZJ52UQVBCVsD3",
+       "type": "fetch",
+       "bytes": 1028,
+       "phase": "load"
+      }
+     ]
+    },
+    {
+     "requests": 27,
+     "jsFiles": 10,
+     "jsRaw": 639786,
+     "jsGzip": 190963,
+     "jsBrotli": 164803,
+     "htmlRaw": 8260,
+     "totalRaw": 918666,
+     "totalGzip": 402250,
+     "idleExtraRequests": 0,
+     "idleExtraRaw": 0,
+     "files": [
+      {
+       "url": "/",
+       "type": "document",
+       "bytes": 8260,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/0wav7ew3g5g83.css",
+       "type": "stylesheet",
+       "bytes": 81628,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/43_-3vlzycbng.js",
+       "type": "script",
+       "bytes": 34643,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/241raa9l-xf7w.js",
+       "type": "script",
+       "bytes": 5363,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+       "type": "script",
+       "bytes": 9974,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/24j2io-j289sz.js",
+       "type": "script",
+       "bytes": 13989,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/2obsm-w5fo1he.js",
+       "type": "script",
+       "bytes": 2050,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/3dqabr22-xq19.js",
+       "type": "script",
+       "bytes": 15354,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/3med85jlbljsc.js",
+       "type": "script",
+       "bytes": 19660,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/2ar_opll1ovco.js",
+       "type": "script",
+       "bytes": 164041,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/1hdir59va0x6-.js",
+       "type": "script",
+       "bytes": 229282,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/0zvzir40nn44u.js",
+       "type": "script",
+       "bytes": 145430,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.91.130hqdrq941zw.woff2",
+       "type": "font",
+       "bytes": 37996,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.90.1kt2p7gqo-ty1.woff2",
+       "type": "font",
+       "bytes": 20852,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.89.1epab-vcunkfo.woff2",
+       "type": "font",
+       "bytes": 21864,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.88.1yj5itwobcnml.woff2",
+       "type": "font",
+       "bytes": 25640,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.87.1_fd8he4pz2ym.woff2",
+       "type": "font",
+       "bytes": 24664,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.86.0os6bexur6-au.woff2",
+       "type": "font",
+       "bytes": 25716,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.83.2pkzd_vg0x177.woff2",
+       "type": "font",
+       "bytes": 26964,
+       "phase": "load"
+      },
+      {
+       "url": "/r/seoul?_rsc=5CB68i4pnAekjehf",
+       "type": "fetch",
+       "bytes": 298,
+       "phase": "load"
+      },
+      {
+       "url": "/r/busan?_rsc=5CB68i4pnAekjehf",
+       "type": "fetch",
+       "bytes": 298,
+       "phase": "load"
+      },
+      {
+       "url": "/r/jeju?_rsc=5CB68i4pnAekjehf",
+       "type": "fetch",
+       "bytes": 297,
+       "phase": "load"
+      },
+      {
+       "url": "/j/demo-0001?_rsc=5CB68i4pnAekjehf",
+       "type": "fetch",
+       "bytes": 301,
+       "phase": "load"
+      },
+      {
+       "url": "/r/seoul?_rsc=tXyZJ52UQVBCVsD3",
+       "type": "fetch",
+       "bytes": 1025,
+       "phase": "load"
+      },
+      {
+       "url": "/r/busan?_rsc=tXyZJ52UQVBCVsD3",
+       "type": "fetch",
+       "bytes": 1025,
+       "phase": "load"
+      },
+      {
+       "url": "/r/jeju?_rsc=tXyZJ52UQVBCVsD3",
+       "type": "fetch",
+       "bytes": 1024,
+       "phase": "load"
+      },
+      {
+       "url": "/j/demo-0001?_rsc=tXyZJ52UQVBCVsD3",
+       "type": "fetch",
+       "bytes": 1028,
+       "phase": "load"
+      }
+     ]
+    },
+    {
+     "requests": 27,
+     "jsFiles": 10,
+     "jsRaw": 639786,
+     "jsGzip": 190963,
+     "jsBrotli": 164803,
+     "htmlRaw": 8260,
+     "totalRaw": 918666,
+     "totalGzip": 402247,
+     "idleExtraRequests": 0,
+     "idleExtraRaw": 0,
+     "files": [
+      {
+       "url": "/",
+       "type": "document",
+       "bytes": 8260,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/241raa9l-xf7w.js",
+       "type": "script",
+       "bytes": 5363,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/0wav7ew3g5g83.css",
+       "type": "stylesheet",
+       "bytes": 81628,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+       "type": "script",
+       "bytes": 9974,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/43_-3vlzycbng.js",
+       "type": "script",
+       "bytes": 34643,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/24j2io-j289sz.js",
+       "type": "script",
+       "bytes": 13989,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.91.130hqdrq941zw.woff2",
+       "type": "font",
+       "bytes": 37996,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/3med85jlbljsc.js",
+       "type": "script",
+       "bytes": 19660,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/2ar_opll1ovco.js",
+       "type": "script",
+       "bytes": 164041,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/2obsm-w5fo1he.js",
+       "type": "script",
+       "bytes": 2050,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/3dqabr22-xq19.js",
+       "type": "script",
+       "bytes": 15354,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/1hdir59va0x6-.js",
+       "type": "script",
+       "bytes": 229282,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/0zvzir40nn44u.js",
+       "type": "script",
+       "bytes": 145430,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.90.1kt2p7gqo-ty1.woff2",
+       "type": "font",
+       "bytes": 20852,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.89.1epab-vcunkfo.woff2",
+       "type": "font",
+       "bytes": 21864,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.88.1yj5itwobcnml.woff2",
+       "type": "font",
+       "bytes": 25640,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.87.1_fd8he4pz2ym.woff2",
+       "type": "font",
+       "bytes": 24664,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.86.0os6bexur6-au.woff2",
+       "type": "font",
+       "bytes": 25716,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.83.2pkzd_vg0x177.woff2",
+       "type": "font",
+       "bytes": 26964,
+       "phase": "load"
+      },
+      {
+       "url": "/r/seoul?_rsc=5CB68i4pnAekjehf",
+       "type": "fetch",
+       "bytes": 298,
+       "phase": "load"
+      },
+      {
+       "url": "/r/busan?_rsc=5CB68i4pnAekjehf",
+       "type": "fetch",
+       "bytes": 298,
+       "phase": "load"
+      },
+      {
+       "url": "/r/jeju?_rsc=5CB68i4pnAekjehf",
+       "type": "fetch",
+       "bytes": 297,
+       "phase": "load"
+      },
+      {
+       "url": "/j/demo-0001?_rsc=5CB68i4pnAekjehf",
+       "type": "fetch",
+       "bytes": 301,
+       "phase": "load"
+      },
+      {
+       "url": "/r/seoul?_rsc=tXyZJ52UQVBCVsD3",
+       "type": "fetch",
+       "bytes": 1025,
+       "phase": "load"
+      },
+      {
+       "url": "/r/busan?_rsc=tXyZJ52UQVBCVsD3",
+       "type": "fetch",
+       "bytes": 1025,
+       "phase": "load"
+      },
+      {
+       "url": "/r/jeju?_rsc=tXyZJ52UQVBCVsD3",
+       "type": "fetch",
+       "bytes": 1024,
+       "phase": "load"
+      },
+      {
+       "url": "/j/demo-0001?_rsc=tXyZJ52UQVBCVsD3",
+       "type": "fetch",
+       "bytes": 1028,
+       "phase": "load"
+      }
+     ]
+    },
+    {
+     "requests": 27,
+     "jsFiles": 10,
+     "jsRaw": 639786,
+     "jsGzip": 190963,
+     "jsBrotli": 164803,
+     "htmlRaw": 8260,
+     "totalRaw": 918666,
+     "totalGzip": 402248,
+     "idleExtraRequests": 0,
+     "idleExtraRaw": 0,
+     "files": [
+      {
+       "url": "/",
+       "type": "document",
+       "bytes": 8260,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/0wav7ew3g5g83.css",
+       "type": "stylesheet",
+       "bytes": 81628,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/241raa9l-xf7w.js",
+       "type": "script",
+       "bytes": 5363,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+       "type": "script",
+       "bytes": 9974,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/43_-3vlzycbng.js",
+       "type": "script",
+       "bytes": 34643,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/2ar_opll1ovco.js",
+       "type": "script",
+       "bytes": 164041,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/2obsm-w5fo1he.js",
+       "type": "script",
+       "bytes": 2050,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/3med85jlbljsc.js",
+       "type": "script",
+       "bytes": 19660,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/3dqabr22-xq19.js",
+       "type": "script",
+       "bytes": 15354,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/24j2io-j289sz.js",
+       "type": "script",
+       "bytes": 13989,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/0zvzir40nn44u.js",
+       "type": "script",
+       "bytes": 145430,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/1hdir59va0x6-.js",
+       "type": "script",
+       "bytes": 229282,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.91.130hqdrq941zw.woff2",
+       "type": "font",
+       "bytes": 37996,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.90.1kt2p7gqo-ty1.woff2",
+       "type": "font",
+       "bytes": 20852,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.89.1epab-vcunkfo.woff2",
+       "type": "font",
+       "bytes": 21864,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.88.1yj5itwobcnml.woff2",
+       "type": "font",
+       "bytes": 25640,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.87.1_fd8he4pz2ym.woff2",
+       "type": "font",
+       "bytes": 24664,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.86.0os6bexur6-au.woff2",
+       "type": "font",
+       "bytes": 25716,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.83.2pkzd_vg0x177.woff2",
+       "type": "font",
+       "bytes": 26964,
+       "phase": "load"
+      },
+      {
+       "url": "/r/seoul?_rsc=5CB68i4pnAekjehf",
+       "type": "fetch",
+       "bytes": 298,
+       "phase": "load"
+      },
+      {
+       "url": "/r/busan?_rsc=5CB68i4pnAekjehf",
+       "type": "fetch",
+       "bytes": 298,
+       "phase": "load"
+      },
+      {
+       "url": "/r/jeju?_rsc=5CB68i4pnAekjehf",
+       "type": "fetch",
+       "bytes": 297,
+       "phase": "load"
+      },
+      {
+       "url": "/j/demo-0001?_rsc=5CB68i4pnAekjehf",
+       "type": "fetch",
+       "bytes": 301,
+       "phase": "load"
+      },
+      {
+       "url": "/r/seoul?_rsc=tXyZJ52UQVBCVsD3",
+       "type": "fetch",
+       "bytes": 1025,
+       "phase": "load"
+      },
+      {
+       "url": "/r/jeju?_rsc=tXyZJ52UQVBCVsD3",
+       "type": "fetch",
+       "bytes": 1024,
+       "phase": "load"
+      },
+      {
+       "url": "/j/demo-0001?_rsc=tXyZJ52UQVBCVsD3",
+       "type": "fetch",
+       "bytes": 1028,
+       "phase": "load"
+      },
+      {
+       "url": "/r/busan?_rsc=tXyZJ52UQVBCVsD3",
+       "type": "fetch",
+       "bytes": 1025,
+       "phase": "load"
+      }
+     ]
+    },
+    {
+     "requests": 27,
+     "jsFiles": 10,
+     "jsRaw": 639786,
+     "jsGzip": 190963,
+     "jsBrotli": 164803,
+     "htmlRaw": 8260,
+     "totalRaw": 918666,
+     "totalGzip": 402252,
+     "idleExtraRequests": 0,
+     "idleExtraRaw": 0,
+     "files": [
+      {
+       "url": "/",
+       "type": "document",
+       "bytes": 8260,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/0wav7ew3g5g83.css",
+       "type": "stylesheet",
+       "bytes": 81628,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/241raa9l-xf7w.js",
+       "type": "script",
+       "bytes": 5363,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+       "type": "script",
+       "bytes": 9974,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/43_-3vlzycbng.js",
+       "type": "script",
+       "bytes": 34643,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/24j2io-j289sz.js",
+       "type": "script",
+       "bytes": 13989,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/3med85jlbljsc.js",
+       "type": "script",
+       "bytes": 19660,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/3dqabr22-xq19.js",
+       "type": "script",
+       "bytes": 15354,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/2obsm-w5fo1he.js",
+       "type": "script",
+       "bytes": 2050,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/2ar_opll1ovco.js",
+       "type": "script",
+       "bytes": 164041,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/0zvzir40nn44u.js",
+       "type": "script",
+       "bytes": 145430,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/1hdir59va0x6-.js",
+       "type": "script",
+       "bytes": 229282,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.91.130hqdrq941zw.woff2",
+       "type": "font",
+       "bytes": 37996,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.90.1kt2p7gqo-ty1.woff2",
+       "type": "font",
+       "bytes": 20852,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.89.1epab-vcunkfo.woff2",
+       "type": "font",
+       "bytes": 21864,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.88.1yj5itwobcnml.woff2",
+       "type": "font",
+       "bytes": 25640,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.87.1_fd8he4pz2ym.woff2",
+       "type": "font",
+       "bytes": 24664,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.83.2pkzd_vg0x177.woff2",
+       "type": "font",
+       "bytes": 26964,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.86.0os6bexur6-au.woff2",
+       "type": "font",
+       "bytes": 25716,
+       "phase": "load"
+      },
+      {
+       "url": "/r/seoul?_rsc=5CB68i4pnAekjehf",
+       "type": "fetch",
+       "bytes": 298,
+       "phase": "load"
+      },
+      {
+       "url": "/r/busan?_rsc=5CB68i4pnAekjehf",
+       "type": "fetch",
+       "bytes": 298,
+       "phase": "load"
+      },
+      {
+       "url": "/r/jeju?_rsc=5CB68i4pnAekjehf",
+       "type": "fetch",
+       "bytes": 297,
+       "phase": "load"
+      },
+      {
+       "url": "/j/demo-0001?_rsc=5CB68i4pnAekjehf",
+       "type": "fetch",
+       "bytes": 301,
+       "phase": "load"
+      },
+      {
+       "url": "/r/busan?_rsc=tXyZJ52UQVBCVsD3",
+       "type": "fetch",
+       "bytes": 1025,
+       "phase": "load"
+      },
+      {
+       "url": "/r/seoul?_rsc=tXyZJ52UQVBCVsD3",
+       "type": "fetch",
+       "bytes": 1025,
+       "phase": "load"
+      },
+      {
+       "url": "/r/jeju?_rsc=tXyZJ52UQVBCVsD3",
+       "type": "fetch",
+       "bytes": 1024,
+       "phase": "load"
+      },
+      {
+       "url": "/j/demo-0001?_rsc=tXyZJ52UQVBCVsD3",
+       "type": "fetch",
+       "bytes": 1028,
+       "phase": "load"
+      }
+     ]
+    }
+   ],
+   "/r/seoul": [
+    {
+     "requests": 20,
+     "jsFiles": 10,
+     "jsRaw": 639786,
+     "jsGzip": 190963,
+     "jsBrotli": 164803,
+     "htmlRaw": 311385,
+     "totalRaw": 1190860,
+     "totalGzip": 395115,
+     "idleExtraRequests": 0,
+     "idleExtraRaw": 0,
+     "files": [
+      {
+       "url": "/r/seoul",
+       "type": "document",
+       "bytes": 311385,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/0wav7ew3g5g83.css",
+       "type": "stylesheet",
+       "bytes": 81628,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/241raa9l-xf7w.js",
+       "type": "script",
+       "bytes": 5363,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/43_-3vlzycbng.js",
+       "type": "script",
+       "bytes": 34643,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+       "type": "script",
+       "bytes": 9974,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/24j2io-j289sz.js",
+       "type": "script",
+       "bytes": 13989,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/3dqabr22-xq19.js",
+       "type": "script",
+       "bytes": 15354,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/3med85jlbljsc.js",
+       "type": "script",
+       "bytes": 19660,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/2obsm-w5fo1he.js",
+       "type": "script",
+       "bytes": 2050,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/2ar_opll1ovco.js",
+       "type": "script",
+       "bytes": 164041,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/0zvzir40nn44u.js",
+       "type": "script",
+       "bytes": 145430,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/1hdir59va0x6-.js",
+       "type": "script",
+       "bytes": 229282,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.89.1epab-vcunkfo.woff2",
+       "type": "font",
+       "bytes": 21864,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.87.1_fd8he4pz2ym.woff2",
+       "type": "font",
+       "bytes": 24664,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.91.130hqdrq941zw.woff2",
+       "type": "font",
+       "bytes": 37996,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.90.1kt2p7gqo-ty1.woff2",
+       "type": "font",
+       "bytes": 20852,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.88.1yj5itwobcnml.woff2",
+       "type": "font",
+       "bytes": 25640,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.86.0os6bexur6-au.woff2",
+       "type": "font",
+       "bytes": 25716,
+       "phase": "load"
+      },
+      {
+       "url": "/j/demo-0001?_rsc=BH3ghVOJxPuZqFlR",
+       "type": "fetch",
+       "bytes": 301,
+       "phase": "load"
+      },
+      {
+       "url": "/j/demo-0001?_rsc=yafhKqkx5_r1IQbD",
+       "type": "fetch",
+       "bytes": 1028,
+       "phase": "load"
+      }
+     ]
+    },
+    {
+     "requests": 20,
+     "jsFiles": 10,
+     "jsRaw": 639786,
+     "jsGzip": 190963,
+     "jsBrotli": 164803,
+     "htmlRaw": 311385,
+     "totalRaw": 1190860,
+     "totalGzip": 395116,
+     "idleExtraRequests": 0,
+     "idleExtraRaw": 0,
+     "files": [
+      {
+       "url": "/r/seoul",
+       "type": "document",
+       "bytes": 311385,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/0wav7ew3g5g83.css",
+       "type": "stylesheet",
+       "bytes": 81628,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/241raa9l-xf7w.js",
+       "type": "script",
+       "bytes": 5363,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/43_-3vlzycbng.js",
+       "type": "script",
+       "bytes": 34643,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/24j2io-j289sz.js",
+       "type": "script",
+       "bytes": 13989,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/3med85jlbljsc.js",
+       "type": "script",
+       "bytes": 19660,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+       "type": "script",
+       "bytes": 9974,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/3dqabr22-xq19.js",
+       "type": "script",
+       "bytes": 15354,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/2ar_opll1ovco.js",
+       "type": "script",
+       "bytes": 164041,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/2obsm-w5fo1he.js",
+       "type": "script",
+       "bytes": 2050,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/1hdir59va0x6-.js",
+       "type": "script",
+       "bytes": 229282,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/0zvzir40nn44u.js",
+       "type": "script",
+       "bytes": 145430,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.91.130hqdrq941zw.woff2",
+       "type": "font",
+       "bytes": 37996,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.89.1epab-vcunkfo.woff2",
+       "type": "font",
+       "bytes": 21864,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.90.1kt2p7gqo-ty1.woff2",
+       "type": "font",
+       "bytes": 20852,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.88.1yj5itwobcnml.woff2",
+       "type": "font",
+       "bytes": 25640,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.87.1_fd8he4pz2ym.woff2",
+       "type": "font",
+       "bytes": 24664,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.86.0os6bexur6-au.woff2",
+       "type": "font",
+       "bytes": 25716,
+       "phase": "load"
+      },
+      {
+       "url": "/j/demo-0001?_rsc=BH3ghVOJxPuZqFlR",
+       "type": "fetch",
+       "bytes": 301,
+       "phase": "load"
+      },
+      {
+       "url": "/j/demo-0001?_rsc=yafhKqkx5_r1IQbD",
+       "type": "fetch",
+       "bytes": 1028,
+       "phase": "load"
+      }
+     ]
+    },
+    {
+     "requests": 20,
+     "jsFiles": 10,
+     "jsRaw": 639786,
+     "jsGzip": 190963,
+     "jsBrotli": 164803,
+     "htmlRaw": 311385,
+     "totalRaw": 1190860,
+     "totalGzip": 395117,
+     "idleExtraRequests": 0,
+     "idleExtraRaw": 0,
+     "files": [
+      {
+       "url": "/r/seoul",
+       "type": "document",
+       "bytes": 311385,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/0wav7ew3g5g83.css",
+       "type": "stylesheet",
+       "bytes": 81628,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/241raa9l-xf7w.js",
+       "type": "script",
+       "bytes": 5363,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/43_-3vlzycbng.js",
+       "type": "script",
+       "bytes": 34643,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+       "type": "script",
+       "bytes": 9974,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/24j2io-j289sz.js",
+       "type": "script",
+       "bytes": 13989,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/2ar_opll1ovco.js",
+       "type": "script",
+       "bytes": 164041,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/3med85jlbljsc.js",
+       "type": "script",
+       "bytes": 19660,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/2obsm-w5fo1he.js",
+       "type": "script",
+       "bytes": 2050,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/3dqabr22-xq19.js",
+       "type": "script",
+       "bytes": 15354,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/1hdir59va0x6-.js",
+       "type": "script",
+       "bytes": 229282,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/0zvzir40nn44u.js",
+       "type": "script",
+       "bytes": 145430,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.91.130hqdrq941zw.woff2",
+       "type": "font",
+       "bytes": 37996,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.90.1kt2p7gqo-ty1.woff2",
+       "type": "font",
+       "bytes": 20852,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.89.1epab-vcunkfo.woff2",
+       "type": "font",
+       "bytes": 21864,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.88.1yj5itwobcnml.woff2",
+       "type": "font",
+       "bytes": 25640,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.86.0os6bexur6-au.woff2",
+       "type": "font",
+       "bytes": 25716,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.87.1_fd8he4pz2ym.woff2",
+       "type": "font",
+       "bytes": 24664,
+       "phase": "load"
+      },
+      {
+       "url": "/j/demo-0001?_rsc=BH3ghVOJxPuZqFlR",
+       "type": "fetch",
+       "bytes": 301,
+       "phase": "load"
+      },
+      {
+       "url": "/j/demo-0001?_rsc=yafhKqkx5_r1IQbD",
+       "type": "fetch",
+       "bytes": 1028,
+       "phase": "load"
+      }
+     ]
+    },
+    {
+     "requests": 20,
+     "jsFiles": 10,
+     "jsRaw": 639786,
+     "jsGzip": 190963,
+     "jsBrotli": 164803,
+     "htmlRaw": 311385,
+     "totalRaw": 1190860,
+     "totalGzip": 395113,
+     "idleExtraRequests": 0,
+     "idleExtraRaw": 0,
+     "files": [
+      {
+       "url": "/r/seoul",
+       "type": "document",
+       "bytes": 311385,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/0wav7ew3g5g83.css",
+       "type": "stylesheet",
+       "bytes": 81628,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/241raa9l-xf7w.js",
+       "type": "script",
+       "bytes": 5363,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+       "type": "script",
+       "bytes": 9974,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/43_-3vlzycbng.js",
+       "type": "script",
+       "bytes": 34643,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/24j2io-j289sz.js",
+       "type": "script",
+       "bytes": 13989,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/2ar_opll1ovco.js",
+       "type": "script",
+       "bytes": 164041,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/3med85jlbljsc.js",
+       "type": "script",
+       "bytes": 19660,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/2obsm-w5fo1he.js",
+       "type": "script",
+       "bytes": 2050,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/3dqabr22-xq19.js",
+       "type": "script",
+       "bytes": 15354,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/1hdir59va0x6-.js",
+       "type": "script",
+       "bytes": 229282,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/0zvzir40nn44u.js",
+       "type": "script",
+       "bytes": 145430,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.90.1kt2p7gqo-ty1.woff2",
+       "type": "font",
+       "bytes": 20852,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.91.130hqdrq941zw.woff2",
+       "type": "font",
+       "bytes": 37996,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.88.1yj5itwobcnml.woff2",
+       "type": "font",
+       "bytes": 25640,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.89.1epab-vcunkfo.woff2",
+       "type": "font",
+       "bytes": 21864,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.87.1_fd8he4pz2ym.woff2",
+       "type": "font",
+       "bytes": 24664,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.86.0os6bexur6-au.woff2",
+       "type": "font",
+       "bytes": 25716,
+       "phase": "load"
+      },
+      {
+       "url": "/j/demo-0001?_rsc=BH3ghVOJxPuZqFlR",
+       "type": "fetch",
+       "bytes": 301,
+       "phase": "load"
+      },
+      {
+       "url": "/j/demo-0001?_rsc=yafhKqkx5_r1IQbD",
+       "type": "fetch",
+       "bytes": 1028,
+       "phase": "load"
+      }
+     ]
+    },
+    {
+     "requests": 20,
+     "jsFiles": 10,
+     "jsRaw": 639786,
+     "jsGzip": 190963,
+     "jsBrotli": 164803,
+     "htmlRaw": 311385,
+     "totalRaw": 1190860,
+     "totalGzip": 395117,
+     "idleExtraRequests": 0,
+     "idleExtraRaw": 0,
+     "files": [
+      {
+       "url": "/r/seoul",
+       "type": "document",
+       "bytes": 311385,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/0wav7ew3g5g83.css",
+       "type": "stylesheet",
+       "bytes": 81628,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/241raa9l-xf7w.js",
+       "type": "script",
+       "bytes": 5363,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/43_-3vlzycbng.js",
+       "type": "script",
+       "bytes": 34643,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+       "type": "script",
+       "bytes": 9974,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/24j2io-j289sz.js",
+       "type": "script",
+       "bytes": 13989,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/3med85jlbljsc.js",
+       "type": "script",
+       "bytes": 19660,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/2ar_opll1ovco.js",
+       "type": "script",
+       "bytes": 164041,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/2obsm-w5fo1he.js",
+       "type": "script",
+       "bytes": 2050,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/3dqabr22-xq19.js",
+       "type": "script",
+       "bytes": 15354,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/0zvzir40nn44u.js",
+       "type": "script",
+       "bytes": 145430,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/chunks/1hdir59va0x6-.js",
+       "type": "script",
+       "bytes": 229282,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.90.1kt2p7gqo-ty1.woff2",
+       "type": "font",
+       "bytes": 20852,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.89.1epab-vcunkfo.woff2",
+       "type": "font",
+       "bytes": 21864,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.88.1yj5itwobcnml.woff2",
+       "type": "font",
+       "bytes": 25640,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.86.0os6bexur6-au.woff2",
+       "type": "font",
+       "bytes": 25716,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.87.1_fd8he4pz2ym.woff2",
+       "type": "font",
+       "bytes": 24664,
+       "phase": "load"
+      },
+      {
+       "url": "/_next/static/media/PretendardVariable.subset.91.130hqdrq941zw.woff2",
+       "type": "font",
+       "bytes": 37996,
+       "phase": "load"
+      },
+      {
+       "url": "/j/demo-0001?_rsc=BH3ghVOJxPuZqFlR",
+       "type": "fetch",
+       "bytes": 301,
+       "phase": "load"
+      },
+      {
+       "url": "/j/demo-0001?_rsc=yafhKqkx5_r1IQbD",
+       "type": "fetch",
+       "bytes": 1028,
+       "phase": "load"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
