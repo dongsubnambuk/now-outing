@@ -7,7 +7,7 @@
 | 이전 데이터 파이프라인 PoC | 참고 ZIP 포함 |
 | T00 환경·PoC 감사 | DONE (2026-12-04, 클라우드 컨테이너). npm/GitHub 접속 정상 — 이전 EAI_AGAIN 차단 해소 |
 | T00-UI UI 도구 설치·검증 | DONE (Mobbin·Figma 제외 → BLOCKED: 계정/유료). design/TOOLS_STATUS.md |
-| T01-UI D0 레퍼런스 조사 | DONE 1차 (무료 대체 경로, 35건). 진행/재계산 실제 앱 화면은 NO_EVIDENCE |
+| T01-UI D0 레퍼런스 조사 | DONE 1차 (무료 대체 경로, 30건). 진행/재계산 실제 앱 화면은 NO_EVIDENCE |
 | T01-UI D1 디자인 방향 | 시안 A/B 제출, **사용자 승인 대기**. production UI 미작성 |
 | 프레임워크 실측 비교 (T01) | TODO — 환경 차단 해소, 디자인 승인과 독립 진행 가능 |
 | API 계약 및 전국 실데이터 검증 | TODO: 인증키/요금/권한 및 샘플링 필요 |
