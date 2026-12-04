@@ -7,3 +7,4 @@ dist/
 design/reviews/_playwright-mcp/
 design/research/_private/
 *.log
+packages/ui/dist-gallery/

@@ -1,8 +1,98 @@
 # NOW 디자인 시스템
 
-상태: **D1-2 시안 C/D 제출, 사용자 승인 대기.** D1 시안 A/B는 2026-12-04 사용자가 모두 반려했다. production UI는 아직 작성하지 않았다. 토큰은 승인 후 D2에서 확정한다.
+상태: **승인됨 (2026-12-04).** 라이트는 시안 C, 다크는 시안 D 스타일, 서체는 Pretendard다. D2 디자인 시스템(`packages/ui`)을 만들고 갤러리로 검증했다. production 화면(라우터·데이터 연결)은 아직 없다.
 
-## D1-2 디자인 방향 비교 (현재 승인 요청)
+## 승인 기록
+
+| 항목 | 내용 |
+|---|---|
+| 승인자 | 사용자 |
+| 날짜 | 2026-12-04 |
+| 원문 | "C로 가고 다크모드는 D 스타일로, Pretendard 써줘" |
+| 라이트 | 시안 C '데일리 카드'. 구조(홈·탐색·공동 선택·재계산 화면 구성)는 C를 따른다 |
+| 다크 | 시안 D의 색과 표면. 근검정 바탕, 라임 주요 행동, 분홍 지금·행사, 주황 경고, 주황→분홍 그라데이션 히어로. D의 구조(2열 타일, 좌우 비교)는 가져오지 않았다. 다크도 C 구조를 쓴다 |
+| 서체 | Pretendard Variable 1.3.9 (OFL-1.1). npm 패키지를 번들해 셀프 호스팅한다. CDN을 쓰지 않는다 |
+| 다크 모드 | MVP에 포함. 기본은 시스템 설정을 따르고 `data-theme`로 강제할 수 있다 |
+
+## D2 디자인 시스템 (`packages/ui`)
+
+- 위치: `packages/ui` (`@now/ui`). React 19 컴포넌트 + CSS 변수. 프레임워크 라우터·데이터 계층과 독립이다(ADR-020)
+- 사용: 앱 진입점에서 `import '@now/ui/styles.css'` 한 번, 컴포넌트는 `import { Button } from '@now/ui'`
+- 갤러리: `pnpm --filter @now/ui gallery` → `http://127.0.0.1:4175/?view=home|explore|group|active|states|components&theme=light|dark`. 내용은 fixture다
+- 검증: `design/reviews/D2-design-system/README.md`
+
+### 토큰
+
+원본은 `packages/ui/src/tokens.ts` 하나다. `node packages/ui/scripts/gen-tokens.ts`로 `src/styles/tokens.css`를 만든다. 둘이 다르면 단위 테스트가 실패한다. CSS 변수 이름은 `--now-<토큰>`이다.
+
+테마 적용 순서:
+1. `:root`: 라이트
+2. `:root[data-theme="dark"]`: 다크 강제
+3. `@media (prefers-color-scheme: dark)`의 `:root:not([data-theme="light"])`: 시스템 다크
+
+색 토큰(테마별, 이름은 같다):
+
+| 토큰 | 라이트(C) | 다크(D) | 용도 |
+|---|---|---|---|
+| `color-bg` / `surface` / `surface-sunk` | #F2F4F6 / #FFFFFF / #F7F8FA | #0E0F12 / #17181C / #202228 | 바탕, 카드, 카드 안 칸 |
+| `color-text` / `-secondary` / `-tertiary` | #191F28 / #4E5968 / #6B7684 | #F5F6F8 / #B0B8C1 / #8A919C | 본문, 보조, 3차(카드 위에서만) |
+| `color-primary` / `on-primary` | #DB3B0E / #FFFFFF | #CCFF4D / #0E0F12 | 주요 CTA |
+| `color-primary-text` | #C2340C | #CCFF4D | 강조 글자 |
+| `color-selected` / `on-selected` | #191F28 / #FFFFFF | #F5F6F8 / #0E0F12 | 선택 칩·핀 |
+| `color-ok` / `warn` / `event` / `live` | #00754F / #B8530A / #1F5FE0 / #C2340C | #CCFF4D / #FF8A3D / #FF5FA2 / #FF5FA2 | 영업 중, 경고, 행사, 진행 중 |
+| `color-fixture` (+soft) | #6B4E00 on #FFF8E1 | #B0B8C1, 배경 없음(점선 테두리) | 예시 데이터 표시 |
+| `color-focus` | #1F6BFF | #CCFF4D | 포커스 링 |
+| `hero-bg` / `hero-text` | 흰 카드 / 본문색 | 140° #FF9A3D→#FF6B6B→#FF5FA2 / #1A0B08 | 시간 히어로 |
+| `tile-*` | 카테고리별 연한 색 | 카테고리별 어두운 색 | 카테고리 오브젝트 배경 |
+| `avatar-1~4` | #D23C14 / #15784F / #2F62D6 / #7F5F30 | 같음 | 참여자 아바타(흰 글자) |
+
+정확한 값은 `tokens.ts`를 본다. 대비는 단위 테스트가 확인한다: 글자/배경 14쌍 × 2테마 4.5:1 이상, 라이트 연한 배경 5쌍, 다크 히어로 그라데이션 3지점, 아바타 4색 × 2테마.
+
+공통 토큰:
+
+| 묶음 | 값 |
+|---|---|
+| 서체 | `font-sans`: 'Pretendard Variable', Pretendard, 시스템 한글 폰트 순 |
+| 글자 | `text-display`, `title1~3`, `heading`, `body`, `body-strong`, `label`, `caption` (font 단축 속성) |
+| 간격 | `space-1~10`(4px 단위), `gutter` 16px |
+| 모서리 | sm 8, md 12, control 16, tile 20, card 24, sheet 28, pill |
+| 크기 | `touch-min` 44, `control-md` 48, `control-lg` 56, `content-max` 480 |
+| 모션 | `ease-out` cubic-bezier(0.23,1,0.32,1), `ease-drawer` cubic-bezier(0.32,0.72,0,1), 누름 160ms·scale 0.97, 색 150ms, 시트 열림 320ms·닫힘 240ms |
+
+### 모션 규칙 (Emil 스킬 적용)
+
+- 누를 수 있는 요소는 `:active`에서 scale 0.97, 160ms ease-out
+- hover는 `(hover: hover) and (pointer: fine)`에서만 쓴다. 터치에서 hover가 남지 않는다
+- 바텀시트는 `@starting-style` + `transition`으로 아래에서 올라온다. 중간에 닫아도 자연스럽게 되돌아간다(keyframes 아님)
+- 하루 여러 번 쓰는 키보드 동작(방향키 라디오, 칩 토글)에는 이동 모션을 넣지 않는다
+- `prefers-reduced-motion: reduce`에서는 투명도만 바뀐다
+- transform과 opacity만 애니메이션한다. `transition: all`은 쓰지 않는다
+
+### 컴포넌트
+
+| 컴포넌트 | 상태·접근성 |
+|---|---|
+| `Button` (primary/secondary/soft/ghost/surface, lg/md/sm) | disabled, loading(aria-busy + 스피너), 개수 배지. 최소 44×44 |
+| `IconButton` | label 필수(aria-label) |
+| `BottomBar` | 하단 고정 CTA, safe-area 반영 |
+| `Chip` / `ChipGroup` / `Tag` | aria-pressed 토글, role=group. Tag는 읽기 전용 |
+| `ChoiceGroup` / `StatGrid` | radiogroup, roving tabindex, 방향키 순환. 미선택(null) 허용 |
+| `TimeHero` | 남은 시간·진행 막대. 끝 시각이 지나면 "끝나는 시각이 지났어요" |
+| `BottomSheet` | 네이티브 `dialog.showModal()`. 포커스 가두기, 배경 inert, Esc, 딤 클릭, 열 때 제목 포커스, 닫을 때 원래 위치로 포커스 복귀 |
+| `PlaceCard` / `PlaceRow` / `AddToggle` / `MapPin` / `CategoryGrid` | 영업 상태(ok/event/closed/unknown), 미확인 가격은 "가격 미확인", 이동 수단·초 단위 시간 |
+| `ParticipantList` / `Avatar(Stack)` / `ProgressSegments` | 참여자 상태 문구, 초대 대기 점선 |
+| `Schedule` / `PreferenceBars` / `AvoidNote` / `InviteLink` | aria-current="step", 집계만 표시, 복사 결과 role=status |
+| `StateView` / `Skeleton` | empty, error, offline, permission, expired, reconnecting. 오류·오프라인은 role=alert |
+| `Notice` / `FixtureNotice` / `SourceNote` / `LiveBadge` / `StatusLine` | 예시 데이터와 출처·기준일 표시 |
+| `TopBar` / `SectionHeader` / `PageTitle` / `HScroll` / `Card` | 제목 h1 선택(`titleAs`), 가로 스크롤은 키보드로 스크롤 가능 |
+
+형식 함수(`format.ts`): `formatKRW`(정수만), `formatPrice`(무료/미확인/약), `formatClock`(Asia/Seoul), `formatDuration`·`formatTravel`(초 입력). 확인되지 않은 값을 만들지 않도록 `Price`는 `unknown` 상태를 가진다.
+
+shadcn 컴포넌트는 쓰지 않았다. 바텀시트는 vaul 대신 네이티브 dialog로 만들었다(ADR-020).
+
+---
+
+## (승인) D1-2 디자인 방향 비교 — C/D
 
 A/B 반려 후 사용자가 지정한 레퍼런스 4곳(uibowl, wwit, notefolio, GDWEB)을 조사했다(REFERENCES.md R2). A/B는 정보 구조는 맞았지만 표면이 와이어프레임 수준이었다. 국내 상용 앱은 연회색 배경 + 흰 카드 + 큰 숫자 + 질감 있는 아이콘으로 위계를 만든다(R2-W1). C/D는 이 결론을 반영했다.
 
@@ -62,13 +152,13 @@ POP!KON·CLOG 계열의 다크 + 네온. 저녁·야간 외출 맥락에 맞춘�
 - 장점: 인상이 강하고 국내 생활 앱과 확실히 다르다. 야간·실외 화면 밝기 부담이 적다. 큰 숫자가 시간 제약을 강하게 보여 준다.
 - 위험: 낮 시간·밝은 실외에서는 가독성이 C보다 떨어질 수 있다. 라이트 모드를 따로 만들어야 한다(작업량 증가). 네온 라임은 콘셉트 작업 문법이라 출시 앱 근거가 약하다(R2-N은 콘셉트 작업).
 
-### 승인 요청 항목
+### 승인 요청 항목 (당시)
 
 1. 방향: C / D / 혼합(예: C 구조 + D의 시각 원형 선택·좌우 비교, 또는 C 라이트 + D를 다크 모드로).
 2. 서체: OS 기본 스택 유지 또는 Pretendard(OFL-1.1) 셀프 호스팅.
 3. 다크 모드 MVP 포함 여부(D 선택 시 사실상 포함).
 
-승인자/날짜/선택 근거: **미정 (대기)**
+결과: **승인 (2026-12-04, 사용자)**. C 라이트 + D 스타일 다크 + Pretendard. 위 '승인 기록' 참고
 
 ---
 
@@ -149,6 +239,6 @@ POP!KON·CLOG 계열의 다크 + 네온. 저녁·야간 외출 맥락에 맞춘�
 - `--domain ux`: 채택한 규칙은 `inputmode`, `overscroll-behavior: contain`, 터치 간격 8px 이상, 비동기 상태는 `role=status` + `aria-atomic`, 다단계 진행 표시(B의 "질문 3 / 4").
 - `--domain color "outdoor navigation transit high contrast"`: slate/blue 계열 범용 팔레트. **불채택**. 고대비 원칙만 반영했다.
 
-## D2에서 확정할 것 (승인 후)
+## D2에서 확정할 것 → 완료
 
-의미 기반 색·타이포·spacing·radius·elevation·motion 토큰, CSS 변수 이름. 날짜·숫자는 `Intl.DateTimeFormat`(Asia/Seoul), `Intl.NumberFormat`(KRW)을 쓴다. 시안은 fixture 문자열을 하드코딩했다(Web Design Guidelines 지적 사항). 상태 variants: loading / empty / error / offline / permission-denied / expired / reconnect / disabled. 컴포넌트: 지역 선택, 조건 보드, 장소 행, 지도 핀, 바텀시트, 참여자 행, 집계, 시간 레일, 재계산 비교.
+위 'D2 디자인 시스템'에 반영했다. 시안의 하드코딩 날짜·숫자는 `format.ts`(Intl)로 바꿨다. 지역 선택·조건 보드 컴포넌트는 production 화면 단계에서 만든다(아직 없음).

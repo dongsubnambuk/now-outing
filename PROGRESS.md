@@ -8,7 +8,8 @@
 | T00 환경·PoC 감사 | DONE (2026-12-04, 클라우드 컨테이너). npm/GitHub 접속 정상 — 이전 EAI_AGAIN 차단 해소 |
 | T00-UI UI 도구 설치·검증 | DONE (Mobbin·Figma 제외 → BLOCKED: 계정/유료). design/TOOLS_STATUS.md |
 | T01-UI D0 레퍼런스 조사 | DONE 1차 (무료 대체 경로, 30건). 진행/재계산 실제 앱 화면은 NO_EVIDENCE |
-| T01-UI D1 디자인 방향 | 시안 A/B **반려** → 지정 레퍼런스 4곳 조사(R2) 후 시안 C/D 제출, **사용자 승인 대기**. production UI 미작성 |
+| T01-UI D1 디자인 방향 | DONE. A/B 반려 → C/D 제출 → **승인(2026-12-04)**: C 라이트 + D 스타일 다크 + Pretendard (ADR-019) |
+| D2 디자인 시스템 `packages/ui` | DONE (갤러리 기준). 토큰·컴포넌트·Playwright QA 완료. 실제 기기 미검증. production 화면 미작성 |
 | 프레임워크 실측 비교 (T01) | TODO — 환경 차단 해소, 디자인 승인과 독립 진행 가능 |
 | API 계약 및 전국 실데이터 검증 | TODO: 인증키/요금/권한 및 샘플링 필요 |
 | 정식 프로젝트 초기화/DB/프론트/백엔드 | TODO |
@@ -46,6 +47,33 @@
 - 미실행: 실제 터치·포커스 트랩·키보드 방향키, 실제 지도 SDK, 모션, Impeccable critique(승인 후)
 - 사용자 승인 필요: 방향 C/D/혼합, 서체(OS 기본 vs Pretendard), 다크 모드 포함 여부. uibowl 화면이 꼭 필요하면 사용자 구독 계정으로 직접 확인해야 한다
 
+### 2026-12-04 / D2 디자인 시스템
+- 요청: "C로 가고 다크모드는 D 스타일로, Pretendard 써줘" → 디자인 시스템·공통 컴포넌트, Playwright 검증, Impeccable·WDG 리뷰
+- 변경 파일:
+  - 루트: `package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`, `.npmrc`(save-exact, engine-strict), `tsconfig.base.json`, `biome.json`, `.gitignore`
+  - `packages/ui/*`: 토큰, 형식 함수, 컴포넌트 13파일, 스타일, 갤러리, `gallery/qa.cjs`, 테스트
+  - 문서: `design/DESIGN.md`(승인 기록, 토큰, 컴포넌트), `DECISIONS.md`(ADR-018 승인, ADR-019, ADR-020), `design/THIRD_PARTY_NOTICES.md`(Pretendard), `design/TOOLS_STATUS.md`
+- 의존성: 모두 정확한 버전으로 lockfile에 고정. React 19.3.1, TypeScript 7.0.2, Vite 8.3.8, Vitest 5.1.1, jsdom 31.0.1, Biome 2.6.8, axe-core 4.14.0, pretendard 1.3.9
+- 실행 명령과 결과 (실제 실행):
+  - `pnpm -r typecheck`: 통과
+  - `pnpm lint`: 오류·경고 0
+  - `pnpm -r test`: 54/54 통과
+  - `pnpm --filter @now/ui build`: 성공
+  - `node packages/ui/gallery/qa.cjs design/reviews/D2-design-system`: 렌더 60건 이슈 0, axe 12건 위반 0, 상호작용 38/38 통과
+  - Impeccable detect: 파일 0건, URL 12건 중 advisory 2건(갤러리 전용 화면, 수용)
+  - WDG: 수정 2종(로딩 문구 3곳, 워드마크 번역 방지), 예외 4건 기록
+- 상세: `design/reviews/D2-design-system/README.md` (수정 이력 10건)
+- 미실행/차단:
+  - 실제 기기(iOS Safari, Android Chrome)
+  - 실제 지도 SDK
+  - production 라우터·데이터 연결 화면
+  - Impeccable critique/audit 전체 리뷰
+- 다음 작업:
+  1. T01 프레임워크 실측 비교. `@now/ui`를 공통 UI로 쓸 수 있다
+  2. T02/T03 API 계약·전국 데이터 검증
+  3. production 화면은 T01 결정 후 시작한다
+- 사용자 결정 필요: Mobbin·Figma 연결 여부(비용)
+
 ## 작업 기록 템플릿
 
 - 날짜/작업 ID:
@@ -65,4 +93,4 @@
 ## v1.3 UI 준비 상태 (2026-12-04 갱신)
 - 외부 스킬 5종 설치·로드 확인, Playwright/shadcn MCP 실호출 검증 완료. 상세는 `design/TOOLS_STATUS.md`
 - 레퍼런스 수집 1차 + 지정 레퍼런스 R2 완료(`design/REFERENCES.md`). 시안 A/B 반려, 시안 C/D 제출(`design/DESIGN.md`)
-- 디자인 승인: 대기. 시각 QA: 시안 수준만 완료. production UI는 미작성
+- 디자인 승인: 완료(2026-12-04, C + D 스타일 다크 + Pretendard). 디자인 시스템 `packages/ui`는 갤러리로 브라우저 QA 완료. production UI는 미작성

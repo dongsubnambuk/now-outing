@@ -1,0 +1,896 @@
+{
+ "browser": "158.0.8127.36",
+ "date": "2026-12-04T11:59:45.610Z",
+ "render": [
+  {
+   "view": "home",
+   "theme": "light",
+   "viewport": "390x844@2",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 8,
+   "axe": [],
+   "errors": []
+  },
+  {
+   "view": "explore",
+   "theme": "light",
+   "viewport": "390x844@2",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 7,
+   "axe": [],
+   "errors": []
+  },
+  {
+   "view": "group",
+   "theme": "light",
+   "viewport": "390x844@2",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 11,
+   "axe": [],
+   "errors": []
+  },
+  {
+   "view": "active",
+   "theme": "light",
+   "viewport": "390x844@2",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 11,
+   "axe": [],
+   "errors": []
+  },
+  {
+   "view": "states",
+   "theme": "light",
+   "viewport": "390x844@2",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 10,
+   "axe": [],
+   "errors": []
+  },
+  {
+   "view": "components",
+   "theme": "light",
+   "viewport": "390x844@2",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 10,
+   "axe": [],
+   "errors": []
+  },
+  {
+   "view": "home",
+   "theme": "dark",
+   "viewport": "390x844@2",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 8,
+   "axe": [],
+   "errors": []
+  },
+  {
+   "view": "explore",
+   "theme": "dark",
+   "viewport": "390x844@2",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 7,
+   "axe": [],
+   "errors": []
+  },
+  {
+   "view": "group",
+   "theme": "dark",
+   "viewport": "390x844@2",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 11,
+   "axe": [],
+   "errors": []
+  },
+  {
+   "view": "active",
+   "theme": "dark",
+   "viewport": "390x844@2",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 11,
+   "axe": [],
+   "errors": []
+  },
+  {
+   "view": "states",
+   "theme": "dark",
+   "viewport": "390x844@2",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 10,
+   "axe": [],
+   "errors": []
+  },
+  {
+   "view": "components",
+   "theme": "dark",
+   "viewport": "390x844@2",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 10,
+   "axe": [],
+   "errors": []
+  },
+  {
+   "view": "home",
+   "theme": "light",
+   "viewport": "360x800@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 8,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "explore",
+   "theme": "light",
+   "viewport": "360x800@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 7,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "group",
+   "theme": "light",
+   "viewport": "360x800@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 11,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "active",
+   "theme": "light",
+   "viewport": "360x800@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 11,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "states",
+   "theme": "light",
+   "viewport": "360x800@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 10,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "components",
+   "theme": "light",
+   "viewport": "360x800@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 10,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "home",
+   "theme": "dark",
+   "viewport": "360x800@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 8,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "explore",
+   "theme": "dark",
+   "viewport": "360x800@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 7,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "group",
+   "theme": "dark",
+   "viewport": "360x800@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 11,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "active",
+   "theme": "dark",
+   "viewport": "360x800@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 11,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "states",
+   "theme": "dark",
+   "viewport": "360x800@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 10,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "components",
+   "theme": "dark",
+   "viewport": "360x800@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 10,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "home",
+   "theme": "light",
+   "viewport": "320x640@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 8,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "explore",
+   "theme": "light",
+   "viewport": "320x640@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 7,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "group",
+   "theme": "light",
+   "viewport": "320x640@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 11,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "active",
+   "theme": "light",
+   "viewport": "320x640@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 11,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "states",
+   "theme": "light",
+   "viewport": "320x640@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 10,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "components",
+   "theme": "light",
+   "viewport": "320x640@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 10,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "home",
+   "theme": "dark",
+   "viewport": "320x640@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 8,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "explore",
+   "theme": "dark",
+   "viewport": "320x640@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 7,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "group",
+   "theme": "dark",
+   "viewport": "320x640@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 11,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "active",
+   "theme": "dark",
+   "viewport": "320x640@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 11,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "states",
+   "theme": "dark",
+   "viewport": "320x640@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 10,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "components",
+   "theme": "dark",
+   "viewport": "320x640@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 10,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "home",
+   "theme": "light",
+   "viewport": "768x1024@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 8,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "explore",
+   "theme": "light",
+   "viewport": "768x1024@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 7,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "group",
+   "theme": "light",
+   "viewport": "768x1024@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 11,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "active",
+   "theme": "light",
+   "viewport": "768x1024@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 11,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "states",
+   "theme": "light",
+   "viewport": "768x1024@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 10,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "components",
+   "theme": "light",
+   "viewport": "768x1024@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 10,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "home",
+   "theme": "dark",
+   "viewport": "768x1024@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 8,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "explore",
+   "theme": "dark",
+   "viewport": "768x1024@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 7,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "group",
+   "theme": "dark",
+   "viewport": "768x1024@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 11,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "active",
+   "theme": "dark",
+   "viewport": "768x1024@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 11,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "states",
+   "theme": "dark",
+   "viewport": "768x1024@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 10,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "components",
+   "theme": "dark",
+   "viewport": "768x1024@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 10,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "home",
+   "theme": "light",
+   "viewport": "1440x900@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 8,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "explore",
+   "theme": "light",
+   "viewport": "1440x900@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 7,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "group",
+   "theme": "light",
+   "viewport": "1440x900@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 11,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "active",
+   "theme": "light",
+   "viewport": "1440x900@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 11,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "states",
+   "theme": "light",
+   "viewport": "1440x900@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 10,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "components",
+   "theme": "light",
+   "viewport": "1440x900@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 10,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "home",
+   "theme": "dark",
+   "viewport": "1440x900@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 8,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "explore",
+   "theme": "dark",
+   "viewport": "1440x900@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 7,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "group",
+   "theme": "dark",
+   "viewport": "1440x900@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 11,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "active",
+   "theme": "dark",
+   "viewport": "1440x900@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 11,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "states",
+   "theme": "dark",
+   "viewport": "1440x900@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 10,
+   "axe": null,
+   "errors": []
+  },
+  {
+   "view": "components",
+   "theme": "dark",
+   "viewport": "1440x900@1",
+   "hOverflow": false,
+   "small": [],
+   "overflow": [],
+   "pretendardFacesLoaded": 10,
+   "axe": null,
+   "errors": []
+  }
+ ],
+ "interactions": [
+  {
+   "theme": "light",
+   "name": "시트 열림(dialog, 이름 있음)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "theme": "light",
+   "name": "열린 뒤 포커스가 시트 제목",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "theme": "light",
+   "name": "제목 포커스에 링 없음",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "theme": "light",
+   "name": "선택 전 확정 버튼 비활성",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "theme": "light",
+   "name": "방향키로 선택 이동",
+   "ok": true,
+   "detail": "aria-checked=true"
+  },
+  {
+   "theme": "light",
+   "name": "선택 후 확정 버튼 활성",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "theme": "light",
+   "name": "Tab이 시트 밖으로 나가지 않음",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "theme": "light",
+   "name": "Esc로 닫힘",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "theme": "light",
+   "name": "닫힌 뒤 여는 버튼으로 포커스 복귀",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "theme": "light",
+   "name": "딤 클릭으로 닫힘",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "theme": "light",
+   "name": "담기 토글 aria-pressed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "theme": "light",
+   "name": "CTA 숫자 3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "theme": "light",
+   "name": "칩 선택 aria-pressed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "theme": "light",
+   "name": "지도 핀 선택",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "theme": "light",
+   "name": "카테고리 선택",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "theme": "light",
+   "name": "뒤로가기로 홈 복귀",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "theme": "light",
+   "name": "복사 성공 안내(role=status)",
+   "ok": true,
+   "detail": "링크를 복사했어요. 메신저에 붙여 넣어 보내 주세요."
+  },
+  {
+   "theme": "light",
+   "name": "권한 거부 시 직접 복사 안내",
+   "ok": true,
+   "detail": "복사하지 못했어요. 링크를 길게 눌러 직접 복사해 주세요."
+  },
+  {
+   "theme": "light",
+   "name": "reduced-motion 시 transform 없음",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "theme": "dark",
+   "name": "시트 열림(dialog, 이름 있음)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "theme": "dark",
+   "name": "열린 뒤 포커스가 시트 제목",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "theme": "dark",
+   "name": "제목 포커스에 링 없음",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "theme": "dark",
+   "name": "선택 전 확정 버튼 비활성",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "theme": "dark",
+   "name": "방향키로 선택 이동",
+   "ok": true,
+   "detail": "aria-checked=true"
+  },
+  {
+   "theme": "dark",
+   "name": "선택 후 확정 버튼 활성",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "theme": "dark",
+   "name": "Tab이 시트 밖으로 나가지 않음",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "theme": "dark",
+   "name": "Esc로 닫힘",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "theme": "dark",
+   "name": "닫힌 뒤 여는 버튼으로 포커스 복귀",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "theme": "dark",
+   "name": "딤 클릭으로 닫힘",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "theme": "dark",
+   "name": "담기 토글 aria-pressed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "theme": "dark",
+   "name": "CTA 숫자 3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "theme": "dark",
+   "name": "칩 선택 aria-pressed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "theme": "dark",
+   "name": "지도 핀 선택",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "theme": "dark",
+   "name": "카테고리 선택",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "theme": "dark",
+   "name": "뒤로가기로 홈 복귀",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "theme": "dark",
+   "name": "복사 성공 안내(role=status)",
+   "ok": true,
+   "detail": "링크를 복사했어요. 메신저에 붙여 넣어 보내 주세요."
+  },
+  {
+   "theme": "dark",
+   "name": "권한 거부 시 직접 복사 안내",
+   "ok": true,
+   "detail": "복사하지 못했어요. 링크를 길게 눌러 직접 복사해 주세요."
+  },
+  {
+   "theme": "dark",
+   "name": "reduced-motion 시 transform 없음",
+   "ok": true,
+   "detail": "none"
+  }
+ ]
+}

@@ -15,7 +15,7 @@
 | frontend-design (Anthropic 플러그인) | VERIFIED | `frontend-design@anthropic-plugin-directory` 1.1.1-e599fbcef8b3, scope=project | `claude plugin install frontend-design@anthropic-plugin-directory --scope project` 성공. 문서의 `@claude-plugins-official`은 "not found in marketplace"로 실패했다. `claude plugin list`에서 enabled 확인. 신규 세션 init에 `frontend-design:frontend-design` 로드. D1 시안 설계 시 SKILL.md 지침(2-pass 계획, AI 기본값 회피 목록)을 적용했다. | 무료. `.claude/settings.json`의 `enabledPlugins`. 플러그인 캐시는 `~/.claude/plugins`(컨테이너 휘발)라 새 환경에서는 재설치가 필요하다. |
 | UI UX Pro Max | VERIFIED | `ui-ux-pro-max-cli@2.15.0`, 원본 저장소 eceaaca4 | `npx -y ui-ux-pro-max-cli@2.15.0 init --ai claude` 성공. `search.py --design-system`, `--domain ux`, `--domain color` 실행 결과는 DESIGN.md 'UI UX Pro Max 활용 기록'에 있다. | MIT. 무료. CLI가 함께 설치한 보조 스킬 6개(design, banner-design, brand, slides, ui-styling, design-system)는 **삭제했다**. 사유: 범위 밖, Gemini 외부 API 사용, shadcn 기본 테마 유도, 지침 중복(docs/13 중복 금지). |
 | Impeccable | VERIFIED | `pbakaus/impeccable` 683700b5, skill v4.13.1, engine 0.1.35 | `npx -y skills@1.10.0 add pbakaus/impeccable --skill impeccable -a claude-code -y`. `scripts/impeccable context` 실행 성공. `scripts/impeccable detect --json` 실행: 1차 1건(빗금 그라데이션 advisory) → 수정 → 0건. | Apache-2.0. 엔진 바이너리는 첫 실행 때 `~/.impeccable/bin`에 내려받는다. `engine-checksums.txt`로 SHA-256을 검증한다. 저장소 밖이다. **자동 hook은 켜지 않았다**(opt-in, `impeccable hooks on`). |
-| Emil Kowalski skills | INSTALLED | `emilkowalski/skills` f2a50de0: `emil-design-eng`, `review-animations`, `animation-performance` | skills CLI로 설치했고 신규 세션 init에서 로드를 확인했다. 시안에는 모션을 넣지 않아 호출하지 않았다. D3 인터랙션 작업에서 사용한다. | MIT |
+| Emil Kowalski skills | VERIFIED | `emilkowalski/skills` f2a50de0: `emil-design-eng`, `review-animations`, `animation-performance` | skills CLI로 설치했고 신규 세션 init에서 로드를 확인했다. D2에서 `emil-design-eng`를 호출해 모션 토큰과 규칙을 정했다(DESIGN.md '모션 규칙'). reduced-motion 동작은 Playwright로 확인했다. `review-animations`, `animation-performance`는 아직 호출하지 않았다. | MIT |
 | Web Design Guidelines | VERIFIED | `vercel-labs/agent-skills` 5a37a632, skill 1.1.0, 규칙 스냅샷 web-interface-guidelines@434b7f91 (번들, 네트워크 조회 없음) | 신규 세션에서 Skill 호출 시 "Launching skill: web-design-guidelines" 확인(`reviews/T00-UI-mcp` 1차 로그). D1 시안을 `references/command.md` 규칙으로 점검하고 수정했다(reviews/D1-directions/README.md). | MIT(README 표기, LICENSE 파일 없음) |
 | now-ui-research / build / review | VERIFIED(로드) | 프로젝트 자체 | 신규 세션 init 스킬 목록에 3개 모두 로드됨. **이 작업 세션 안에서는 Skill 도구 호출이 `Unknown skill`로 실패**했다. 세션 시작 후 `.claude/skills`를 만들었기 때문이다. 그래서 SKILL.md를 직접 읽고 절차대로 수행했다. 다음 세션부터 정상 호출 가능하다. | — |
 
@@ -44,4 +44,5 @@
 
 - 사용자 Windows 환경: `scripts/setup-ui-tools.ps1`과 `scripts/mcp.windows.example.json`은 실행하지 않았다.
 - Mobbin·Figma 연결: 사용자 결정 필요(아래 PROGRESS 승인 요청).
-- Emil 스킬 실사용, Impeccable `critique/audit` 전체 리뷰: D3·D4 단계에서 실제 구현 화면을 대상으로 한다.
+- Impeccable `critique/audit` 전체 리뷰: production 화면을 대상으로 한다. D2에서는 `detect`만 실행했다(파일 + 렌더된 갤러리 URL 12건, `reviews/D2-design-system`).
+- Web Design Guidelines: D2에서 `packages/ui`를 규칙 스냅샷 434b7f91로 점검했다(수정 2종, 예외 4건).
