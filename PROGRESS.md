@@ -10,7 +10,7 @@
 | T01-UI D0 레퍼런스 조사 | DONE 1차 (무료 대체 경로, 30건). 진행/재계산 실제 앱 화면은 NO_EVIDENCE |
 | T01-UI D1 디자인 방향 | DONE. A/B 반려 → C/D 제출 → **승인(2026-12-04)**: C 라이트 + D 스타일 다크 + Pretendard (ADR-019) |
 | D2 디자인 시스템 `packages/ui` | DONE (갤러리 기준). 토큰·컴포넌트·Playwright QA 완료. 실제 기기 미검증. production 화면 미작성 |
-| 프레임워크 실측 비교 (T01) | DONE (mock 벤치마크, 2026-12-04). 기능 14/14 동등. ADR-021 제안: Vite + TanStack Router 유지, **사용자 승인 대기** |
+| 프레임워크 실측 비교 (T01) | DONE (mock 벤치마크, 2026-12-04). 기능 14/14 동등. ADR-021 **승인(2026-12-04)**: Vite + TanStack Router 유지 |
 | API 계약 및 전국 실데이터 검증 | TODO: 인증키/요금/권한 및 샘플링 필요 |
 | 정식 프로젝트 초기화/DB/프론트/백엔드 | TODO |
 | 실제 사용자 검증/공개 배포 | TODO |
@@ -108,7 +108,7 @@
   - Supabase Realtime 실연동
   - PWA
   - Start 실제 배포 어댑터
-- 사용자 승인 필요: ADR-021(Vite 유지, Start는 SEO 확장 경로, Next 제외). 승인 전에는 T04(정식 저장소·CI)를 시작하지 않는다
+- 사용자 승인: ADR-021 승인(2026-12-04, 사용자 "ㄱㄱ"). Vite 유지, Start는 SEO 확장 경로, Next 제외. T04 시작 가능
 - 다음 작업: T02 API 제공처 계약 확인, T03 전국 데이터 샘플링(인증키 필요 시 BLOCKED)
 
 ## 작업 기록 템플릿
