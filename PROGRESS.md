@@ -11,7 +11,8 @@
 | T01-UI D1 디자인 방향 | DONE. A/B 반려 → C/D 제출 → **승인(2026-12-04)**: C 라이트 + D 스타일 다크 + Pretendard (ADR-019) |
 | D2 디자인 시스템 `packages/ui` | DONE (갤러리 기준). 토큰·컴포넌트·Playwright QA 완료. 실제 기기 미검증. production 화면 미작성 |
 | 프레임워크 실측 비교 (T01) | DONE (mock 벤치마크, 2026-12-04). 기능 14/14 동등. ADR-021 **승인(2026-12-04)**: Vite + TanStack Router 유지 |
-| API 계약 및 전국 실데이터 검증 | TODO: 인증키/요금/권한 및 샘플링 필요 |
+| API 제공처 계약 확인 (T02) | DONE(공식 문서·키 없는 실측 기준, 2026-12-04). docs/15. TMAP 유료 단가·지도 결합 조항·헤더명은 미확인 |
+| 전국 데이터 샘플링 (T03) | PARTIAL. 표준데이터(축제·공연행사) 16개 시도 실측 완료. TourAPI·상가·TMAP 실호출은 **BLOCKED(인증키 없음)** |
 | 정식 프로젝트 초기화/DB/프론트/백엔드 | TODO |
 | 실제 사용자 검증/공개 배포 | TODO |
 
@@ -110,6 +111,29 @@
   - Start 실제 배포 어댑터
 - 사용자 승인: ADR-021 승인(2026-12-04, 사용자 "ㄱㄱ"). Vite 유지, Start는 SEO 확장 경로, Next 제외. T04 시작 가능
 - 다음 작업: T02 API 제공처 계약 확인, T03 전국 데이터 샘플링(인증키 필요 시 BLOCKED)
+
+### 2026-12-04 / T02 제공처 계약 확인, T03 표본 조사
+- 변경 파일: `docs/15-provider-contracts.md`(신규), `docs/05-data.md`, `docs/12-evidence.md`, `README.md`, `experiments/data/*`(신규 패키지 `@now-exp/data`), `pnpm-workspace.yaml`, `biome.json`, ADR-022(제안)
+- 근거 수집: 공공데이터포털 데이터 페이지 4종, 첨부 매뉴얼(TourAPI 활용매뉴얼 v4.4 docx, 상가 OpenAPI 활용가이드 260805 hwp → pyhwp 0.1b15로 변환, 스크래치에서만 사용), TMAP API·대중교통 약관과 경로 문서. 표준데이터 CSV 2종은 포털 다운로드 버튼으로 받았다(CAPTCHA 없음). 원본은 커밋하지 않았다
+- 실측:
+  - data.go.kr 키 전달: 헤더(`Authorization`, `serviceKey`)는 무시되고 쿼리 `serviceKey`만 인식(더미 값으로 코드 20 vs 30 확인)
+  - 오류 봉투: 키 없음 HTTP 401 코드 20, 미등록 키 HTTP 403 코드 30. TMAP 미인증 HTTP 401
+  - 표준데이터: 축제 1,390건 중 진행·예정 31건, 공연행사 10,790건 중 186건. 대전·세종은 둘 다 0건. 세종 공연행사 좌표 0%
+- 발견:
+  - TourAPI v4.4에서 areaCode 삭제, 법정동 코드·신분류체계로 대체
+  - 2026-07-01 광역자치단체 16개(전남광주통합특별시). ADR-001과 충돌 → ADR-022 제안
+  - 운영시간·요금은 모든 공공 API에서 자유 텍스트이거나 없음
+  - TMAP 응답 24시간 이상 저장·사용 금지, 대중교통 무료 일 10건
+- 테스트: `@now-exp/data` 14/14 pass(node:test), typecheck 통과, `biome check .` 오류 0(기존 설정 deprecated 안내 1건)
+- 미실행/차단:
+  - TourAPI·상가 실호출: 인증키 없음. `live-sample.ts`는 작성만 했고 실행하지 않았다(키 없을 때 종료 코드 3 확인)
+  - data.go.kr 키는 쿼리 파라미터라 이 환경의 네트워크 비밀(헤더 주입)로 넣을 수 없다
+  - TMAP: 가입·앱키 없음
+- 사용자 결정 필요:
+  1. ADR-022 승인(전국 = 현행 광역자치단체, 현재 16개)
+  2. data.go.kr 키 실호출 방법: 개인 환경의 환경 변수로 넣기 vs 사용자 PC에서 스크립트 실행
+  3. TMAP 가입 여부(무료 한도 내 검증)
+- 다음 작업: T04(Vite 기준 저장소·CI). 키가 생기면 T03 실호출을 병행한다
 
 ## 작업 기록 템플릿
 

@@ -9,6 +9,8 @@
     "includes": [
       "packages/**",
       "experiments/frontend/**",
+      "experiments/data/**",
+      "!experiments/data/results",
       "!**/.next",
       "!**/routeTree.gen.ts",
       "!**/next-env.d.ts",

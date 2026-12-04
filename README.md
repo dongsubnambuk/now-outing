@@ -31,6 +31,7 @@
 | [10 QA·출시 검증](docs/10-qa-release.md) | 테스트, 전국 데이터 및 수요 검증 |
 | [11 개발 백로그](docs/11-roadmap.md) | 작업 순서, 완료 조건, 의존성 |
 | [12 출처·현재 상태](docs/12-evidence.md) | 확인 사실, 미검증 항목, 이전 PoC |
+| [15 제공처 계약·커버리지](docs/15-provider-contracts.md) | T02 API 계약, 실패 정책, T03 표본 결과 |
 | [DECISIONS.md](DECISIONS.md) | 설계 결정 기록(ADR) |
 | [PROGRESS.md](PROGRESS.md) | 인수인계 및 개발 진행 관리 |
 
