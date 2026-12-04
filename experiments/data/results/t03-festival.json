@@ -1,0 +1,188 @@
+{
+  "source": {
+    "dataset": "전국문화축제표준데이터",
+    "url": "https://www.data.go.kr/data/15013104/standard.do",
+    "retrieval": "공공데이터포털 파일 다운로드(CSV). API 키 불필요",
+    "sha256": "253b31d7aa343a47d61181fec08bd75e2812869253b9c98c9c5f9a3208b7cfe1",
+    "bytes": 452676
+  },
+  "sidoTableAsOf": "2026-07",
+  "kind": "festival",
+  "referenceDate": "2026-12-04",
+  "totalRows": 1390,
+  "malformedRows": 0,
+  "invalidDateRows": 0,
+  "duplicateRows": 22,
+  "coord": {
+    "valid": 1146,
+    "swapped": 0,
+    "missing": 244,
+    "outside": 0
+  },
+  "regionBasis": {
+    "roadAddress": 1168,
+    "lotAddress": 219,
+    "provider": 3,
+    "ambiguous": 0,
+    "unmatched": 0
+  },
+  "dataReferenceDate": {
+    "min": "2018-05-01",
+    "max": "2026-11-26"
+  },
+  "regions": [
+    {
+      "code": "11",
+      "name": "서울특별시",
+      "rows": 195,
+      "activeOrUpcoming": 2,
+      "within90d": 2,
+      "validCoord": 139,
+      "legacyAddress": 0
+    },
+    {
+      "code": "12",
+      "name": "전남광주통합특별시",
+      "rows": 172,
+      "activeOrUpcoming": 3,
+      "within90d": 3,
+      "validCoord": 133,
+      "legacyAddress": 57
+    },
+    {
+      "code": "26",
+      "name": "부산광역시",
+      "rows": 46,
+      "activeOrUpcoming": 3,
+      "within90d": 3,
+      "validCoord": 46,
+      "legacyAddress": 0
+    },
+    {
+      "code": "27",
+      "name": "대구광역시",
+      "rows": 57,
+      "activeOrUpcoming": 4,
+      "within90d": 4,
+      "validCoord": 55,
+      "legacyAddress": 0
+    },
+    {
+      "code": "28",
+      "name": "인천광역시",
+      "rows": 52,
+      "activeOrUpcoming": 2,
+      "within90d": 2,
+      "validCoord": 35,
+      "legacyAddress": 0
+    },
+    {
+      "code": "30",
+      "name": "대전광역시",
+      "rows": 13,
+      "activeOrUpcoming": 0,
+      "within90d": 0,
+      "validCoord": 11,
+      "legacyAddress": 0
+    },
+    {
+      "code": "31",
+      "name": "울산광역시",
+      "rows": 28,
+      "activeOrUpcoming": 0,
+      "within90d": 0,
+      "validCoord": 28,
+      "legacyAddress": 0
+    },
+    {
+      "code": "36",
+      "name": "세종특별자치시",
+      "rows": 5,
+      "activeOrUpcoming": 0,
+      "within90d": 0,
+      "validCoord": 5,
+      "legacyAddress": 0
+    },
+    {
+      "code": "41",
+      "name": "경기도",
+      "rows": 243,
+      "activeOrUpcoming": 1,
+      "within90d": 1,
+      "validCoord": 228,
+      "legacyAddress": 0
+    },
+    {
+      "code": "43",
+      "name": "충청북도",
+      "rows": 59,
+      "activeOrUpcoming": 0,
+      "within90d": 0,
+      "validCoord": 44,
+      "legacyAddress": 0
+    },
+    {
+      "code": "44",
+      "name": "충청남도",
+      "rows": 120,
+      "activeOrUpcoming": 4,
+      "within90d": 4,
+      "validCoord": 102,
+      "legacyAddress": 0
+    },
+    {
+      "code": "47",
+      "name": "경상북도",
+      "rows": 97,
+      "activeOrUpcoming": 2,
+      "within90d": 2,
+      "validCoord": 74,
+      "legacyAddress": 0
+    },
+    {
+      "code": "48",
+      "name": "경상남도",
+      "rows": 88,
+      "activeOrUpcoming": 2,
+      "within90d": 2,
+      "validCoord": 63,
+      "legacyAddress": 0
+    },
+    {
+      "code": "50",
+      "name": "제주특별자치도",
+      "rows": 50,
+      "activeOrUpcoming": 1,
+      "within90d": 1,
+      "validCoord": 48,
+      "legacyAddress": 0
+    },
+    {
+      "code": "51",
+      "name": "강원특별자치도",
+      "rows": 96,
+      "activeOrUpcoming": 5,
+      "within90d": 3,
+      "validCoord": 83,
+      "legacyAddress": 0
+    },
+    {
+      "code": "52",
+      "name": "전북특별자치도",
+      "rows": 69,
+      "activeOrUpcoming": 2,
+      "within90d": 2,
+      "validCoord": 52,
+      "legacyAddress": 0
+    },
+    {
+      "code": "unknown",
+      "name": "시도 판별 불가",
+      "rows": 0,
+      "activeOrUpcoming": 0,
+      "within90d": 0,
+      "validCoord": 0,
+      "legacyAddress": 0
+    }
+  ]
+}

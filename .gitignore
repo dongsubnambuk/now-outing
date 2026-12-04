@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+design/reviews/_playwright-mcp/
+design/research/_private/
+*.log
+packages/ui/dist-gallery/
+# T01 실험 빌드 산출물
+.next/
+.tanstack/
+experiments/frontend/next/next-env.d.ts

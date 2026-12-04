@@ -1,0 +1,29 @@
+# 2026-12-04 claude -p --model sonnet 신규 세션에서 Playwright/shadcn MCP 실호출 검증 (요약 로그)
+INIT mcp_servers: [('playwright', 'connected'), ('shadcn', 'connected')] claude_code_version: 2.1.336
+CALL ToolSearch {"query": "select:mcp__playwright__browser_resize,mcp__playwright__browser_navigate,mcp__playwright__browser_click,mcp__playwright__browser_snapshot,mcp__playwright__browser_take_screenshot,mcp__shadc
+  ->       
+CALL mcp__playwright__browser_resize {"width": 390, "height": 844}
+  -> ### Ran Playwright code | ```js | await page.setViewportSize({ width: 390, height: 844 }); | ``` | ### Page | - Page URL: about:blank
+CALL mcp__playwright__browser_navigate {"url": "http://127.0.0.1:4173/"}
+  -> ### Ran Playwright code | ```js | await page.goto('http://127.0.0.1:4173/'); | ``` | ### Page | - Page URL: http://127.0.0.1:4173/ | - Page Title: MCP 검증 페이지 | - Console: 1 errors, 0 warnings | ### Snapshot | - [Snapshot](design/reviews/_playwright-mcp/page-2026-12-04T02-03-46-662Z.yml) | ### Events | - New console entries: design/reviews/_playwright-mcp/console-2026-12-04T02-03-46-534Z.log#L1
+CALL mcp__playwright__browser_snapshot {}
+  -> ### Page | - Page URL: http://127.0.0.1:4173/ | - Page Title: MCP 검증 페이지 | - Console: 1 errors, 0 warnings | ### Snapshot | ```yaml | - generic [active] [ref=e1]: |   - heading "대기" [level=1] [ref=e2] |   - button "확인 버튼" [ref=e3] | ```
+CALL mcp__playwright__browser_click {"element": "확인 버튼", "target": "e3"}
+  -> ### Ran Playwright code | ```js | await page.getByRole('button', { name: '확인 버튼' }).click(); | ``` | ### Page | - Page URL: http://127.0.0.1:4173/ | - Page Title: MCP 검증 페이지 | - Console: 1 errors, 0 warnings | ### Snapshot | - [Snapshot](design/reviews/_playwright-mcp/page-2026-12-04T02-03-48-909Z.yml)
+CALL mcp__playwright__browser_snapshot {}
+  -> ### Page | - Page URL: http://127.0.0.1:4173/ | - Page Title: MCP 검증 페이지 | - Console: 1 errors, 0 warnings | ### Snapshot | ```yaml | - generic [ref=e1]: |   - heading "클릭됨 390px" [level=1] [ref=e4] |   - button "확인 버튼" [active] [ref=e3] | ```
+CALL mcp__playwright__browser_take_screenshot {"scale": "css", "filename": "T00-mcp-390.png"}
+  -> ### Result | - [Screenshot of viewport](./T00-mcp-390.png) | ### Ran Playwright code | ```js | // Screenshot viewport and save it as ./T00-mcp-390.png | await page.screenshot({ |   path: './T00-mcp-390.png', |   scale: 'css', |   type: 'png' | }); | ```
+CALL mcp__shadcn__list_items_in_registries {"registries": ["@shadcn"], "limit": 5}
+CALL mcp__shadcn__view_items_in_registries {"items": ["@shadcn/drawer"]}
+  -> Found 471 items in registries @shadcn: |  | Showing items 1-5 of 471: |  | - index (registry:style) [@shadcn]  |   Add command: `npx shadcn@latest add @shadcn/index` |  | - style (registry:style) [@shadcn]  |   Add command: `npx shadcn@latest add @shadcn/style` |  | - accordion (registry:ui) [@shadcn]  |   Add command: `npx shadcn@latest add @shadcn/accordion` |  | - alert (registry:ui) [@shadcn]  |   Add command: `npx shadcn@latest add @shadcn/alert` |  | - alert-dialog (registry:ui) [@shadcn]  |   Add command: `npx shadcn@latest add @shadcn/alert-dialog` |  | More items available. Use offset: 5 to see the next page.
+  -> Item Details: |  | ## drawer | **Type:** registry:ui | **Files:** 1 file(s) | **Dependencies:** cn, vaul
+RESULT: Raw results:
+
+1. **Resize:** the viewport is now 390x844.
+2. **Navigate:** http://127.0.0.1:4173/ loaded. The page title is "MCP 검증 페이지". The console shows 1 error. I didn't open the log, which was saved to `design/reviews/_playwright-mcp/console-2026-12-04T02-03-46-534Z.log`.
+3. **Click:** the "확인 버튼" button (ref e3) was clicked.
+4. **Snapshot:** the h1 text is **"클릭됨 390px"**. Before the click it was "대기".
+5. **Screenshot:** the screenshot is saved as `./T00-mcp-390.png`. Playwright resolved the filename against the workspace root.
+6. **shadcn list:** `@shadcn` has **471** items in total. The first 5 are `index`, `style`, `accordion`, `alert` and `alert-dialog`.
+7. **shadcn view:** `@shadcn/drawer` is a `registry:ui` item with 1 file. Its dependencies are **cn, vaul**.

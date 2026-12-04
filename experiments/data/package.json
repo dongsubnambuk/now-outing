@@ -1,0 +1,14 @@
+{
+  "name": "@now-exp/data",
+  "version": "0.0.0",
+  "private": true,
+  "description": "T02/T03 데이터 제공처 검증 스크립트. 정식 수집 파이프라인이 아니다. 원본 데이터는 커밋하지 않는다",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --test \"test/**/*.test.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5"
+  }
+}

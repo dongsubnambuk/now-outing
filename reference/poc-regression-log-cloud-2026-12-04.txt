@@ -1,0 +1,213 @@
+# PoC 회귀 재실행 2026-12-04T02:00:35Z / Linux cloud container / node v22.23.5 / tsc Version 5.8.3
+# 명령: 임시 디렉터리에서 npm install typescript@5.8.3 && npm test
+
+> now-data-poc@0.2.0 test
+> npm run build && node --test test/*.test.mjs
+
+
+> now-data-poc@0.2.0 build
+> tsc -p tsconfig.json
+
+TAP version 13
+# Subtest: tour normalization
+ok 1 - tour normalization
+  ---
+  duration_ms: 1.9614
+  type: 'test'
+  ...
+# Subtest: commercial category and unknown data
+ok 2 - commercial category and unknown data
+  ---
+  duration_ms: 0.319392
+  type: 'test'
+  ...
+# Subtest: unsupported category rejected
+ok 3 - unsupported category rejected
+  ---
+  duration_ms: 0.203509
+  type: 'test'
+  ...
+# Subtest: missing and reversed coordinates rejected
+ok 4 - missing and reversed coordinates rejected
+  ---
+  duration_ms: 0.2078
+  type: 'test'
+  ...
+# Subtest: same id dedup and newer source preserved
+ok 5 - same id dedup and newer source preserved
+  ---
+  duration_ms: 0.392303
+  type: 'test'
+  ...
+# Subtest: same title different id stays distinct
+ok 6 - same title different id stays distinct
+  ---
+  duration_ms: 0.296029
+  type: 'test'
+  ...
+# Subtest: event dates and expired exclusion
+ok 7 - event dates and expired exclusion
+  ---
+  duration_ms: 0.298763
+  type: 'test'
+  ...
+# Subtest: invalid dates rejected
+ok 8 - invalid dates rejected
+  ---
+  duration_ms: 0.226376
+  type: 'test'
+  ...
+# Subtest: event times do not imply visit duration
+ok 9 - event times do not imply visit duration
+  ---
+  duration_ms: 0.527364
+  type: 'test'
+  ...
+# Subtest: nearby across administrative boundaries
+ok 10 - nearby across administrative boundaries
+  ---
+  duration_ms: 0.546522
+  type: 'test'
+  ...
+# Subtest: CSV quotes BOM and line breaks
+ok 11 - CSV quotes BOM and line breaks
+  ---
+  duration_ms: 0.799443
+  type: 'test'
+  ...
+# Subtest: CSV malformed rows rejected
+ok 12 - CSV malformed rows rejected
+  ---
+  duration_ms: 0.186834
+  type: 'test'
+  ...
+# Subtest: decoded key encoded once and coordinates ordered
+ok 13 - decoded key encoded once and coordinates ordered
+  ---
+  duration_ms: 0.278718
+  type: 'test'
+  ...
+# Subtest: provider singleton shape
+ok 14 - provider singleton shape
+  ---
+  duration_ms: 15.514289
+  type: 'test'
+  ...
+# Subtest: provider error no key exposure
+ok 15 - provider error no key exposure
+  ---
+  duration_ms: 0.492628
+  type: 'test'
+  ...
+# Subtest: pagination completeness
+ok 16 - pagination completeness
+  ---
+  duration_ms: 0.506264
+  type: 'test'
+  ...
+# Subtest: page cap not complete
+ok 17 - page cap not complete
+  ---
+  duration_ms: 0.342008
+  type: 'test'
+  ...
+# Subtest: commercial response shape
+ok 18 - commercial response shape
+  ---
+  duration_ms: 0.352821
+  type: 'test'
+  ...
+# Subtest: two stops satisfy every member and return buffer
+ok 19 - two stops satisfy every member and return buffer
+  ---
+  duration_ms: 7.329167
+  type: 'test'
+  ...
+# Subtest: strictest budget excludes expensive stop
+ok 20 - strictest budget excludes expensive stop
+  ---
+  duration_ms: 0.201789
+  type: 'test'
+  ...
+# Subtest: one member veto excludes category
+ok 21 - one member veto excludes category
+  ---
+  duration_ms: 0.113387
+  type: 'test'
+  ...
+# Subtest: unknown price separated from feasible results
+ok 22 - unknown price separated from feasible results
+  ---
+  duration_ms: 0.558189
+  type: 'test'
+  ...
+# Subtest: unknown hours separated
+ok 23 - unknown hours separated
+  ---
+  duration_ms: 0.163468
+  type: 'test'
+  ...
+# Subtest: last entry and closing are enforced
+ok 24 - last entry and closing are enforced
+  ---
+  duration_ms: 0.104294
+  type: 'test'
+  ...
+# Subtest: arriving before last entry but finishing after close fails
+ok 25 - arriving before last entry but finishing after close fails
+  ---
+  duration_ms: 0.121912
+  type: 'test'
+  ...
+# Subtest: missing return leg is not guessed
+ok 26 - missing return leg is not guessed
+  ---
+  duration_ms: 0.126503
+  type: 'test'
+  ...
+# Subtest: unverified directions excluded
+ok 27 - unverified directions excluded
+  ---
+  duration_ms: 0.210021
+  type: 'test'
+  ...
+# Subtest: completed stops never revisited
+ok 28 - completed stops never revisited
+  ---
+  duration_ms: 0.279115
+  type: 'test'
+  ...
+# Subtest: delay can return no feasible route
+ok 29 - delay can return no feasible route
+  ---
+  duration_ms: 0.10744
+  type: 'test'
+  ...
+# Subtest: already spent money included
+ok 30 - already spent money included
+  ---
+  duration_ms: 0.078099
+  type: 'test'
+  ...
+# Subtest: travel fare counts toward budget
+ok 31 - travel fare counts toward budget
+  ---
+  duration_ms: 0.059941
+  type: 'test'
+  ...
+# Subtest: no participants rejected
+ok 32 - no participants rejected
+  ---
+  duration_ms: 0.141474
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 88.186004
+EXIT=0

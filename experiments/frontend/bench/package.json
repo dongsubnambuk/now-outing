@@ -1,0 +1,11 @@
+{
+  "name": "@now-exp/bench",
+  "version": "0.0.0",
+  "private": true,
+  "description": "T01 측정 스크립트. Playwright는 컨테이너 사전 설치본(전역)을 쓴다",
+  "type": "module",
+  "devDependencies": {
+    "axe-core": "4.14.0",
+    "lighthouse": "13.6.0"
+  }
+}

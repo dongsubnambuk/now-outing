@@ -1,0 +1,97 @@
+/* 전역 기본값. tokens.css 다음에 불러온다. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--now-color-bg);
+  color: var(--now-color-text);
+  font: var(--now-text-body);
+  letter-spacing: var(--now-tracking-body);
+  /* 한글은 어절 단위로 줄바꿈하고, 긴 URL·영문만 강제로 끊는다 */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  touch-action: manipulation;
+}
+
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  letter-spacing: var(--now-tracking-heading);
+}
+
+:focus-visible {
+  outline: 3px solid var(--now-color-focus);
+  outline-offset: 2px;
+}
+
+.now-num,
+.now-hero__big,
+.now-stats dd,
+.now-schedule__time,
+.now-pin,
+.now-segments {
+  font-variant-numeric: tabular-nums;
+}
+
+.now-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

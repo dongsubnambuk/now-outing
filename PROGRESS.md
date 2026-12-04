@@ -1,0 +1,157 @@
+# 진행 현황 — 2026-12-04 (Phase 0 진행 중)
+
+| 단계 | 상태 |
+|---|---|
+| 시장·요구사항·전국 구조·기술 설계 | 문서 초안 작성 |
+| 이전 추천 엔진 PoC | 참고 ZIP 포함 |
+| 이전 데이터 파이프라인 PoC | 참고 ZIP 포함 |
+| T00 환경·PoC 감사 | DONE (2026-12-04, 클라우드 컨테이너). npm/GitHub 접속 정상 — 이전 EAI_AGAIN 차단 해소 |
+| T00-UI UI 도구 설치·검증 | DONE (Mobbin·Figma 제외 → BLOCKED: 계정/유료). design/TOOLS_STATUS.md |
+| T01-UI D0 레퍼런스 조사 | DONE 1차 (무료 대체 경로, 30건). 진행/재계산 실제 앱 화면은 NO_EVIDENCE |
+| T01-UI D1 디자인 방향 | DONE. A/B 반려 → C/D 제출 → **승인(2026-12-04)**: C 라이트 + D 스타일 다크 + Pretendard (ADR-019) |
+| D2 디자인 시스템 `packages/ui` | DONE (갤러리 기준). 토큰·컴포넌트·Playwright QA 완료. 실제 기기 미검증. production 화면 미작성 |
+| 프레임워크 실측 비교 (T01) | DONE (mock 벤치마크, 2026-12-04). 기능 14/14 동등. ADR-021 **승인(2026-12-04)**: Vite + TanStack Router 유지 |
+| API 제공처 계약 확인 (T02) | DONE(공식 문서·키 없는 실측 기준, 2026-12-04). docs/15. TMAP 유료 단가·지도 결합 조항·헤더명은 미확인 |
+| 전국 데이터 샘플링 (T03) | PARTIAL. 표준데이터(축제·공연행사) 16개 시도 실측 완료. TourAPI·상가·TMAP 실호출은 **BLOCKED(인증키 없음)** |
+| 정식 프로젝트 초기화/DB/프론트/백엔드 | TODO |
+| 실제 사용자 검증/공개 배포 | TODO |
+
+현재 작업: Phase 0. `START_HERE.md`의 프롬프트부터 실행. 실제 개발은 Claude Code 담당. 기존 PoC를 참고하되 production 구현으로 간주하지 않는다.
+
+## 작업 기록
+
+### 2026-12-04 / T00, T00-UI, D0, D1
+- 변경 파일: `.mcp.json`(Linux 형식, 버전 고정), `scripts/mcp.windows.example.json`, `scripts/setup-ui-tools.sh`(신규), `scripts/setup-ui-tools.ps1`(마켓플레이스 이름 수정, 버전 고정), `.claude/settings.json`, `.claude/skills/*`(외부 5종 + LICENSE), `skills-lock.json`, `.gitignore`, `design/*`, `prototypes/d1-directions/*`, `reference/poc-regression-log-cloud-2026-12-04.txt`, ADR-014~017
+- 환경: Claude Code 2.1.336 원격 컨테이너(Linux, root), Node v22.23.5, npm 10.9.9, pnpm 10.28.0, git 2.43.0, Python 3.13.18, Playwright 1.63.0 + Chromium 1243(사전 설치). 네트워크: npm, GitHub, 공개 웹 모두 접속됨(에이전트 프록시 경유)
+- 실행 명령: PoC `npm install typescript@5.8.3 && npm test`(임시 디렉터리). 스킬 설치 명령은 `scripts/setup-ui-tools.sh`. MCP 검증은 `claude -p --model sonnet --allowedTools "mcp__playwright__*,mcp__shadcn__*"`(신규 세션). 시안 렌더링은 `node prototypes/d1-directions/render.cjs`
+- 테스트/실측 결과:
+  - PoC 회귀 **32/32 pass, exit 0** (`reference/poc-regression-log-cloud-2026-12-04.txt`)
+  - Playwright MCP·shadcn MCP 신규 세션 `connected` 및 도구 호출 성공 (`design/reviews/T00-UI-mcp/verify-log.txt`)
+  - D1 시안 2종 × 4화면: 320/360/390 가로 넘침 0, 44px 미만 터치 0, axe 위반 0, Impeccable detect 0 (`design/reviews/D1-directions/`)
+- 미실행/차단:
+  - Mobbin(유료 Pro 이상 + OAuth), Figma(계정·좌석 한도): 사용자 결정 필요
+  - 이 작업 세션 안에서 프로젝트 스킬 Skill 도구 호출 불가(세션 시작 후 생성). SKILL.md를 직접 읽고 수행했다. 신규 세션에서는 로드를 확인했다
+  - Windows 설치 스크립트는 실행하지 않았다
+  - 프레임워크 비교(T01), API 계약(T02), 전국 데이터 샘플링(T03)은 이번 작업 범위 밖이다. 계획은 유지한다(docs/03, docs/05)
+- 다음 작업 / 사용자 승인 필요:
+  1. 디자인 방향 A/B/혼합 선택, 서체(OS 기본 vs Pretendard), 다크 모드 포함 여부
+  2. Mobbin·Figma 연결 여부(비용)
+  3. 승인과 별개로 T01 프레임워크 비교 실험(`experiments/frontend/{vite,start,next}`, 중립 UI)과 T02/T03 데이터 계약·커버리지 검증 진행
+
+### 2026-12-04 / D0-2, D1-2 (A/B 반려 후 재작업)
+- 요청: "디자인 다 별로인데 uibowl.io, wwit.design, notefolio.net(UI/UX), gdweb.co.kr 다 찾아서 다시 UI 초안 잡아봐"
+- 변경 파일: `design/REFERENCES.md`(R2 섹션), `design/DESIGN.md`(C/D 추가, A/B 반려 표시), `DECISIONS.md`(ADR-017 반려, ADR-018), `prototypes/d1-directions-v2/*`(신규), `design/reviews/D1-2-directions/*`
+- 조사: wwit 8개 페이지, notefolio 작업 2건 상세(POP!KON, CLOG) + 검색 목록, GDWEB MOBILE 부문 + 모잇·포동다이어리 스토어. 스크린샷은 저장소 밖(scratchpad)에만 둔다
+- 접근 제한: uibowl은 Vercel 봇 차단 403과 회원 전용 그리드 때문에 실제 화면을 보지 못했다(우회하지 않음). GDWEB은 robots.txt가 일반 봇을 막아 지정 범위의 몇 페이지만 열었다. 금요미식회는 http 링크라 열리지 않았다
+- 실행 명령: `node prototypes/d1-directions-v2/render.cjs design/reviews/D1-2-directions <axe.min.js> CD`, `.claude/skills/impeccable/scripts/impeccable detect --json prototypes/d1-directions-v2`
+- 결과: 시안 2종 × 4화면, 320/360/390/768 가로 넘침 0, 44px 미만 터치 0, axe 위반 0(390), 콘솔 오류 0, Impeccable detect 0. 수정 이력 11건은 `design/reviews/D1-2-directions/README.md`
+- 미실행: 실제 터치·포커스 트랩·키보드 방향키, 실제 지도 SDK, 모션, Impeccable critique(승인 후)
+- 사용자 승인 필요: 방향 C/D/혼합, 서체(OS 기본 vs Pretendard), 다크 모드 포함 여부. uibowl 화면이 꼭 필요하면 사용자 구독 계정으로 직접 확인해야 한다
+
+### 2026-12-04 / D2 디자인 시스템
+- 요청: "C로 가고 다크모드는 D 스타일로, Pretendard 써줘" → 디자인 시스템·공통 컴포넌트, Playwright 검증, Impeccable·WDG 리뷰
+- 변경 파일:
+  - 루트: `package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`, `.npmrc`(save-exact, engine-strict), `tsconfig.base.json`, `biome.json`, `.gitignore`
+  - `packages/ui/*`: 토큰, 형식 함수, 컴포넌트 13파일, 스타일, 갤러리, `gallery/qa.cjs`, 테스트
+  - 문서: `design/DESIGN.md`(승인 기록, 토큰, 컴포넌트), `DECISIONS.md`(ADR-018 승인, ADR-019, ADR-020), `design/THIRD_PARTY_NOTICES.md`(Pretendard), `design/TOOLS_STATUS.md`
+- 의존성: 모두 정확한 버전으로 lockfile에 고정. React 19.3.1, TypeScript 7.0.2, Vite 8.3.8, Vitest 5.1.1, jsdom 31.0.1, Biome 2.6.8, axe-core 4.14.0, pretendard 1.3.9
+- 실행 명령과 결과 (실제 실행):
+  - `pnpm -r typecheck`: 통과
+  - `pnpm lint`: 오류·경고 0
+  - `pnpm -r test`: 54/54 통과
+  - `pnpm --filter @now/ui build`: 성공
+  - `node packages/ui/gallery/qa.cjs design/reviews/D2-design-system`: 렌더 60건 이슈 0, axe 12건 위반 0, 상호작용 38/38 통과
+  - Impeccable detect: 파일 0건, URL 12건 중 advisory 2건(갤러리 전용 화면, 수용)
+  - WDG: 수정 2종(로딩 문구 3곳, 워드마크 번역 방지), 예외 4건 기록
+- 상세: `design/reviews/D2-design-system/README.md` (수정 이력 10건)
+- 미실행/차단:
+  - 실제 기기(iOS Safari, Android Chrome)
+  - 실제 지도 SDK
+  - production 라우터·데이터 연결 화면
+  - Impeccable critique/audit 전체 리뷰
+- 다음 작업:
+  1. T01 프레임워크 실측 비교. `@now/ui`를 공통 UI로 쓸 수 있다
+  2. T02/T03 API 계약·전국 데이터 검증
+  3. production 화면은 T01 결정 후 시작한다
+- 사용자 결정 필요: Mobbin·Figma 연결 여부(비용)
+
+### 2026-12-04 / T01 프레임워크 비교
+- 요청: "now-outing에 push하고 T01 진행해"
+- push: `dongsubnambuk/now-outing`의 `claude/now-phase0` 브랜치. 원격 초기 커밋(README)을 병합해 main으로 PR을 열 수 있다. main에는 push하지 않았다
+- 변경 파일:
+  - `experiments/frontend/{shared,server,vite,start,next,bench}`(신규)
+  - `pnpm-workspace.yaml`(experiments 추가), `package.json`(루트 스크립트는 packages만, `exp:typecheck` 추가), `biome.json`(experiments 포함), `.gitignore`(.next, .tanstack)
+  - 문서: `docs/03`(T01 실측 결과), `DECISIONS.md`(ADR-003 상태, ADR-021)
+- 버전: 7일 이상 지난 최신 안정판. React 19.3.1, Vite 8.4.0, TanStack Router 1.170.46, Query 5.108.4, Start 1.169.7, Next 16.4.6, zod 4.6.7, Lighthouse 13.6.0
+- 실행 명령과 결과 (실제 실행):
+  - `node experiments/frontend/bench/spec-run.ts`: 세 앱 14/14
+  - `RUNS=5 node measure.ts all`: build, load, lighthouse, filter, realtime, hmr 완료
+    - seo는 1차 실행 때 hmr 단계가 Next 빌드 산출물을 지워 실패했다. 재빌드 후 `node measure.ts seo`로 다시 실행했다
+  - `node complexity.ts`
+  - `pnpm audit`: 취약점 0
+  - `pnpm exp:typecheck`: 통과
+  - `pnpm lint`: 오류 0
+- 측정 중 발견한 문제:
+  - 1차 측정 도중 lint가 세 앱 모두 컴포넌트 안에서 Link 컴포넌트를 만드는 문제를 찾았다(렌더마다 재마운트 가능)
+  - 측정을 중단하고 모듈 수준 컴포넌트와 useMemo로 고쳤다. 수정 뒤 전체를 다시 측정했다. 1차 결과는 버렸다
+- 주요 결과(상세 `docs/03`):
+
+  | 항목 | Vite | Start | Next |
+  |---|---|---|---|
+  | JS gzip | 137.9KB | 153.9KB | 191.0KB |
+  | 필터 p95 (CPU 4x) | 185ms | 185ms | 244ms |
+  | 실시간 p95 | 약 25ms | 약 25ms | 약 25ms |
+  | LCP | 906ms | 2,260ms | 1,413ms |
+  | SSR HTML | 없음 | 있음 | 있음 |
+- 미실행/한계:
+  - 실제 기기와 망, INP(RUM)
+  - 지도 SDK 2차 실험(T02 이후)
+  - Supabase Realtime 실연동
+  - PWA
+  - Start 실제 배포 어댑터
+- 사용자 승인: ADR-021 승인(2026-12-04, 사용자 "ㄱㄱ"). Vite 유지, Start는 SEO 확장 경로, Next 제외. T04 시작 가능
+- 다음 작업: T02 API 제공처 계약 확인, T03 전국 데이터 샘플링(인증키 필요 시 BLOCKED)
+
+### 2026-12-04 / T02 제공처 계약 확인, T03 표본 조사
+- 변경 파일: `docs/15-provider-contracts.md`(신규), `docs/05-data.md`, `docs/12-evidence.md`, `README.md`, `experiments/data/*`(신규 패키지 `@now-exp/data`), `pnpm-workspace.yaml`, `biome.json`, ADR-022(제안)
+- 근거 수집: 공공데이터포털 데이터 페이지 4종, 첨부 매뉴얼(TourAPI 활용매뉴얼 v4.4 docx, 상가 OpenAPI 활용가이드 260805 hwp → pyhwp 0.1b15로 변환, 스크래치에서만 사용), TMAP API·대중교통 약관과 경로 문서. 표준데이터 CSV 2종은 포털 다운로드 버튼으로 받았다(CAPTCHA 없음). 원본은 커밋하지 않았다
+- 실측:
+  - data.go.kr 키 전달: 헤더(`Authorization`, `serviceKey`)는 무시되고 쿼리 `serviceKey`만 인식(더미 값으로 코드 20 vs 30 확인)
+  - 오류 봉투: 키 없음 HTTP 401 코드 20, 미등록 키 HTTP 403 코드 30. TMAP 미인증 HTTP 401
+  - 표준데이터: 축제 1,390건 중 진행·예정 31건, 공연행사 10,790건 중 186건. 대전·세종은 둘 다 0건. 세종 공연행사 좌표 0%
+- 발견:
+  - TourAPI v4.4에서 areaCode 삭제, 법정동 코드·신분류체계로 대체
+  - 2026-07-01 광역자치단체 16개(전남광주통합특별시). ADR-001과 충돌 → ADR-022 제안
+  - 운영시간·요금은 모든 공공 API에서 자유 텍스트이거나 없음
+  - TMAP 응답 24시간 이상 저장·사용 금지, 대중교통 무료 일 10건
+- 테스트: `@now-exp/data` 14/14 pass(node:test), typecheck 통과, `biome check .` 오류 0(기존 설정 deprecated 안내 1건)
+- 미실행/차단:
+  - TourAPI·상가 실호출: 인증키 없음. `live-sample.ts`는 작성만 했고 실행하지 않았다(키 없을 때 종료 코드 3 확인)
+  - data.go.kr 키는 쿼리 파라미터라 이 환경의 네트워크 비밀(헤더 주입)로 넣을 수 없다
+  - TMAP: 가입·앱키 없음
+- 사용자 결정 필요:
+  1. ADR-022 승인(전국 = 현행 광역자치단체, 현재 16개)
+  2. data.go.kr 키 실호출 방법: 개인 환경의 환경 변수로 넣기 vs 사용자 PC에서 스크립트 실행
+  3. TMAP 가입 여부(무료 한도 내 검증)
+- 다음 작업: T04(Vite 기준 저장소·CI). 키가 생기면 T03 실호출을 병행한다
+
+## 작업 기록 템플릿
+
+- 날짜/작업 ID:
+- 변경 파일/ADR:
+- 실행 명령/환경:
+- 테스트/실측 결과(실제 로그 경로):
+- 미실행/차단 조건:
+- 다음 작업/사용자 승인 필요 사항:
+
+## 이전 PoC 재실행 기록
+
+- Node.js: v22.16.0, TypeScript: Version 5.8.3
+- 명령: 임시 압축 해제 디렉터리에서 `npm test` (설치된 전역 tsc 사용).
+- 종료 코드: 0. 상세 결과: `reference/poc-regression-log.txt`.
+- 실제 API 실호출 및 프론트엔드 비교는 포함하지 않음.
+
+## v1.3 UI 준비 상태 (2026-12-04 갱신)
+- 외부 스킬 5종 설치·로드 확인, Playwright/shadcn MCP 실호출 검증 완료. 상세는 `design/TOOLS_STATUS.md`
+- 레퍼런스 수집 1차 + 지정 레퍼런스 R2 완료(`design/REFERENCES.md`). 시안 A/B 반려, 시안 C/D 제출(`design/DESIGN.md`)
+- 디자인 승인: 완료(2026-12-04, C + D 스타일 다크 + Pretendard). 디자인 시스템 `packages/ui`는 갤러리로 브라우저 QA 완료. production UI는 미작성
