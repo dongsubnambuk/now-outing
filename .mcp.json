@@ -2,24 +2,13 @@
   "mcpServers": {
     "playwright": {
       "type": "stdio",
-      "command": "cmd",
-      "args": [
-        "/c",
-        "npx",
-        "-y",
-        "@playwright/mcp@latest"
-      ]
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@0.0.86", "--isolated", "--output-dir", "design/reviews/_playwright-mcp"]
     },
     "shadcn": {
       "type": "stdio",
-      "command": "cmd",
-      "args": [
-        "/c",
-        "npx",
-        "-y",
-        "shadcn@latest",
-        "mcp"
-      ]
+      "command": "npx",
+      "args": ["-y", "shadcn@4.24.0", "mcp"]
     }
   }
 }

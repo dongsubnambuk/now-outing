@@ -19,3 +19,12 @@
 
 ## v1.3 추가 ADR
 - ADR-013 (사용자 요구 반영): 실제 서비스 UI 레퍼런스 + 디자인 스킬/MCP 기반 UI 설계, 디자인 승인 및 브라우저 QA 필수. 도구별 선택은 기준안, 유료/외부 쓰기는 승인 필요. docs/13~14 참고.
+
+## 2026-12-04 Phase 0 추가 ADR
+
+| ADR | 결정 | 상태 / 근거 |
+|---|---|---|
+| 014 | `.mcp.json`은 Linux/macOS 형식(`npx`)으로 하고 버전을 고정한다(`@playwright/mcp@0.0.86`, `shadcn@4.24.0`). Windows는 `scripts/mcp.windows.example.json`을 쓴다. 컨테이너 전용 설정(no-sandbox, 브라우저 경로)은 `settings.local.json`에 두고 커밋하지 않는다. | 승인 대기(기준안). 근거: 개발이 Linux 원격 세션에서 진행된다. `@latest`는 공급망 재현성이 없다. 검증 로그 `design/reviews/T00-UI-mcp/verify-log.txt`. 재검토: 사용자 Windows 로컬 개발 병행 시 |
+| 015 | Mobbin·Figma는 연결하지 않고 무료 대체 경로(공개 1st-party 웹을 Playwright로 실측, 공식 도움말, App Store 설명)로 D0를 수행한다. 시안 승인은 로컬 프로토타입 + 렌더 스크린샷으로 받는다. | 제안. 근거: 유료·계정 필요(TOOLS_STATUS). 영향: 진행/재계산 앱 내 화면 근거가 약하다(NO_EVIDENCE). 재검토: 사용자가 Mobbin Pro 또는 Figma 연결을 승인할 때 |
+| 016 | UI UX Pro Max는 핵심 스킬(`ui-ux-pro-max`)만 유지한다. CLI가 함께 설치하는 보조 스킬 6종은 삭제한다. 디자인 시스템 추천 결과는 불채택하고 UX 규칙만 채택한다. | 제안. 근거: docs/13 중복 금지, Gemini 외부 API 사용, shadcn 기본 테마 유도, 추천이 랜딩 페이지·그라데이션 기본값임(DESIGN.md 기록) |
+| 017 | D1 시안: A '시간표'와 B '한 번에 하나' 두 방향을 같은 fixture로 비교한다. 공통 원칙(설치 유도 없음, 끝나는 시각 표시, 미확인 정보 노출, 변경은 비교 후 방장 확정)은 두 방향 모두 적용한다. | **사용자 선택 대기**. 근거: REFERENCES R-*, `design/reviews/D1-directions/compare-*.png` |

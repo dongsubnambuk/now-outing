@@ -3,15 +3,15 @@ param([switch]$Install)
 $ErrorActionPreference = 'Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
 $steps = @(
-  @{Exe='claude'; Args=@('plugin','install','frontend-design@claude-plugins-official','--scope','project')},
-  @{Exe='npx.cmd'; Args=@('ui-ux-pro-max-cli','init','--ai','claude')},
-  @{Exe='npx.cmd'; Args=@('skills','add','pbakaus/impeccable','--skill','impeccable','-a','claude-code','-y')},
-  @{Exe='npx.cmd'; Args=@('skills','add','emilkowalski/skills','--skill','emil-design-eng','--skill','review-animations','-a','claude-code','-y')},
-  @{Exe='npx.cmd'; Args=@('skills','add','vercel-labs/agent-skills','--skill','web-design-guidelines','-a','claude-code','-y')}
+  @{Exe='claude'; Args=@('plugin','install','frontend-design@anthropic-plugin-directory','--scope','project')},
+  @{Exe='npx.cmd'; Args=@('-y','ui-ux-pro-max-cli@2.15.0','init','--ai','claude')},
+  @{Exe='npx.cmd'; Args=@('-y','skills@1.10.0','add','pbakaus/impeccable','--skill','impeccable','-a','claude-code','-y')},
+  @{Exe='npx.cmd'; Args=@('-y','skills@1.10.0','add','emilkowalski/skills','--skill','emil-design-eng','--skill','review-animations','--skill','animation-performance','-a','claude-code','-y')},
+  @{Exe='npx.cmd'; Args=@('-y','skills@1.10.0','add','vercel-labs/agent-skills','--skill','web-design-guidelines','-a','claude-code','-y')}
 )
 Write-Host 'Review source, licenses, permissions and CLI help before installing. See docs/13-ui-toolchain.md.'
 foreach ($s in $steps) { Write-Host ($s.Exe + ' ' + ($s.Args -join ' ')) }
-Write-Host 'Project .mcp.json already contains Playwright and shadcn (Windows). Review before approving. Do not duplicate plugin servers.'
+Write-Host 'Windows: copy scripts/mcp.windows.example.json to .mcp.json (cmd /c wrapper). Do not duplicate plugin servers.'
 if (-not $Install) { Write-Host 'Preview only. Use -Install after approval.'; exit 0 }
 foreach ($cmd in @('claude','npx.cmd','git')) { Get-Command $cmd -ErrorAction Stop | Out-Null }
 foreach ($s in $steps) {
