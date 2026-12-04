@@ -1,0 +1,46 @@
+# NOW — Claude Code 개발 인수인계 패키지
+
+기준일: 2026-12-04 (KST) · 문서 버전 1.3 · 서비스명 NOW는 가칭
+
+전국 어디서든 지금 할 만한 활동을 발견하고, 일행과 결정하고, 외출 중 상황 변화에 맞춰 남은 계획을 수정하는 모바일 우선 웹/PWA 서비스다. 이 패키지는 **개발 명세와 검증 기준**이며 완성 앱이 아니다.
+
+## 시작하기
+
+1. 압축을 풀고 이 폴더 내용을 신규 Git 저장소의 루트로 복사한다. 기존 저장소가 있다면 충돌을 먼저 검토한다.
+2. 해당 루트에서 `claude` 실행 후 `START_HERE.md`의 첫 요청문을 전달한다. `CLAUDE.md`가 프로젝트의 상시 개발 지침이다.
+3. 첫 작업은 실제 데이터 계약 검증과 프레임워크 비교 실험이다. 기술 선택 ADR과 결과를 작성한 뒤 본 개발로 진행한다.
+4. `reference/NOW_Data_Pipeline_v02.zip`은 이전 PoC의 참고용 사본이다. 개발용 소스로 바로 복제하지 말고 검토 및 회귀 테스트 후 필요한 모듈만 이관한다.
+
+## 문서 목록
+
+| 문서 | 목적 |
+|---|---|
+| [CLAUDE.md](CLAUDE.md) | 에이전트의 상시 규칙 |
+| [START_HERE.md](START_HERE.md) | 최초 실행 프롬프트, 단계별 요청문 |
+| [01 제품·시장·요구사항](docs/01-product.md) | 문제, 타깃, 경쟁, 목표 및 범위 |
+| [02 UX·IA](docs/02-ux.md) | 화면, 이용 흐름, 상태별 UI |
+| [03 기술 선정·벤치마크](docs/03-stack-benchmark.md) | Vite / Start / Next 비교와 실측 방법 |
+| [04 시스템 아키텍처](docs/04-architecture.md) | 모노레포, 백엔드, 배포, 의존성 |
+| [05 전국 데이터 전략](docs/05-data.md) | 공급처, 정규화, 검증, 라이선스 |
+| [06 DB 명세](docs/06-database.md) | ERD, 컬럼, 제약, RLS |
+| [07 API·실시간 계약](docs/07-api-realtime.md) | HTTP 계약, 세션 및 이벤트 |
+| [08 추천·재계산 엔진](docs/08-planner.md) | 최적화 문제, 제약, 알고리즘 |
+| [09 보안·운영·비용](docs/09-security-operations.md) | 개인정보, 사용량, 운영 정책 |
+| [10 QA·출시 검증](docs/10-qa-release.md) | 테스트, 전국 데이터 및 수요 검증 |
+| [11 개발 백로그](docs/11-roadmap.md) | 작업 순서, 완료 조건, 의존성 |
+| [12 출처·현재 상태](docs/12-evidence.md) | 확인 사실, 미검증 항목, 이전 PoC |
+| [DECISIONS.md](DECISIONS.md) | 설계 결정 기록(ADR) |
+| [PROGRESS.md](PROGRESS.md) | 인수인계 및 개발 진행 관리 |
+
+## 중요한 상태
+
+- 사용자 확정: 대한민국 전국 대상, 실제 코딩은 Claude Code로 진행.
+- 설계 기준안: React + TypeScript + Vite 8 + TanStack Router/Query, Supabase. Next.js 의무 사용 폐기. TanStack Start 1.0도 비교 후보이며 실제 벤치마크 후 결정.
+- 이전 PoC: 추천 및 데이터 변환 테스트 32건 통과 기록이 있음. 현행 제품 개발 완료를 뜻하지 않는다.
+- 외부 API 키, 실호출, 전국 데이터 커버리지, 브라우저 성능 실측, 사용자 수요, 위치정보 관련 법적 판단, 운영 요금은 미검증.
+- 이 문서는 기존 기획의 충돌을 해소하기 위한 기준안이다. 명시적으로 사용자 승인되지 않은 기술·디자인·정책은 ADR에 기록하여 검증 후 확정한다.
+
+## v1.3 UI 개발 도구 추가
+- [UI 도구 설치](docs/13-ui-toolchain.md), [디자인 워크플로 및 품질 게이트](docs/14-ui-design-workflow.md), [설치 스크립트](scripts/setup-ui-tools.ps1)
+- `.claude/skills/` 자체 UI 스킬 3개, `.mcp.json` (Windows Playwright/shadcn), `design/` 레퍼런스·디자인·도구 상태 템플릿 포함.
+- 외부 스킬 다운로드/연결은 미실행. `START_HERE.md` 최신 프롬프트로 시작하고 설치 전 도구/권한 검토. 구버전 UI 와이어프레임은 미승인 시각 예시다.
