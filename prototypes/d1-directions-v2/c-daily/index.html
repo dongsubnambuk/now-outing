@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2F4F6">
+<title>NOW 시안 C · 데일리 카드</title>
+<style>
+:root{
+  --bg:#F2F4F6; --surface:#FFFFFF; --sunk:#F7F8FA; --line:#E5E8EB;
+  --ink:#191F28; --ink2:#4E5968; --ink3:#6B7684;
+  --tomato:#FF5A36; --tomato-ink:#DB3B0E; --tomato-deep:#C2340C; --tomato-soft:#FFF0EB;
+  --ok:#00875A; --ok-ink:#00754F; --ok-soft:#E8F7F0;
+  --warn:#B8530A; --warn-soft:#FFF4E8;
+  --event:#1F6BFF; --event-soft:#EBF2FF;
+  --r-card:24px; --r-ctl:16px;
+  --shadow:0 1px 2px rgba(25,31,40,.04),0 6px 20px rgba(25,31,40,.06);
+  --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:#E9ECEF}
+body{margin:0 auto;max-width:480px;min-height:100dvh;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font);letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+button,a{font:inherit;color:inherit;touch-action:manipulation}
+button{border:0;background:none;padding:0;cursor:pointer}
+a{text-decoration:none}
+h1,h2,h3,p{margin:0}
+h1,h2{text-wrap:balance;letter-spacing:-.03em}
+.num{font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--event);outline-offset:2px;border-radius:8px}
+.ic{flex:none}
+main{padding:0 16px 132px}
+
+/* 상단 */
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px 6px;position:sticky;top:0;background:var(--bg);z-index:5}
+.logo{font-weight:900;font-size:22px;letter-spacing:-.04em;display:flex;align-items:baseline;gap:1px}
+.logo i{width:7px;height:7px;border-radius:50%;background:var(--tomato);display:inline-block}
+.pill{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 14px;border-radius:999px;background:var(--surface);font-weight:700;font-size:15px;box-shadow:var(--shadow)}
+.iconbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.iconbtn:hover,.pill:hover{background:var(--sunk)}
+.fixture{margin:4px 16px 10px;padding:8px 12px;border-radius:12px;background:#FFF8E1;color:#6B4E00;font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center}
+
+/* 카드 */
+.card{background:var(--surface);border-radius:var(--r-card);padding:20px;box-shadow:var(--shadow)}
+.card+.card,.sec+.sec,.card+.sec,.sec+.card{margin-top:12px}
+.sec-h{display:flex;align-items:center;justify-content:space-between;margin:28px 4px 12px}
+.sec-h h2{font-size:20px;font-weight:800}
+.more{display:inline-flex;align-items:center;min-height:44px;color:var(--ink2);font-size:14px;font-weight:600}
+
+/* 홈 히어로 */
+.hero .kicker{font-size:15px;font-weight:700;color:var(--ink2)}
+.hero-h{display:flex;align-items:center;justify-content:space-between;margin:-10px -6px -6px 0}
+.hero h1{font-size:15px;font-weight:700;color:var(--ink2)}
+.big{font-size:42px;line-height:1.15;font-weight:800;letter-spacing:-.04em;margin-top:4px}
+.big b{color:var(--tomato-ink);display:block}
+.until{margin-top:6px;font-size:16px;font-weight:600;color:var(--ink2)}
+.bar{position:relative;height:10px;border-radius:99px;background:var(--sunk);margin:18px 0 8px;overflow:hidden}
+.bar span{position:absolute;inset:0 auto 0 0;border-radius:99px;background:linear-gradient(90deg,#FFB199,var(--tomato))}
+.bar-l{display:flex;justify-content:space-between;font-size:13px;color:var(--ink3);font-weight:600}
+.conds{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:10px;background:var(--sunk);font-size:14px;font-weight:600;color:var(--ink2)}
+.edit{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:14px;font-weight:700;color:var(--tomato-ink)}
+
+/* 카테고리 격자 */
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cat{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 4px 12px;border-radius:20px;background:var(--surface);box-shadow:var(--shadow);font-size:15px;font-weight:700;min-height:44px}
+.cat:hover{background:var(--sunk)}
+.cat[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:-2px}
+
+/* 가로 카드 */
+.hscroll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 6px;overscroll-behavior-x:contain;scrollbar-width:none}
+.hscroll::-webkit-scrollbar{display:none}
+.pcard{flex:0 0 168px;scroll-snap-align:start;background:var(--surface);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.thumb{display:grid;place-items:center;height:112px;position:relative}
+.thumb .t-badge{position:absolute;left:10px;top:10px;padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.92);font-size:12px;font-weight:700;color:var(--ink2)}
+.pcard .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px}
+.pcard h3{font-size:16px;font-weight:700;line-height:1.35}
+.meta{font-size:14px;color:var(--ink2)}
+.st{display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:600}
+.st .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.st.ok{color:var(--ok-ink)} .st.event{color:var(--event)} .st.unknown{color:var(--ink2)}
+
+/* 초대 카드 */
+.invite{display:flex;align-items:center;gap:14px}
+.faces{display:flex}
+.face{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800;color:#fff;border:2px solid var(--surface)}
+.face+.face{margin-left:-10px}
+.face.empty{background:var(--sunk);color:var(--ink3);border:2px dashed #C9CED4}
+.invite p{font-size:14px;color:var(--ink2)}
+.invite strong{display:block;font-size:16px;color:var(--ink)}
+.btn-s{min-height:44px;padding:0 14px;border-radius:12px;background:var(--tomato-soft);color:var(--tomato-deep);font-weight:700;font-size:15px;white-space:nowrap}
+.btn-s:hover{background:#FFE3D9}
+
+/* 하단 CTA */
+.cta-wrap{position:fixed;left:0;right:0;bottom:0;z-index:20;max-width:480px;margin:0 auto;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(242,244,246,0),var(--bg) 30%)}
+.cta-wrap.white{background:linear-gradient(rgba(255,255,255,0),#fff 30%)}
+.cta{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:56px;border-radius:var(--r-ctl);background:var(--tomato-ink);color:#fff;font-size:17px;font-weight:800}
+.cta:hover{background:#C2340C}
+.cta .count{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:#fff;color:var(--tomato-ink);font-size:14px}
+.cta-note{text-align:center;font-size:13px;color:var(--ink2);margin-bottom:8px;font-weight:600}
+.cta-row{display:flex;gap:8px}
+.cta.sub{flex:0 0 34%;background:var(--sunk);color:var(--ink)}
+.cta.sub:hover{background:var(--line)}
+
+/* 탐색 */
+.explore{padding:0}
+.maparea{position:relative;height:330px;overflow:hidden}
+.mapsvg{position:absolute;inset:0;width:100%;height:100%}
+.map-top{position:absolute;left:12px;right:12px;top:10px;display:flex;gap:8px;z-index:2}
+.search{flex:1;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;border-radius:14px;background:#fff;box-shadow:var(--shadow);font-weight:700;font-size:15px}
+.search span{color:var(--ink2);font-weight:500}
+.round{width:48px;height:48px;border-radius:14px;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow)}
+.mpin{position:absolute;transform:translate(-50%,-100%);display:flex;align-items:center;gap:4px;padding:5px 9px 5px 5px;border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(25,31,40,.18);font-size:13px;font-weight:800;white-space:nowrap}
+.mpin::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:2px;z-index:-1}
+.mpin .mi{width:26px;height:26px;border-radius:50%;display:grid;place-items:center}
+.mpin.sel{background:var(--ink);color:#fff}
+.mpin.unk{color:var(--ink2)}
+.start{position:absolute;display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-50%);font-size:12px;font-weight:800}
+.start i{width:18px;height:18px;border-radius:50%;background:var(--event);border:3px solid #fff;box-shadow:0 0 0 6px rgba(31,107,255,.2)}
+.start b{margin-top:4px;padding:2px 6px;border-radius:6px;background:#fff}
+.sheet{position:relative;margin-top:-28px;background:#fff;border-radius:28px 28px 0 0;padding:10px 16px 140px;min-height:60vh;box-shadow:0 -6px 24px rgba(25,31,40,.08)}
+.handle{width:40px;height:5px;border-radius:3px;background:#D1D6DB;margin:0 auto 12px}
+.sheet-h{display:flex;align-items:center;justify-content:space-between}
+.sheet-h h1{font-size:22px;font-weight:800}
+.sheet-h h1 b{color:var(--tomato-ink)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:10px -16px 4px;padding:2px 16px;scrollbar-width:none;overscroll-behavior-x:contain}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:999px;background:var(--sunk);font-weight:700;font-size:15px;color:var(--ink2)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.row{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.row:last-of-type{border-bottom:0}
+.row .tile{flex:none;width:72px;height:72px;border-radius:18px;display:grid;place-items:center}
+.row .info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.row h2{font-size:17px;font-weight:700;letter-spacing:-.02em}
+.row h2 small{font-size:13px;font-weight:600;color:var(--ink3);margin-left:4px}
+.note{display:inline-flex;align-items:center;gap:4px;margin-top:4px;padding:3px 8px;border-radius:8px;background:var(--warn-soft);color:var(--warn);font-size:13px;font-weight:700;align-self:flex-start}
+.add{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);color:var(--ink);align-self:center}
+.add:hover{background:var(--sunk)}
+.add[aria-pressed=true]{background:var(--tomato-ink);border-color:var(--tomato-ink);color:#fff}
+.src{margin-top:8px;padding:12px 14px;border-radius:14px;background:var(--sunk);font-size:13px;color:var(--ink2);display:flex;gap:6px}
+
+/* 공동 선택 */
+.subtop{display:flex;align-items:center;gap:4px;padding:6px 8px;position:sticky;top:0;background:var(--bg);z-index:5}
+.subtop .t{flex:1;font-weight:700;font-size:16px;text-align:center;margin-right:44px}
+.q{font-size:28px;line-height:1.3;font-weight:800;margin:8px 4px 0}
+.q b{color:var(--tomato-ink)}
+.q-sub{margin:8px 4px 0;font-size:15px;color:var(--ink2)}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:18px 4px 20px}
+.seg span{height:6px;border-radius:3px;background:#DDE1E5}
+.seg span.on{background:var(--tomato)}
+.people li{display:flex;align-items:center;gap:12px;min-height:60px}
+.people li+li{border-top:1px solid var(--line)}
+.people .face{width:40px;height:40px;border:0;font-size:15px}
+.people .nm{flex:1;font-weight:700;font-size:16px}
+.people .nm small{margin-left:6px;padding:2px 6px;border-radius:6px;background:var(--sunk);font-size:12px;color:var(--ink2)}
+.state{font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:4px}
+.state.done{color:var(--ok-ink)} .state.choosing{color:var(--tomato-ink)} .state.invited{color:var(--ink2)}
+ul{list-style:none;margin:0;padding:0}
+.card h2{font-size:18px;font-weight:800}
+.card .h-sub{font-size:14px;color:var(--ink2);margin-top:2px}
+.likes{margin-top:14px;display:flex;flex-direction:column;gap:12px}
+.like{display:grid;grid-template-columns:40px 64px 1fr 40px;align-items:center;gap:10px;font-weight:700}
+.like .tile{width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+.like .track{height:12px;border-radius:6px;background:var(--sunk);overflow:hidden}
+.like .track span{display:block;height:100%;border-radius:6px;background:var(--tomato)}
+.like .c{text-align:right;color:var(--ink2);font-size:14px}
+.avoid{margin-top:16px;padding:12px 14px;border-radius:16px;background:var(--warn-soft);display:flex;align-items:center;gap:10px;font-size:14px;color:var(--warn);font-weight:700}
+.avoid .tile{background:#fff;border-radius:12px;width:40px;height:40px;display:grid;place-items:center;flex:none}
+.privacy{display:flex;gap:6px;align-items:flex-start;margin-top:14px;font-size:13px;color:var(--ink2)}
+.linkbox{display:flex;gap:8px;margin-top:14px}
+.linkbox .url{flex:1;display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:14px;background:var(--sunk);font-weight:600;color:var(--ink2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.linkbox button{min-height:48px;padding:0 14px;border-radius:14px;background:var(--ink);color:#fff;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.linkbox button.qr{background:var(--sunk);color:var(--ink);width:48px;padding:0;justify-content:center}
+.exp{margin-top:8px;font-size:13px;color:var(--ink2)}
+
+/* 진행 */
+.live{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:var(--tomato-soft);color:var(--tomato-deep);font-weight:800;font-size:14px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--tomato)}
+.now-card{display:flex;gap:16px;align-items:center}
+.now-card .tile{width:88px;height:88px;border-radius:22px;display:grid;place-items:center;flex:none}
+.now-card h1{font-size:22px;font-weight:800;line-height:1.3}
+.now-card .meta{font-size:15px}
+.delay{margin-top:14px;display:flex;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;background:var(--warn-soft);color:var(--warn);font-weight:700;font-size:15px}
+.sched li{display:grid;grid-template-columns:54px 20px 1fr;gap:10px;min-height:64px}
+.sched .tm{font-size:15px;font-weight:700;color:var(--ink2);padding-top:2px}
+.sched .ln{position:relative;display:flex;justify-content:center}
+.sched .ln::before{content:"";position:absolute;top:22px;bottom:-4px;width:2px;background:var(--line)}
+.sched li:last-child .ln::before{display:none}
+.sched .dot2{position:relative;width:16px;height:16px;border-radius:50%;margin-top:4px;background:#fff;border:2px solid #C9CED4}
+.sched .done .dot2{background:var(--ok);border-color:var(--ok);display:grid;place-items:center;color:#fff}
+.sched .current .dot2{background:var(--tomato);border-color:var(--tomato);box-shadow:0 0 0 5px rgba(255,90,54,.2)}
+.sched .nm{font-weight:700;font-size:16px}
+.sched .done .nm{color:var(--ink2);text-decoration:line-through;text-decoration-color:#B0B8C1}
+.sched .sm{font-size:14px;color:var(--ink2)}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.sum div{padding:14px;border-radius:16px;background:var(--sunk)}
+.sum dt{font-size:13px;color:var(--ink2);font-weight:600}
+.sum dd{margin:2px 0 0;font-size:18px;font-weight:800}
+dl{margin:0}
+
+/* 재계산 시트 */
+.dim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30}
+.rsheet{position:fixed;left:0;right:0;bottom:0;z-index:31;max-width:480px;margin:0 auto;background:#fff;border-radius:28px 28px 0 0;padding:10px 20px calc(16px + env(safe-area-inset-bottom));max-height:92dvh;overflow:auto;overscroll-behavior:contain}
+.rsheet h2{font-size:24px;font-weight:800;line-height:1.3;margin-top:10px}
+.rsheet .h-sub{margin-top:6px;font-size:15px;color:var(--ink2)}
+.base{margin-top:14px;font-size:14px;color:var(--ink2);font-weight:600}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.opt{display:block;width:100%;text-align:left;padding:16px;border-radius:20px;border:2px solid var(--line);background:#fff}
+.opt:hover{background:var(--sunk)}
+.opt[aria-checked=true]{border-color:var(--tomato-ink);background:#FFF8F5}
+.opt .oh{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800}
+.radio{width:24px;height:24px;border-radius:50%;border:2px solid #C9CED4;flex:none;display:grid;place-items:center}
+.opt[aria-checked=true] .radio{border-color:var(--tomato-ink);background:var(--tomato-ink);color:#fff}
+.ostats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.ostats div{padding:10px;border-radius:12px;background:var(--sunk)}
+.opt[aria-checked=true] .ostats div{background:#fff}
+.ostats dt{font-size:12px;color:var(--ink2);font-weight:600}
+.ostats dd{margin:2px 0 0;font-size:16px;font-weight:800;line-height:1.3}
+.ostats dd.w{color:var(--warn)} .ostats dd.g{color:var(--ok-ink)}
+.ostats dd small{display:block;font-size:12px;font-weight:600;color:var(--ink2)}
+.owarn{margin-top:10px;font-size:14px;font-weight:700;color:var(--warn);display:flex;gap:5px;align-items:center}
+.host-note{display:flex;gap:6px;justify-content:center;margin:14px 0 10px;font-size:13px;color:var(--ink2);font-weight:600}
+
+@media (hover:none){.cat:hover,.pill:hover,.add:hover,.opt:hover,.cta:hover{background:revert-layer}}
+@media (max-width:359px){.ostats{grid-template-columns:1fr 1fr}.ostats div:last-child{grid-column:1/-1}.big{font-size:36px}}
+@media (min-width:600px){html{background:#DDE1E5} body{box-shadow:0 0 0 1px #D1D6DB}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="../../d1-directions/shared/fixture.js"></script>
+<script src="../../d1-directions/shared/icons.js"></script>
+<script src="../shared/art.js"></script>
+<script>
+const F = window.NOW_FIXTURE;
+const TILE = { walk:'#E4F5E4', clay:'#FDE9DC', book:'#F1ECE5', arcade:'#DFF3F6', market:'#FFF0D2', karaoke:'#ECEFF3', all:'#F2F4F6' };
+const FACE = ['#FF5A36','#1F9D63','#3B6FE0','#8A6A3B'];
+const key = k => ART_KEY[k] || 'all';
+const won = n => n.toLocaleString('ko-KR') + '원';
+const status = c => c.statusTone === 'unknown'
+  ? `<span class="st unknown">${icon('alert',15)}${c.status}</span>`
+  : `<span class="st ${c.statusTone}"><span class="dot"></span>${c.status}</span>`;
+const fixtureBadge = `<aside class="fixture" aria-label="시안 안내">${icon('alert',16)}예시 화면이에요. 장소·영업 정보는 실제가 아니에요.</aside>`;
+
+const S = {
+home: () => `
+<header class="top">
+  <span class="logo" aria-label="NOW">now<i></i></span>
+  <button class="pill" aria-label="지역 바꾸기, 현재 성수동">${icon('pin',18)}성수동 ${icon('down',16)}</button>
+</header>
+${fixtureBadge}
+<main>
+  <section class="card hero" aria-labelledby="h1">
+    <div class="hero-h"><h1 id="h1">${F.outing.title}</h1><button class="edit">조건 바꾸기</button></div>
+    <p class="big num">${F.outing.remaining} <b>남았어요</b></p>
+    <p class="until num">지금 ${F.now} · <strong>${F.outing.endAt}</strong>까지 놀 수 있어요</p>
+    <div class="bar" role="img" aria-label="외출 시간 중 지금 위치"><span style="width:6%"></span></div>
+    <div class="bar-l num"><span>${F.now} 지금</span><span>${F.outing.endAt} 끝</span></div>
+    <div class="conds">
+      <span class="tag">${icon('users',16)}${F.outing.people}명</span>
+      <span class="tag num">1인 ${won(F.outing.budgetPerPerson)}</span>
+      <span class="tag">${icon('walk',16)}도보·대중교통</span>
+    </div>
+  </section>
+
+  <div class="sec-h"><h2>뭐 하고 싶어요?</h2></div>
+  <div class="cats" role="group" aria-label="하고 싶은 것">
+    ${[['산책','walk'],['체험','clay'],['카페','book'],['놀거리','arcade'],['행사','market'],['전체','all']].map(([l,k],i)=>
+      `<button class="cat" aria-pressed="${i===1}">${art(k,52)}${l}</button>`).join('')}
+  </div>
+
+  <div class="sec-h"><h2>지금 갈 수 있어요</h2><a class="more" href="?s=explore">지도로 보기${icon('chevron',16)}</a></div>
+  <div class="hscroll" role="region" aria-label="지금 갈 수 있는 곳" tabindex="0">
+    ${F.candidates.map(c=>`<article class="pcard">
+      <div class="thumb" style="background:${TILE[key(c.kind)]}"><span class="t-badge">${c.kind}</span>${art(key(c.kind),76)}</div>
+      <div class="body"><h3>${c.name}</h3><span class="meta">${c.travel} · ${c.price}</span>${status(c)}</div>
+    </article>`).join('')}
+  </div>
+
+  <div class="sec-h"><h2>같이 가는 사람</h2></div>
+  <section class="card invite" aria-label="초대">
+    <div class="faces" aria-hidden="true">
+      ${F.participants.slice(0,3).map((p,i)=>`<span class="face" style="background:${FACE[i]}">${p.name[0]}</span>`).join('')}<span class="face empty">+</span>
+    </div>
+    <p><strong>링크 하나로 불러요</strong>앱 설치 없이 열려요</p>
+    <button class="btn-s" style="margin-left:auto">링크 복사</button>
+  </section>
+</main>
+<footer class="cta-wrap"><button class="cta">${F.outing.endAt}까지 코스 짜기</button></footer>`,
+
+explore: () => {
+  const pins = [
+    { c:F.candidates[0], x:72, y:42 }, { c:F.candidates[1], x:28, y:44, sel:true },
+    { c:F.candidates[4], x:76, y:68 }, { c:F.candidates[3], x:18, y:70 }, { c:F.candidates[2], x:52, y:84 } ];
+  return `
+<main class="explore">
+  <div class="maparea">
+    ${mapArt()}
+    <div class="map-top">
+      <a class="round" href="?s=home" aria-label="뒤로">${icon('back',22)}</a>
+      <button class="search">${icon('pin',18)}성수역 3번 출구 <span>· 15분 안</span></button>
+    </div>
+    <div class="start" style="left:44%;top:62%"><i></i><b>출발</b></div>
+    ${pins.map(p=>`<span class="mpin ${p.sel?'sel':''} ${p.c.statusTone==='unknown'?'unk':''}" style="left:${p.x}%;top:${p.y}%">
+      <span class="mi" style="background:${TILE[key(p.c.kind)]}">${art(key(p.c.kind),22)}</span>${p.c.travel.replace(/[^0-9]/g,'')}분</span>`).join('')}
+  </div>
+  <section class="sheet" aria-labelledby="eh">
+    <div class="handle" aria-hidden="true"></div>
+    <p class="fixture" role="note" style="margin:0 0 10px">${icon('alert',16)}예시 화면이에요. 지도·장소·영업 정보는 실제가 아니에요.</p>
+    <div class="sheet-h"><h1 id="eh">갈 수 있는 곳 <b class="num">${F.candidates.length}</b></h1><button class="more">가까운 순${icon('down',16)}</button></div>
+    <div class="chips" role="group" aria-label="종류">
+      ${['전체','산책','체험','카페','놀거리','행사'].map((l,i)=>`<button class="chip" aria-pressed="${i===0}">${l}</button>`).join('')}
+    </div>
+    ${F.candidates.map((c,i)=>`<article class="row">
+      <div class="tile" style="background:${TILE[key(c.kind)]}">${art(key(c.kind),56)}</div>
+      <div class="info">
+        <h2>${c.name}<small>${c.kind}</small></h2>
+        ${status(c)}
+        <span class="meta num">${c.travel} · ${c.price}${c.duration!=='—'?` · ${c.duration}`:''}</span>
+        ${c.note?`<span class="note">${icon('alert',14)}${c.note}</span>`:''}
+        ${c.statusTone==='unknown'?`<span class="note">${icon('alert',14)}가기 전에 운영 여부를 확인해 주세요</span>`:''}
+      </div>
+      <button class="add" aria-pressed="${i<2}" aria-label="${c.name} ${i<2?'담음':'코스에 담기'}">${icon(i<2?'check':'plus',20)}</button>
+    </article>`).join('')}
+    <p class="src">${icon('clock',16)}<span>공공데이터·상가정보 기준(10~11월). 실시간 정보가 아니에요. 가기 전에 한 번 더 확인해 주세요.</span></p>
+  </section>
+</main>
+<footer class="cta-wrap white"><button class="cta">담은 곳으로 코스 만들기 <span class="count num">2</span></button></footer>`;
+},
+
+group: () => {
+  const P = F.preferences; const max = P.submitted;
+  return `
+<header class="subtop"><a class="iconbtn" href="?s=home" aria-label="뒤로">${icon('back',22)}</a><span class="t">${F.outing.title}</span></header>
+${fixtureBadge}
+<main>
+  <h1 class="q num">${F.outing.people}명 중 <b>${P.submitted}명</b>이<br>골랐어요</h1>
+  <p class="q-sub">2명은 아직 고르는 중이에요. 지금 만들어도 다 모이면 다시 계산할 수 있어요.</p>
+  <div class="seg" role="img" aria-label="${P.total}명 중 ${P.submitted}명 완료">${Array.from({length:P.total},(_,i)=>`<span class="${i<P.submitted?'on':''}"></span>`).join('')}</div>
+
+  <section class="card" aria-labelledby="pp">
+    <h2 id="pp" class="sr">참여자</h2>
+    <ul class="people">
+      ${F.participants.map((p,i)=>`<li>
+        <span class="face" style="background:${p.state==='invited'?'var(--sunk)':FACE[i]};${p.state==='invited'?'color:var(--ink3);border:2px dashed #C9CED4':''}">${p.name[0]}</span>
+        <span class="nm">${p.name}${p.host?'<small>방장</small>':''}</span>
+        ${p.state==='invited'?`<button class="btn-s">다시 보내기</button>`:`<span class="state ${p.state}">${p.state==='done'?icon('check',16):''}${p.label}</span>`}
+      </li>`).join('')}
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="pf">
+    <h2 id="pf">지금까지 모인 취향</h2>
+    <p class="h-sub num">제출한 ${P.submitted}명 기준 · 복수 선택</p>
+    <div class="likes">
+      ${P.liked.map(l=>`<div class="like">
+        <span class="tile" style="background:${TILE[key(l.kind)]}">${art(key(l.kind),34)}</span>
+        <span>${l.kind}</span>
+        <span class="track" role="img" aria-label="${max}명 중 ${l.count}명"><span style="width:${l.count/max*100}%"></span></span>
+        <span class="c num">${l.count}명</span></div>`).join('')}
+    </div>
+    <div class="avoid"><span class="tile">${art('karaoke',32)}</span><span>${P.avoided[0].kind}는 ${P.avoided[0].count}명이 빼고 싶어 해요. 코스에서 뺄게요.</span></div>
+    <p class="privacy">${icon('lock',16)}<span>누가 무엇을 골랐는지는 보이지 않아요. 모인 숫자만 보여요.</span></p>
+  </section>
+
+  <section class="card" aria-labelledby="iv">
+    <h2 id="iv">아직 안 온 사람 부르기</h2>
+    <div class="linkbox"><span class="url">${F.invite.url}</span><button>${icon('link',18)}복사</button><button class="qr" aria-label="QR 코드 보기">${icon('qr',22)}</button></div>
+    <p class="exp num">${F.invite.expiresIn} 뒤에 링크가 만료돼요</p>
+  </section>
+</main>
+<footer class="cta-wrap"><button class="cta">모인 취향으로 코스 만들기</button></footer>`;
+},
+
+active: () => {
+  const steps = F.plan.steps; const cur = steps.find(s=>s.state==='current'); const curC = F.candidates.find(c=>c.name===cur.name);
+  const R = F.replan;
+  return `
+<header class="top"><span class="live"><i></i>진행 중 · ${F.plan.name}</span><span class="num" style="font-weight:700;color:var(--ink2)">지금 ${F.active.now}</span></header>
+${fixtureBadge}
+<main aria-hidden="true">
+  <section class="card">
+    <div class="now-card">
+      <div class="tile" style="background:${TILE[key(curC.kind)]}">${art(key(curC.kind),70)}</div>
+      <div><p class="meta">지금 하는 중</p><h1>${cur.name}</h1><p class="meta num">${cur.at}–${cur.end} 예정</p></div>
+    </div>
+    <div class="delay">${icon('clock',18)}<span class="num">${F.active.delay} 늦게 끝날 것 같아요</span></div>
+  </section>
+  <section class="card"><h2 class="sr">코스 시간표</h2>
+    <ol class="sched" style="list-style:none;margin:0;padding:0">${steps.map(s=>`<li class="${s.state}">
+      <span class="tm num">${s.at}</span><span class="ln"><span class="dot2">${s.state==='done'?icon('check',10):''}</span></span>
+      <div><p class="nm">${s.name}</p><p class="sm num">${s.travelIn} · ${s.end} 끝</p></div></li>`).join('')}</ol>
+  </section>
+</main>
+<div class="dim" aria-hidden="true"></div>
+<section class="rsheet" role="dialog" aria-modal="true" aria-labelledby="rp">
+  <div class="handle" aria-hidden="true"></div>
+  <span class="note">${icon('alert',14)}${R.reason}</span>
+  <h2 id="rp">남은 코스,<br>어떻게 할까요?</h2>
+  <p class="base num">지금 계획: ${R.before.endAt} 끝 · 여유 ${R.before.slack}</p>
+  <div class="opts" role="radiogroup" aria-labelledby="rp">
+    <button class="opt" role="radio" aria-checked="false">
+      <span class="oh"><span class="radio" aria-hidden="true"></span>${R.keep.label}</span>
+      <dl class="ostats num"><div><dt>끝나는 시각</dt><dd>${R.keep.endAt}</dd></div><div><dt>${F.outing.endAt}까지</dt><dd class="w">${R.keep.slack}</dd></div><div><dt>1인 비용</dt><dd>25,000원<small>+ 미확인 1곳</small></dd></div></dl>
+      <p class="owarn">${icon('alert',15)}${R.keep.warn}</p>
+    </button>
+    <button class="opt" role="radio" aria-checked="true">
+      <span class="oh"><span class="radio" aria-hidden="true">${icon('check',14)}</span>${R.change.label}</span>
+      <dl class="ostats num"><div><dt>끝나는 시각</dt><dd>${R.change.endAt}</dd></div><div><dt>${F.outing.endAt}까지</dt><dd class="g">${R.change.slack}</dd></div><div><dt>1인 비용</dt><dd>25,000원<small>미확인 없음</small></dd></div></dl>
+    </button>
+  </div>
+  <p class="host-note">${icon('lock',15)}방장이 확정하기 전에는 코스가 바뀌지 않아요</p>
+  <div class="cta-row"><button class="cta sub">닫기</button><button class="cta">이걸로 바꾸기</button></div>
+</section>`;
+},
+};
+const s = new URLSearchParams(location.search).get('s') || 'home';
+document.getElementById('app').innerHTML = (S[s] || S.home)();
+document.title = 'NOW 시안 C · ' + ({home:'홈',explore:'탐색',group:'같이 고르기',active:'진행·재계산'}[s]||'홈');
+</script>
+</body>
+</html>
