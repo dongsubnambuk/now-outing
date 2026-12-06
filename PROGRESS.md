@@ -13,7 +13,7 @@
 | 프레임워크 실측 비교 (T01) | DONE (mock 벤치마크, 2026-12-04). 기능 14/14 동등. ADR-021 **승인(2026-12-04)**: Vite + TanStack Router 유지 |
 | API 제공처 계약 확인 (T02) | DONE(공식 문서·키 없는 실측 기준, 2026-12-04). docs/15. TMAP 유료 단가·지도 결합 조항·헤더명은 미확인 |
 | 전국 데이터 샘플링 (T03) | PARTIAL. 표준데이터(축제·공연행사) 16개 시도 실측 완료. TourAPI·상가·TMAP 실호출은 **BLOCKED(인증키 없음)** |
-| 저장소·CI·공통 계약 (T04) | DONE(로컬 검증, 2026-12-06). apps/web 골격, packages/contracts, CI. GitHub Actions 실제 실행 결과는 아래 기록 참고 |
+| 저장소·CI·공통 계약 (T04) | DONE(2026-12-06). apps/web 골격, packages/contracts, CI. GitHub Actions 실행 성공(run 47718899642) |
 | DB/RLS/Auth (T05) 이후 | TODO |
 | 실제 사용자 검증/공개 배포 | TODO |
 
@@ -149,8 +149,8 @@
   - `pnpm e2e`(Playwright 1.65.1, 사전 설치 Chromium): 4/4. 초대 deep link 직접 열기·새로고침, no-referrer, 404와 복귀, 390px 가로 넘침 0
   - `pnpm exp:typecheck` 통과
   - 라이트·다크 스크린샷 육안 확인(골격 화면 3종)
+  - GitHub Actions run 47718899642(ubuntu-24.04): install → lint → typecheck → test → build → Playwright 설치 → e2e 전 단계 success, 1분 13초
 - 미검증:
-  - GitHub Actions 실제 실행(푸시 후 확인)
   - 실제 정적 호스팅의 SPA fallback(호스팅 미선정. vite preview 기준만 확인)
   - PWA, CSP 헤더(호스팅 선정 때)
 - 범위 밖: 홈·탐색·세션 실제 화면(T07~), DB·RLS(T05), domain·providers 패키지
