@@ -1,0 +1,27 @@
+{
+  "name": "@now-exp/next",
+  "version": "0.0.0",
+  "private": true,
+  "description": "T01 후보 C: Next.js App Router(SSR). mock 벤치마크",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p 4413 -H 127.0.0.1",
+    "build": "next build",
+    "start": "next start -p 4403 -H 127.0.0.1",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@now-exp/shared": "workspace:*",
+    "@now/ui": "workspace:*",
+    "@tanstack/react-query": "5.108.4",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.0.2"
+  }
+}

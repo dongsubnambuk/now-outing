@@ -1,0 +1,327 @@
+{
+ "browser": "158.0.8127.36",
+ "date": "2026-12-04T02:19:20.472Z",
+ "results": [
+  {
+   "dir": "A",
+   "screen": "home",
+   "viewport": "390x844",
+   "hOverflow": false,
+   "scrollW": 390,
+   "clientW": 390,
+   "small": [],
+   "overflow": [],
+   "axe": [],
+   "errors": []
+  },
+  {
+   "dir": "A",
+   "screen": "explore",
+   "viewport": "390x844",
+   "hOverflow": false,
+   "scrollW": 390,
+   "clientW": 390,
+   "small": [],
+   "overflow": [
+    {},
+    {},
+    {},
+    {}
+   ],
+   "axe": [],
+   "errors": []
+  },
+  {
+   "dir": "A",
+   "screen": "group",
+   "viewport": "390x844",
+   "hOverflow": false,
+   "scrollW": 390,
+   "clientW": 390,
+   "small": [],
+   "overflow": [],
+   "axe": [],
+   "errors": []
+  },
+  {
+   "dir": "A",
+   "screen": "active",
+   "viewport": "390x844",
+   "hOverflow": false,
+   "scrollW": 390,
+   "clientW": 390,
+   "small": [],
+   "overflow": [],
+   "axe": [],
+   "errors": []
+  },
+  {
+   "dir": "B",
+   "screen": "home",
+   "viewport": "390x844",
+   "hOverflow": false,
+   "scrollW": 390,
+   "clientW": 390,
+   "small": [],
+   "overflow": [],
+   "axe": [],
+   "errors": []
+  },
+  {
+   "dir": "B",
+   "screen": "explore",
+   "viewport": "390x844",
+   "hOverflow": false,
+   "scrollW": 390,
+   "clientW": 390,
+   "small": [],
+   "overflow": [
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "axe": [],
+   "errors": []
+  },
+  {
+   "dir": "B",
+   "screen": "group",
+   "viewport": "390x844",
+   "hOverflow": false,
+   "scrollW": 390,
+   "clientW": 390,
+   "small": [],
+   "overflow": [],
+   "axe": [],
+   "errors": []
+  },
+  {
+   "dir": "B",
+   "screen": "active",
+   "viewport": "390x844",
+   "hOverflow": false,
+   "scrollW": 390,
+   "clientW": 390,
+   "small": [],
+   "overflow": [],
+   "axe": [],
+   "errors": []
+  },
+  {
+   "dir": "A",
+   "screen": "home",
+   "viewport": "360x800",
+   "hOverflow": false,
+   "scrollW": 360,
+   "clientW": 360,
+   "small": [],
+   "overflow": [],
+   "axe": null,
+   "errors": []
+  },
+  {
+   "dir": "A",
+   "screen": "explore",
+   "viewport": "360x800",
+   "hOverflow": false,
+   "scrollW": 360,
+   "clientW": 360,
+   "small": [],
+   "overflow": [
+    {},
+    {},
+    {},
+    {}
+   ],
+   "axe": null,
+   "errors": []
+  },
+  {
+   "dir": "A",
+   "screen": "group",
+   "viewport": "360x800",
+   "hOverflow": false,
+   "scrollW": 360,
+   "clientW": 360,
+   "small": [],
+   "overflow": [],
+   "axe": null,
+   "errors": []
+  },
+  {
+   "dir": "A",
+   "screen": "active",
+   "viewport": "360x800",
+   "hOverflow": false,
+   "scrollW": 360,
+   "clientW": 360,
+   "small": [],
+   "overflow": [],
+   "axe": null,
+   "errors": []
+  },
+  {
+   "dir": "B",
+   "screen": "home",
+   "viewport": "360x800",
+   "hOverflow": false,
+   "scrollW": 360,
+   "clientW": 360,
+   "small": [],
+   "overflow": [],
+   "axe": null,
+   "errors": []
+  },
+  {
+   "dir": "B",
+   "screen": "explore",
+   "viewport": "360x800",
+   "hOverflow": false,
+   "scrollW": 360,
+   "clientW": 360,
+   "small": [],
+   "overflow": [
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "axe": null,
+   "errors": []
+  },
+  {
+   "dir": "B",
+   "screen": "group",
+   "viewport": "360x800",
+   "hOverflow": false,
+   "scrollW": 360,
+   "clientW": 360,
+   "small": [],
+   "overflow": [],
+   "axe": null,
+   "errors": []
+  },
+  {
+   "dir": "B",
+   "screen": "active",
+   "viewport": "360x800",
+   "hOverflow": false,
+   "scrollW": 360,
+   "clientW": 360,
+   "small": [],
+   "overflow": [],
+   "axe": null,
+   "errors": []
+  },
+  {
+   "dir": "A",
+   "screen": "home",
+   "viewport": "320x640",
+   "hOverflow": false,
+   "scrollW": 320,
+   "clientW": 320,
+   "small": [],
+   "overflow": [],
+   "axe": null,
+   "errors": []
+  },
+  {
+   "dir": "A",
+   "screen": "explore",
+   "viewport": "320x640",
+   "hOverflow": false,
+   "scrollW": 320,
+   "clientW": 320,
+   "small": [],
+   "overflow": [
+    {},
+    {},
+    {},
+    {}
+   ],
+   "axe": null,
+   "errors": []
+  },
+  {
+   "dir": "A",
+   "screen": "group",
+   "viewport": "320x640",
+   "hOverflow": false,
+   "scrollW": 320,
+   "clientW": 320,
+   "small": [],
+   "overflow": [],
+   "axe": null,
+   "errors": []
+  },
+  {
+   "dir": "A",
+   "screen": "active",
+   "viewport": "320x640",
+   "hOverflow": false,
+   "scrollW": 320,
+   "clientW": 320,
+   "small": [],
+   "overflow": [],
+   "axe": null,
+   "errors": []
+  },
+  {
+   "dir": "B",
+   "screen": "home",
+   "viewport": "320x640",
+   "hOverflow": false,
+   "scrollW": 320,
+   "clientW": 320,
+   "small": [],
+   "overflow": [],
+   "axe": null,
+   "errors": []
+  },
+  {
+   "dir": "B",
+   "screen": "explore",
+   "viewport": "320x640",
+   "hOverflow": false,
+   "scrollW": 320,
+   "clientW": 320,
+   "small": [],
+   "overflow": [
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "axe": null,
+   "errors": []
+  },
+  {
+   "dir": "B",
+   "screen": "group",
+   "viewport": "320x640",
+   "hOverflow": false,
+   "scrollW": 320,
+   "clientW": 320,
+   "small": [],
+   "overflow": [],
+   "axe": null,
+   "errors": []
+  },
+  {
+   "dir": "B",
+   "screen": "active",
+   "viewport": "320x640",
+   "hOverflow": false,
+   "scrollW": 320,
+   "clientW": 320,
+   "small": [],
+   "overflow": [],
+   "axe": null,
+   "errors": []
+  }
+ ]
+}

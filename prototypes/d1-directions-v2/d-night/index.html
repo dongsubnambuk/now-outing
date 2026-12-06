@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E0F12">
+<meta name="color-scheme" content="dark">
+<title>NOW 시안 D · 나이트 팝</title>
+<style>
+:root{
+  --bg:#0E0F12; --s1:#17181C; --s2:#202228; --line:#2C2F36;
+  --ink:#F5F6F8; --ink2:#B0B8C1; --ink3:#8A919C;
+  --lime:#CCFF4D; --on-lime:#0E0F12; --pink:#FF5FA2; --orange:#FF8A3D;
+  --hero:linear-gradient(140deg,#FF9A3D 0%,#FF6B6B 52%,#FF5FA2 100%);
+  --r-card:28px; --r-ctl:18px;
+  --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:#08090B;color-scheme:dark}
+body{margin:0 auto;max-width:480px;min-height:100dvh;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font);letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+button,a{font:inherit;color:inherit;touch-action:manipulation}
+button{border:0;background:none;padding:0;cursor:pointer}
+a{text-decoration:none}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2{text-wrap:balance;letter-spacing:-.035em}
+.num{font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px;border-radius:10px}
+.ic{flex:none}
+main{padding:0 16px 132px}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px 8px;position:sticky;top:0;background:var(--bg);z-index:5}
+.logo{font-weight:900;font-size:24px;letter-spacing:-.05em;color:var(--lime)}
+.pill{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 14px;border-radius:999px;background:var(--s2);font-weight:700}
+.pill:hover{background:var(--line)}
+.iconbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--s2)}
+.fixture{margin:0 16px 12px;padding:8px 12px;border-radius:12px;border:1px dashed #5A5F68;color:var(--ink2);font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;margin:32px 2px 12px}
+.sec-h h2{font-size:21px;font-weight:800}
+.more{display:inline-flex;align-items:center;min-height:44px;color:var(--ink2);font-size:14px;font-weight:600}
+
+/* 히어로 */
+.hero{position:relative;overflow:hidden;border-radius:var(--r-card);background:var(--hero);color:#1A0B08;padding:22px 22px 24px;min-height:250px}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.22)}
+.hero::before{width:220px;height:220px;right:-70px;top:-80px}
+.hero::after{width:150px;height:90px;right:40px;bottom:-40px;background:rgba(255,255,255,.16)}
+.hero>*{position:relative}
+.hero .t{font-size:16px;font-weight:800;display:flex;align-items:center;gap:6px}
+.hero .t span{padding:3px 8px;border-radius:8px;background:rgba(26,11,8,.12);font-size:13px}
+.clock{font-size:76px;line-height:1;font-weight:900;letter-spacing:-.05em;margin-top:22px}
+.hero .s{font-size:18px;font-weight:800;margin-top:6px}
+.hero .s2{font-size:15px;font-weight:600;opacity:.82}
+.go{position:absolute;right:18px;bottom:18px;width:60px;height:60px;border-radius:50%;background:#14090A;color:var(--lime);display:grid;place-items:center}
+.go:hover{background:#000}
+
+/* 시간 선택 원 */
+.dates{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:2px 16px 4px;scrollbar-width:none;overscroll-behavior-x:contain}
+.dates::-webkit-scrollbar{display:none}
+.dc{flex:none;width:64px;height:64px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:16px;color:var(--ink2)}
+.dc:hover{border-color:var(--ink3)}
+.dc[aria-checked=true]{background:var(--lime);border-color:var(--lime);color:var(--on-lime)}
+.hint{margin:10px 2px 0;font-size:14px;color:var(--ink2)}
+
+/* 통계 3열 */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{padding:16px 14px;border-radius:22px;background:var(--s1)}
+.stat dt{font-size:13px;color:var(--ink2);font-weight:600}
+.stat dd{font-size:24px;font-weight:900;letter-spacing:-.04em;line-height:1.25;margin-top:4px}
+.stat dd small{font-size:14px;font-weight:700;color:var(--ink2);margin-left:1px}
+
+/* 2열 타일 */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ptile{position:relative;border-radius:24px;background:var(--s1);overflow:hidden;display:flex;flex-direction:column}
+.ptile.unk{outline:1.5px dashed #4A4F58;outline-offset:-1.5px}
+.ptile .art-wrap{height:124px;display:grid;place-items:center}
+.ptile .b{padding:2px 14px 14px}
+.ptile h3,.ptile h2{font-size:16px;letter-spacing:-.02em;font-weight:800;line-height:1.35}
+.ptile .m{font-size:13px;color:var(--ink2);font-weight:600}
+.chipst{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:800;background:rgba(14,15,18,.78);color:var(--ink)}
+.chipst i{width:7px;height:7px;border-radius:50%;background:var(--lime)}
+.chipst.event i{background:var(--pink)}
+.chipst.unknown{color:var(--ink2)} .chipst.unknown i{background:none;border:1.5px solid var(--ink3)}
+.addc{position:absolute;right:8px;top:76px;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+.addc[aria-pressed=true]{background:var(--lime);color:var(--on-lime)}
+
+/* 초대 띠 */
+.strip{display:flex;align-items:center;gap:12px;padding:16px;border-radius:24px;background:var(--s1)}
+.faces{display:flex}
+.face{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:var(--on-lime);border:3px solid var(--s1)}
+.face+.face{margin-left:-12px}
+.strip p{flex:1;font-size:14px;color:var(--ink2)}
+.strip strong{display:block;color:var(--ink);font-size:16px}
+.btn-o{min-height:44px;padding:0 16px;border-radius:14px;border:1.5px solid var(--lime);color:var(--lime);font-weight:800;white-space:nowrap}
+.btn-o:hover{background:rgba(204,255,77,.08)}
+
+/* CTA */
+.cta-wrap{position:fixed;left:0;right:0;bottom:0;z-index:20;max-width:480px;margin:0 auto;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(14,15,18,0),var(--bg) 32%)}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;border-radius:999px;background:var(--lime);color:var(--on-lime);font-size:17px;font-weight:900}
+.cta:hover{background:#B8F030}
+.cta .count{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 8px;border-radius:13px;background:var(--on-lime);color:var(--lime);font-size:14px}
+.cta-row{display:flex;gap:8px}
+.cta.sub{flex:0 0 32%;background:var(--s2);color:var(--ink)}
+
+/* 탐색 */
+.subtop{display:flex;align-items:center;gap:10px;padding:8px 16px;position:sticky;top:0;background:var(--bg);z-index:5}
+.subtop h1{font-size:18px;font-weight:800;line-height:1.3}
+.subtop h1 small{display:block;font-size:13px;font-weight:600;color:var(--ink2)}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:16px;background:var(--s1);margin-bottom:12px}
+.seg2 button{min-height:44px;border-radius:12px;font-weight:800;color:var(--ink2);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.seg2 button[aria-pressed=true]{background:var(--s2);color:var(--ink)}
+.mapbox{position:relative;height:150px;border-radius:24px;overflow:hidden;background:#15171B}
+.mapsvg{position:absolute;inset:0;width:100%;height:100%}
+.mp{position:absolute;transform:translate(-50%,-50%);min-width:44px;height:30px;padding:0 9px;border-radius:999px;background:var(--lime);color:var(--on-lime);font-size:13px;font-weight:900;display:grid;place-items:center;box-shadow:0 0 0 4px rgba(204,255,77,.18)}
+.mp.event{background:var(--pink);box-shadow:0 0 0 4px rgba(255,95,162,.2)}
+.mp.unk{background:var(--s2);color:var(--ink2);box-shadow:none;border:1.5px dashed #5A5F68}
+.me{position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid #3D7BFF;transform:translate(-50%,-50%)}
+.expand{position:absolute;right:10px;bottom:10px;min-height:44px;padding:0 12px;border-radius:12px;background:rgba(14,15,18,.85);font-size:13px;font-weight:800;display:inline-flex;align-items:center;gap:4px}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:14px -16px 14px;padding:2px 16px;scrollbar-width:none;overscroll-behavior-x:contain}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);font-weight:700;color:var(--ink2)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.ptile .note{margin-top:6px;font-size:12px;font-weight:700;color:var(--orange);display:flex;gap:4px;align-items:flex-start}
+.src{margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--s1);font-size:13px;color:var(--ink2);display:flex;gap:6px}
+
+/* 같이 고르기 */
+.giant{display:flex;align-items:baseline;gap:4px;margin:18px 2px 0}
+.giant b{font-size:96px;line-height:.95;font-weight:900;color:var(--lime);letter-spacing:-.06em}
+.giant span{font-size:44px;font-weight:900;color:var(--ink3);letter-spacing:-.04em}
+.gsub{font-size:22px;font-weight:800;margin:6px 2px 0}
+.gsub2{font-size:15px;color:var(--ink2);margin:6px 2px 0}
+.ring{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:22px}
+.ring li{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:900;color:var(--on-lime);position:relative}
+.av.choosing{outline:2px dashed var(--pink);outline-offset:3px}
+.av.invited{background:var(--s2)!important;color:var(--ink3);outline:2px dotted #5A5F68;outline-offset:3px}
+.av .ok{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:var(--lime);border:3px solid var(--bg);display:grid;place-items:center;color:var(--on-lime)}
+.ring .nm{font-weight:800;font-size:15px}
+.ring .lb{font-size:12px;font-weight:700;color:var(--ink2);line-height:1.3}
+.ring .lb.done{color:var(--lime)} .ring .lb.choosing{color:var(--pink)}
+.panel{margin-top:14px;padding:20px;border-radius:var(--r-card);background:var(--s1)}
+.panel h2{font-size:19px;font-weight:800}
+.panel .ps{font-size:14px;color:var(--ink2);margin-top:2px}
+.bubbles{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.bub{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;font-weight:800}
+.bub .ai{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(14,15,18,.35)}
+.bub.c2{background:var(--lime);color:var(--on-lime);font-size:17px}
+.bub.c1{background:var(--s2);color:var(--ink);font-size:15px}
+.bub .n{font-size:13px;opacity:.75}
+.bub.no{background:rgba(255,95,162,.12);color:var(--pink);font-size:15px}
+.bub.no s{text-decoration-thickness:2px}
+.bub.no .n{opacity:1}
+.lock{display:flex;gap:6px;margin-top:16px;font-size:13px;color:var(--ink2)}
+.inv{display:flex;gap:8px;margin-top:14px}
+.inv .url{flex:1;min-width:0;display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:14px;background:var(--s2);color:var(--ink2);font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.inv button{min-height:48px;padding:0 16px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:800;display:inline-flex;align-items:center;gap:6px}
+.inv button.qr{width:48px;padding:0;justify-content:center;background:var(--s2);color:var(--ink)}
+
+/* 진행 */
+.live{display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:14px;color:var(--pink)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px rgba(255,95,162,.2)}
+.nowclock{font-size:64px;font-weight:900;letter-spacing:-.05em;line-height:1;margin:16px 2px 0}
+.curcard{margin-top:18px;border-radius:var(--r-card);padding:2px;background:var(--hero)}
+.curcard>div{border-radius:26px;background:var(--s1);padding:18px;display:flex;gap:14px;align-items:center}
+.curcard .tile{width:84px;height:84px;border-radius:22px;display:grid;place-items:center;flex:none}
+.curcard h1{font-size:21px;font-weight:900;line-height:1.3}
+.curcard .m{font-size:14px;color:var(--ink2);font-weight:600}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);margin-top:22px;position:relative}
+.tl::before{content:"";position:absolute;left:12.5%;right:12.5%;top:13px;height:3px;background:var(--line)}
+.tl li{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.tl .nd{width:28px;height:28px;border-radius:50%;background:var(--s2);border:3px solid var(--bg);display:grid;place-items:center;color:var(--on-lime)}
+.tl .done .nd{background:var(--lime)}
+.tl .current .nd{background:var(--pink)}
+.tl .tm{font-weight:900;font-size:15px}
+.tl .n2{font-size:12px;color:var(--ink2);font-weight:600;line-height:1.3}
+.dim{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:30}
+.rsheet{position:fixed;left:0;right:0;bottom:0;z-index:31;max-width:480px;margin:0 auto;background:var(--s1);border-radius:32px 32px 0 0;padding:10px 18px calc(16px + env(safe-area-inset-bottom));max-height:92dvh;overflow:auto;overscroll-behavior:contain}
+.handle{width:40px;height:5px;border-radius:3px;background:#3A3E46;margin:0 auto 14px}
+.warnchip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:rgba(255,138,61,.14);color:var(--orange);font-size:13px;font-weight:800}
+.rsheet h2{font-size:26px;font-weight:900;line-height:1.25;margin-top:12px}
+.rsheet .base{margin-top:6px;font-size:14px;color:var(--ink2);font-weight:600}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.col{display:flex;flex-direction:column;text-align:left;padding:16px 14px;border-radius:22px;background:var(--s2);border:2px solid transparent}
+.col[aria-checked=true]{border-color:var(--lime);background:#1E2414}
+.col .ch{display:flex;align-items:center;justify-content:space-between;font-weight:900;font-size:16px;line-height:1.3;gap:6px}
+.col .rd{width:24px;height:24px;border-radius:50%;border:2px solid #5A5F68;display:grid;place-items:center;flex:none}
+.col[aria-checked=true] .rd{background:var(--lime);border-color:var(--lime);color:var(--on-lime)}
+.col dl{margin-top:14px;display:flex;flex-direction:column;gap:12px}
+.col dt{font-size:12px;color:var(--ink2);font-weight:700}
+.col dd{font-size:26px;font-weight:900;letter-spacing:-.04em;line-height:1.15}
+.col dd.sm{font-size:16px;letter-spacing:-.02em}
+.col dd.w{color:var(--orange)} .col dd.g{color:var(--lime)}
+.col dd small{display:block;font-size:12px;font-weight:700;color:var(--ink2);letter-spacing:0}
+.col .cw{margin-top:12px;font-size:12px;font-weight:800;color:var(--orange);line-height:1.4}
+.hostn{display:flex;gap:6px;justify-content:center;margin:14px 0 10px;font-size:13px;color:var(--ink2);font-weight:600}
+@media (max-width:359px){.col dd{font-size:21px}.col{padding:14px 12px}.clock{font-size:64px}.giant b{font-size:80px}}
+@media (min-width:600px){body{box-shadow:0 0 0 1px #1D1F24}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="../../d1-directions/shared/fixture.js"></script>
+<script src="../../d1-directions/shared/icons.js"></script>
+<script src="../shared/art.js"></script>
+<script>
+const F = window.NOW_FIXTURE;
+const TILE = { walk:'#1C2B21', clay:'#2E211A', book:'#29251F', arcade:'#172A2E', market:'#2E2716', karaoke:'#23262C', all:'#202228' };
+const FACE = ['#CCFF4D','#7FE3C4','#FFB547','#FF8FC4'];
+const key = k => ART_KEY[k] || 'all';
+const won = n => n.toLocaleString('ko-KR') + '원';
+const mins = t => t.replace(/[^0-9]/g,'');
+const chipSt = c => c.statusTone === 'unknown'
+  ? `<span class="chipst unknown"><i></i>미확인</span>`
+  : `<span class="chipst ${c.statusTone}"><i></i>${c.status.replace('영업 중 · ','').replace('오늘 ','')}</span>`;
+const fixtureBadge = `<aside class="fixture" aria-label="시안 안내">${icon('alert',16)}예시 화면이에요. 장소·영업 정보는 실제가 아니에요.</aside>`;
+const darkMap = { bg:'#15171B', block:'#1C1F24', road:'#24282F', main:'#2C3139', edge:'#15171B', water:'#122231', park:'#172A1D' };
+
+const S = {
+home: () => `
+<header class="top">
+  <span class="logo" aria-label="NOW">NOW</span>
+  <button class="pill" aria-label="지역 바꾸기, 현재 성수동">${icon('pin',18)}성수동 ${icon('down',16)}</button>
+</header>
+${fixtureBadge}
+<main>
+  <section class="hero" aria-labelledby="h1">
+    <p class="t">${F.outing.title}<span>${F.outing.start}</span></p>
+    <h1 id="h1"><span class="clock num">${F.outing.endAt}</span><span class="sr">까지</span></h1>
+    <p class="s">까지 놀 수 있어요</p>
+    <p class="s2 num">지금 ${F.now} · ${F.outing.remaining} 남음</p>
+    <button class="go" aria-label="${F.outing.endAt}까지 코스 짜기">${icon('chevron',28)}</button>
+  </section>
+
+  <div class="sec-h"><h2>언제까지 놀까요?</h2></div>
+  <div class="dates" role="radiogroup" aria-label="끝나는 시각">
+    ${['20:00','21:00','21:30','22:00','23:00','자정'].map(t=>`<button class="dc num" role="radio" aria-checked="${t===F.outing.endAt}">${t}</button>`).join('')}
+  </div>
+  <p class="hint">이 시각 안에 끝나도록 코스를 계산해요</p>
+
+  <div class="sec-h"><h2>오늘 조건</h2><button class="more">바꾸기${icon('chevron',16)}</button></div>
+  <dl class="stats">
+    <div class="stat"><dt>인원</dt><dd class="num">${F.outing.people}<small>명</small></dd></div>
+    <div class="stat"><dt>1인 예산</dt><dd class="num">3<small>만원</small></dd></div>
+    <div class="stat"><dt>이동</dt><dd style="font-size:17px;padding-top:5px">도보<br>대중교통</dd></div>
+  </dl>
+
+  <div class="sec-h"><h2>지금 열려 있는 곳</h2><a class="more" href="?s=explore">전체 ${F.candidates.length}${icon('chevron',16)}</a></div>
+  <div class="grid2">
+    ${F.candidates.slice(0,4).map(c=>`<article class="ptile ${c.statusTone==='unknown'?'unk':''}">
+      <div class="art-wrap" style="background:${TILE[key(c.kind)]}">${art(key(c.kind),84)}</div>${chipSt(c)}
+      <div class="b"><h3>${c.name}</h3><p class="m num">${c.travel} · ${c.price}</p></div></article>`).join('')}
+  </div>
+
+  <div class="sec-h"><h2>같이 가는 사람</h2></div>
+  <section class="strip" aria-label="초대">
+    <div class="faces" aria-hidden="true">${F.participants.slice(0,3).map((p,i)=>`<span class="face" style="background:${FACE[i]}">${p.name[0]}</span>`).join('')}</div>
+    <p><strong>링크 하나면 돼요</strong>앱 설치 없이 열려요</p>
+    <button class="btn-o">초대</button>
+  </section>
+</main>
+<footer class="cta-wrap"><button class="cta">코스 짜기</button></footer>`,
+
+explore: () => {
+  const pins = [[F.candidates[0],70,30],[F.candidates[1],26,40],[F.candidates[4],62,72],[F.candidates[3],16,74],[F.candidates[2],80,60]];
+  return `
+<header class="subtop"><a class="iconbtn" href="?s=home" aria-label="뒤로">${icon('back',22)}</a>
+  <h1><small>${F.outing.start}에서 15분 안</small>갈 수 있는 곳 ${F.candidates.length}</h1></header>
+${fixtureBadge}
+<main>
+  <div class="seg2" role="group" aria-label="보기 방식"><button aria-pressed="true">${icon('list',18)}목록</button><button aria-pressed="false">${icon('map',18)}지도</button></div>
+  <div class="mapbox" aria-label="지도 미리보기(예시)" role="img">
+    ${mapArt(darkMap)}<span class="me" style="left:48%;top:52%"></span>
+    ${pins.map(([c,x,y])=>`<span class="mp num ${c.statusTone==='event'?'event':''} ${c.statusTone==='unknown'?'unk':''}" style="left:${x}%;top:${y}%">${mins(c.travel)}분</span>`).join('')}
+  </div>
+  <div class="chips" role="group" aria-label="종류">
+    ${['전체','산책','체험','카페','놀거리','행사'].map((l,i)=>`<button class="chip" aria-pressed="${i===0}">${l}</button>`).join('')}
+  </div>
+  <div class="grid2">
+    ${F.candidates.map((c,i)=>`<article class="ptile ${c.statusTone==='unknown'?'unk':''}">
+      <div class="art-wrap" style="background:${TILE[key(c.kind)]}">${art(key(c.kind),84)}</div>${chipSt(c)}
+      <button class="addc" aria-pressed="${i<2}" aria-label="${c.name} ${i<2?'담음':'코스에 담기'}">${icon(i<2?'check':'plus',20)}</button>
+      <div class="b"><h2>${c.name}</h2><p class="m num">${c.travel} · ${c.price}</p>
+        ${c.duration!=='—'?`<p class="m num">머무는 시간 ${c.duration}</p>`:''}
+        ${c.note?`<p class="note">${icon('alert',14)}${c.note}</p>`:''}
+        ${c.statusTone==='unknown'?`<p class="note">${icon('alert',14)}운영 여부를 먼저 확인해 주세요</p>`:''}
+      </div></article>`).join('')}
+  </div>
+  <p class="src">${icon('clock',16)}<span>공공데이터·상가정보 기준(10~11월). 실시간 정보가 아니에요.</span></p>
+</main>
+<footer class="cta-wrap"><button class="cta">담은 곳으로 코스 만들기 <span class="count num">2</span></button></footer>`;
+},
+
+group: () => {
+  const P = F.preferences;
+  return `
+<header class="subtop"><a class="iconbtn" href="?s=home" aria-label="뒤로">${icon('back',22)}</a><h1>${F.outing.title}</h1></header>
+${fixtureBadge}
+<main>
+  <h2 class="sr">제출 현황</h2>
+  <p class="giant num" aria-hidden="true"><b>${P.submitted}</b><span>/${P.total}</span></p>
+  <p class="gsub">${P.total}명 중 ${P.submitted}명이 골랐어요</p>
+  <p class="gsub2">다 모이면 다시 계산할 수 있어요. 지금 만들어도 괜찮아요.</p>
+  <ul class="ring" aria-label="참여자">
+    ${F.participants.map((p,i)=>`<li><span class="av ${p.state}" style="background:${FACE[i]}">${p.name[0]}${p.state==='done'?`<span class="ok">${icon('check',12)}</span>`:''}</span>
+      <span class="nm">${p.name}${p.host?' · 방장':''}</span><span class="lb ${p.state}">${p.state==='invited'?'아직 안 열어봄':p.label}</span></li>`).join('')}
+  </ul>
+
+  <section class="panel" aria-labelledby="pf">
+    <h2 id="pf">모인 취향</h2><p class="ps num">제출한 ${P.submitted}명 기준 · 복수 선택</p>
+    <div class="bubbles">
+      ${P.liked.map(l=>`<span class="bub c${l.count}"><span class="ai">${art(key(l.kind),30)}</span>${l.kind}<span class="n num">${l.count}명</span></span>`).join('')}
+      <span class="bub no"><span class="ai">${art('karaoke',30)}</span><s>${P.avoided[0].kind}</s><span class="n num">${P.avoided[0].count}명 · 빼요</span></span>
+    </div>
+    <p class="lock">${icon('lock',16)}<span>누가 무엇을 골랐는지는 보이지 않아요. 모인 숫자만 보여요.</span></p>
+  </section>
+
+  <section class="panel" aria-labelledby="iv">
+    <h2 id="iv">서연님 다시 부르기</h2>
+    <div class="inv"><span class="url">${F.invite.url}</span><button>${icon('link',18)}복사</button><button class="qr" aria-label="QR 코드 보기">${icon('qr',22)}</button></div>
+    <p class="ps num" style="margin-top:8px">${F.invite.expiresIn} 뒤에 링크가 만료돼요</p>
+  </section>
+</main>
+<footer class="cta-wrap"><button class="cta">모인 취향으로 코스 만들기</button></footer>`;
+},
+
+active: () => {
+  const steps = F.plan.steps; const cur = steps.find(s=>s.state==='current'); const curC = F.candidates.find(c=>c.name===cur.name); const R = F.replan;
+  return `
+<header class="top"><span class="live"><i></i>진행 중 · ${F.plan.name}</span><span class="pill" style="min-height:36px">${F.outing.endAt}까지</span></header>
+${fixtureBadge}
+<main aria-hidden="true">
+  <p class="nowclock num">${F.active.now}</p>
+  <div class="curcard"><div><span class="tile" style="background:${TILE[key(curC.kind)]}">${art(key(curC.kind),66)}</span>
+    <div><p class="m">지금 하는 중</p><h1>${cur.name}</h1><p class="m num">${cur.at}–${cur.end} 예정</p></div></div></div>
+  <ol class="tl">${steps.map(s=>`<li class="${s.state}"><span class="nd">${s.state==='done'?icon('check',14):''}</span><span class="tm num">${s.at}</span><span class="n2">${s.name}</span></li>`).join('')}</ol>
+</main>
+<div class="dim" aria-hidden="true"></div>
+<section class="rsheet" role="dialog" aria-modal="true" aria-labelledby="rp">
+  <div class="handle" aria-hidden="true"></div>
+  <span class="warnchip">${icon('clock',14)}${R.reason}</span>
+  <h2 id="rp">남은 코스,<br>어떻게 할까요?</h2>
+  <p class="base num">지금 계획 ${R.before.endAt} 끝 · ${F.outing.endAt}까지 여유 ${R.before.slack}</p>
+  <div class="cmp" role="radiogroup" aria-labelledby="rp">
+    <button class="col" role="radio" aria-checked="false">
+      <span class="ch">${R.keep.label}<span class="rd" aria-hidden="true"></span></span>
+      <dl class="num"><div><dt>끝나는 시각</dt><dd>${R.keep.endAt}</dd></div><div><dt>${F.outing.endAt}까지 여유</dt><dd class="w">${R.keep.slack}</dd></div><div><dt>1인 비용</dt><dd class="sm">25,000원<small>+ 미확인 1곳</small></dd></div></dl>
+      <p class="cw">${R.keep.warn}</p>
+    </button>
+    <button class="col" role="radio" aria-checked="true">
+      <span class="ch">${R.change.label}<span class="rd" aria-hidden="true">${icon('check',14)}</span></span>
+      <dl class="num"><div><dt>끝나는 시각</dt><dd>${R.change.endAt}</dd></div><div><dt>${F.outing.endAt}까지 여유</dt><dd class="g">${R.change.slack}</dd></div><div><dt>1인 비용</dt><dd class="sm">25,000원<small>미확인 없음</small></dd></div></dl>
+    </button>
+  </div>
+  <p class="hostn">${icon('lock',15)}방장이 확정하기 전에는 코스가 바뀌지 않아요</p>
+  <div class="cta-row"><button class="cta sub">닫기</button><button class="cta">이걸로 바꾸기</button></div>
+</section>`;
+},
+};
+const s = new URLSearchParams(location.search).get('s') || 'home';
+document.getElementById('app').innerHTML = (S[s] || S.home)();
+document.title = 'NOW 시안 D · ' + ({home:'홈',explore:'탐색',group:'같이 고르기',active:'진행·재계산'}[s]||'홈');
+</script>
+</body>
+</html>

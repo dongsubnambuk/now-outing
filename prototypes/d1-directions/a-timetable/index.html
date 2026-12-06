@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f4f1">
+<title>NOW 시안 A · 시간표</title>
+<style>
+:root {
+  --bg: #f3f4f1;
+  --surface: #ffffff;
+  --ink: #15181b;
+  --ink-2: #4b5259;
+  --ink-3: #6a7178;
+  --line: #d9dcd7;
+  --line-strong: #b9bdb7;
+  --go: #0a7148;
+  --go-tint: #e3f1e9;
+  --warn: #8f4b00;
+  --warn-tint: #fbeedd;
+  --route: #2852b8;
+  --now: #c8231b;
+  --r-row: 10px;
+  --r-sheet: 16px;
+  --font: "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Noto Sans CJK KR", system-ui, sans-serif;
+  --tap: 48px;
+}
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { font: 400 15px/1.5 var(--font); color: var(--ink); background: var(--bg); overscroll-behavior: contain; word-break: keep-all; overflow-wrap: anywhere; }
+::selection { background: var(--go-tint); color: var(--ink); }
+button, input { font: inherit; color: inherit; }
+button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer; border: 0; background: none; }
+:focus-visible { outline: 2.5px solid var(--route); outline-offset: 2px; border-radius: 6px; }
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; letter-spacing: -0.01em; }
+.app { max-width: 480px; margin: 0 auto; min-height: 100dvh; background: var(--bg); position: relative; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+.fixture { position: fixed; top: 0; left: 50%; transform: translateX(-50%); z-index: 40; font-size: 11px; font-weight: 600; background: var(--ink); color: #fff; padding: 2px 10px; border-radius: 0 0 8px 8px; }
+
+/* 상단 */
+.top { display: flex; align-items: center; gap: 8px; padding: 22px 16px 10px; }
+.top h1 { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; flex: 1; }
+.iconbtn { width: var(--tap); height: var(--tap); display: grid; place-items: center; border-radius: 12px; margin-left: -12px; }
+.region { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 10px 0 8px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--surface); }
+.wordmark { font-weight: 800; font-size: 18px; letter-spacing: -0.03em; }
+
+/* 시간 띠: 이 방향의 서명 요소 */
+.timeband { margin: 4px 16px 0; padding: 14px 14px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); }
+.timeband .head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.timeband .big { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.timeband .sub { font-size: 13px; color: var(--ink-2); }
+.ticks { position: relative; display: grid; grid-template-columns: repeat(8, 1fr); margin-top: 14px; height: 34px; border-top: 2px solid var(--ink); }
+.ticks span { position: relative; font-size: 11px; color: var(--ink-3); padding-top: 6px; }
+.ticks span::before { content: ""; position: absolute; left: 0; top: -2px; width: 1px; height: 8px; background: var(--ink); }
+.ticks .nowmark { position: absolute; left: 4%; top: -9px; width: 2px; height: 16px; background: var(--now); }
+.ticks .endmark { position: absolute; right: 0; top: -9px; width: 2px; height: 16px; background: var(--ink); }
+
+/* 출발 보드 폼 */
+.board { margin: 14px 16px 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); overflow: hidden; }
+.board .row { display: grid; grid-template-columns: 84px 1fr 20px; align-items: center; gap: 8px; min-height: 56px; padding: 6px 14px; border-top: 1px solid var(--line); text-align: left; width: 100%; }
+.board .row:first-child { border-top: 0; }
+.board .k { font-size: 13px; color: var(--ink-2); }
+.board .v { font-weight: 600; }
+.board .v small { display: block; font-weight: 400; font-size: 12px; color: var(--ink-3); }
+.join { margin: 14px 16px 0; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 14px; border-radius: var(--r-sheet); border: 1px dashed var(--line-strong); color: var(--ink-2); font-size: 14px; width: calc(100% - 32px); }
+.join b { color: var(--ink); margin-left: auto; }
+
+/* 하단 고정 행동 */
+.dock { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; max-width: 480px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--bg) 70%, transparent); display: grid; grid-template-columns: 1fr auto; gap: 8px; z-index: 20; }
+.btn { min-height: 52px; border-radius: 12px; font-weight: 700; font-size: 16px; padding: 0 18px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.btn.primary { background: var(--ink); color: #fff; }
+.btn.secondary { background: var(--surface); border: 1px solid var(--line-strong); }
+.btn.go { background: var(--go); color: #fff; }
+
+/* 탐색 */
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 16px 10px; scrollbar-width: none; }
+.chip { flex: none; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); font-size: 14px; font-weight: 600; }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.map { position: relative; height: 260px; overflow: hidden; }
+.map .mapsvg { width: 100%; height: 100%; display: block; }
+.pin { position: absolute; transform: translate(-50%, -100%); background: var(--surface); border: 1.5px solid var(--ink); border-radius: 8px; padding: 2px 7px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.pin::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 8px; height: 8px; background: inherit; border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); transform: translateX(-50%) rotate(45deg); }
+.pin.unknown { border-style: dashed; color: var(--ink-2); }
+.me { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--route); border: 3px solid #fff; box-shadow: 0 0 0 1px var(--route); transform: translate(-50%, -50%); }
+.mapnote { position: absolute; left: 12px; bottom: 26px; font-size: 11px; color: var(--ink-2); background: rgb(255 255 255 / .85); padding: 2px 6px; border-radius: 6px; }
+.sheet { position: relative; margin-top: -18px; background: var(--surface); border-radius: var(--r-sheet) var(--r-sheet) 0 0; box-shadow: 0 -6px 18px rgb(21 24 27 / .08); padding-top: 8px; min-height: 420px; }
+.grab { width: 40px; height: 4px; border-radius: 4px; background: var(--line-strong); margin: 0 auto 8px; }
+.sheethead { display: flex; align-items: baseline; justify-content: space-between; padding: 4px 16px 8px; }
+.sheethead h2 { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+.sheethead button { font-size: 13px; color: var(--ink-2); min-height: 44px; display: inline-flex; align-items: center; gap: 2px; }
+.place { display: grid; grid-template-columns: 58px 1fr; gap: 12px; padding: 14px 16px; border-top: 1px solid var(--line); }
+.place .eta { text-align: left; }
+.place .eta strong { display: block; font-size: 20px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+.place .eta span { font-size: 12px; color: var(--ink-2); display: inline-flex; align-items: center; gap: 2px; }
+.place h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
+.place .meta { font-size: 13px; color: var(--ink-2); }
+.status { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; margin-top: 2px; }
+.status.ok { color: var(--go); }
+.status.event { color: var(--route); }
+.status.unknown { color: var(--ink-2); font-weight: 500; }
+.source { font-size: 11.5px; color: var(--ink-3); margin-top: 4px; }
+.note { font-size: 12.5px; color: var(--warn); margin-top: 2px; }
+.acts { display: flex; gap: 8px; margin-top: 10px; }
+.act { min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line-strong); font-size: 13.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
+.act.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+/* 공동 선택 */
+.section { margin: 16px 16px 0; }
+.section > h2 { font-size: 13px; font-weight: 700; color: var(--ink-2); margin-bottom: 8px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sheet); }
+.person { display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: 10px; min-height: 56px; padding: 0 14px; border-top: 1px solid var(--line); }
+.person:first-child { border-top: 0; }
+.avatar { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 14px; background: var(--bg); border: 1.5px solid var(--line-strong); }
+.person[data-state="done"] .avatar { background: var(--go-tint); border-color: var(--go); color: var(--go); }
+.person[data-state="invited"] .avatar { border-style: dashed; color: var(--ink-3); }
+.person .st { font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
+.person[data-state="done"] .st { color: var(--go); }
+.person[data-state="choosing"] .st { color: var(--ink); }
+.person[data-state="invited"] .st { color: var(--ink-3); font-weight: 500; }
+.host { font-size: 11px; font-weight: 700; color: var(--ink-2); border: 1px solid var(--line-strong); border-radius: 4px; padding: 0 4px; margin-left: 6px; }
+.invite { display: flex; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--line); }
+.invite .act { flex: 1; justify-content: center; min-height: 44px; }
+.agg { padding: 14px; }
+.bar { display: grid; grid-template-columns: 76px 1fr 28px; align-items: center; gap: 10px; min-height: 30px; font-size: 14px; }
+.bar .track { display: block; height: 10px; border-radius: 3px; background: var(--bg); overflow: hidden; }
+.bar .fill { display: block; height: 100%; background: var(--ink); }
+.bar.avoid .fill { background: var(--warn); }
+.privacy { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; color: var(--ink-2); padding: 12px 14px; border-top: 1px solid var(--line); }
+
+/* 진행: 시간 레일 */
+.rail { position: relative; margin: 8px 16px 0; padding-left: 76px; list-style: none; }
+.rail::before { content: ""; position: absolute; left: 60px; top: 8px; bottom: 8px; width: 2px; background: var(--line-strong); }
+.step { position: relative; padding: 10px 0 16px; }
+.step .t { position: absolute; left: -76px; top: 10px; width: 50px; text-align: right; font-weight: 700; font-size: 15px; }
+.step .t small { display: block; font-weight: 400; font-size: 12px; color: var(--ink-3); }
+.step::before { content: ""; position: absolute; left: -21px; top: 16px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--ink-3); }
+.step .travel { font-size: 12.5px; color: var(--ink-2); display: inline-flex; align-items: center; gap: 4px; margin-bottom: 4px; }
+.step h3 { font-size: 16px; font-weight: 700; }
+.step[data-state="done"] { color: var(--ink-2); }
+.step[data-state="done"]::before { background: var(--ink-3); border-color: var(--ink-3); }
+.step[data-state="done"] h3 { font-weight: 500; text-decoration: line-through; text-decoration-thickness: 1px; }
+.step[data-state="current"] .block { background: var(--surface); border: 1.5px solid var(--ink); border-radius: var(--r-row); padding: 12px; margin-left: -4px; }
+.step[data-state="current"]::before { background: var(--ink); border-color: var(--ink); }
+.delay { display: flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--warn); font-weight: 600; margin-top: 6px; }
+.nowline { position: relative; height: 0; border-top: 2px solid var(--now); margin: 2px 0 8px; }
+.nowline span { position: absolute; left: -80px; top: -11px; width: 50px; text-align: right; font-size: 12px; font-weight: 800; color: var(--now); }
+.conn { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; padding: 2px 8px; border-radius: 6px; background: var(--bg); color: var(--ink-2); margin-top: 8px; }
+
+/* 재계산 비교 시트 */
+.scrim { position: fixed; inset: 0; background: rgb(21 24 27 / .38); z-index: 30; }
+.replan { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; max-width: 480px; z-index: 31; background: var(--surface); border-radius: var(--r-sheet) var(--r-sheet) 0 0; padding: 8px 16px calc(16px + env(safe-area-inset-bottom)); }
+.replan h2 { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; margin-top: 4px; }
+.replan .why { font-size: 13.5px; color: var(--ink-2); margin-top: 2px; }
+.cmp { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 14px; }
+.cmp th, .cmp td { padding: 10px 6px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.cmp thead th { border-top: 0; font-size: 12.5px; color: var(--ink-2); font-weight: 600; }
+.cmp tbody th { font-weight: 500; color: var(--ink-2); width: 76px; }
+.cmp td { font-weight: 700; }
+.cmp td small { display: block; font-weight: 400; font-size: 12px; color: var(--ink-3); }
+.cmp .bad { color: var(--warn); }
+.cmp .good { color: var(--go); }
+.cmp .pick { background: var(--go-tint); }
+.replan .who { font-size: 12.5px; color: var(--ink-2); margin: 12px 0 10px; display: flex; gap: 6px; align-items: center; }
+.replan .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+h1, h2, h3 { text-wrap: balance; }
+.sheet, .replan, .cards { overscroll-behavior: contain; }
+@media (hover: hover) { .btn.primary:hover{background:#2a2f34}.btn.go:hover{background:#085e3c}.btn.secondary:hover,.act:hover,.chip:hover,.row:hover,.join:hover,.region:hover{background:#eceee9}.chip[aria-pressed="true"]:hover,.act.on:hover{background:#2a2f34} }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<aside class="fixture" aria-label="시안 표시">예시 데이터 · 시안 A</aside>
+<main class="app" id="app"></main>
+<script src="../shared/icons.js"></script>
+<script src="../shared/fixture.js"></script>
+<script>
+const F = window.NOW_FIXTURE;
+const won = n => n.toLocaleString('ko-KR') + '원';
+const screen = new URLSearchParams(location.search).get('s') || 'home';
+const app = document.getElementById('app');
+
+const screens = {
+home: () => `
+  <header class="top">
+    <span class="wordmark">NOW</span><span style="flex:1"></span>
+    <button class="region" aria-label="지역 변경, 현재 ${F.outing.region}">${icon('pin',16)} 성수동 ${icon('down',14)}</button>
+  </header>
+  <section class="timeband" aria-label="남은 시간">
+    <div class="head">
+      <h1 class="big num">${F.outing.endAt}까지</h1>
+      <p class="sub num">지금 ${F.now} · ${F.outing.remaining} 남음</p>
+    </div>
+    <div class="ticks num" aria-hidden="true">
+      ${['15','16','17','18','19','20','21',''].map(h=>`<span>${h}</span>`).join('')}
+      <i class="nowmark"></i><i class="endmark"></i>
+    </div>
+  </section>
+  <section class="board" aria-label="외출 조건">
+    <button class="row"><span class="k">출발</span><span class="v">${F.outing.start}<small>위치 권한 없이 직접 골랐어요</small></span>${icon('chevron',18)}</button>
+    <button class="row"><span class="k">끝나는 시각</span><span class="v num">오늘 ${F.outing.endAt}</span>${icon('chevron',18)}</button>
+    <button class="row"><span class="k">인원</span><span class="v num">${F.outing.people}명</span>${icon('chevron',18)}</button>
+    <button class="row"><span class="k">이동</span><span class="v">${F.outing.modes.join(' · ')}</span>${icon('chevron',18)}</button>
+    <button class="row"><span class="k">1인 예산</span><span class="v num">${won(F.outing.budgetPerPerson)}까지<small>각자 다르게 정할 수 있어요</small></span>${icon('chevron',18)}</button>
+  </section>
+  <button class="join">${icon('link',18)} 받은 링크로 들어가기 <b>${icon('chevron',18)}</b></button>
+  <div class="dock">
+    <button class="btn primary">${icon('users',20)} 같이 정할 링크 만들기</button>
+    <button class="btn secondary">혼자</button>
+  </div>`,
+
+explore: () => `
+  <header class="top">
+    <button class="iconbtn" aria-label="뒤로">${icon('back',22)}</button>
+    <h1>성수동 근처 · <span class="num">${F.outing.endAt}</span>까지</h1>
+  </header>
+  <div class="chips" role="group" aria-label="종류">
+    ${['전체','체험','산책','카페','행사','놀거리'].map((c,i)=>`<button class="chip" aria-pressed="${i===0}">${c}</button>`).join('')}
+  </div>
+  <div class="map" role="img" aria-label="후보 5곳 위치 지도 (프로토타입 지도)">
+    ${mapSketch()}
+    <i class="me" style="left:42%;top:52%"></i>
+    <span class="pin num" style="left:60%;top:40%">6분</span>
+    <span class="pin num" style="left:24%;top:30%">11분</span>
+    <span class="pin num" style="left:80%;top:68%">14분</span>
+    <span class="pin num unknown" style="left:30%;top:72%">9분</span>
+    <span class="pin num" style="left:52%;top:22%">8분</span>
+    <span class="mapnote">지도 SDK 미연동 · 위치는 예시</span>
+  </div>
+  <section class="sheet" aria-label="후보 목록">
+    <div class="grab"></div>
+    <div class="sheethead">
+      <h2><span class="num">5</span>곳</h2>
+      <button>가까운 순 ${icon('down',14)}</button>
+    </div>
+    ${F.candidates.map((c,i)=>`
+      <article class="place">
+        <div class="eta num"><strong>${c.travel.replace(/[^0-9]/g,'')}분</strong><span>${icon(c.travel.startsWith('버스')?'bus':'walk',14)}${c.travel.split(' ')[0]}</span></div>
+        <div>
+          <h3>${c.name}</h3>
+          <p class="meta">${c.kind} · 머무는 시간 ${c.duration} · <span class="num">${c.price}</span></p>
+          <p class="status ${c.statusTone}">${c.statusTone==='unknown'?icon('alert',14):''}${c.status}</p>
+          ${c.note?`<p class="note">${c.note}</p>`:''}
+          <p class="source">${c.source}</p>
+          <div class="acts">
+            <button class="act ${i<2?'on':''}" aria-pressed="${i<2}">${i<2?icon('check',16)+' 담음':icon('plus',16)+' 후보에 담기'}</button>
+            <button class="act">${icon('nav',16)} 길찾기</button>
+          </div>
+        </div>
+      </article>`).join('')}
+  </section>`,
+
+group: () => `
+  <header class="top">
+    <button class="iconbtn" aria-label="뒤로">${icon('back',22)}</button>
+    <h1>${F.outing.title}</h1>
+  </header>
+  <section class="timeband" aria-label="진행 상태">
+    <div class="head">
+      <p class="big num">${F.preferences.submitted}/${F.preferences.total}명</p>
+      <p class="sub num">취향 제출 · 링크 ${F.invite.expiresIn} 뒤 만료</p>
+    </div>
+  </section>
+  <section class="section">
+    <h2>참여자</h2>
+    <div class="card">
+      ${F.participants.map(p=>`
+        <div class="person" data-state="${p.state}">
+          <span class="avatar">${p.name.slice(0,1)}</span>
+          <span>${p.name}${p.host?'<span class="host">방장</span>':''}</span>
+          <span class="st">${p.state==='done'?icon('check',16):''}${p.label}</span>
+        </div>`).join('')}
+      <div class="invite">
+        <button class="act">${icon('link',16)} 링크 복사</button>
+        <button class="act">${icon('qr',16)} QR 보여주기</button>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <h2>지금까지 모인 취향 · 제출한 <span class="num">${F.preferences.submitted}</span>명 기준</h2>
+    <div class="card">
+      <div class="agg">
+        ${F.preferences.liked.map(l=>`<div class="bar"><span>${l.kind}</span><span class="track"><span class="fill" style="width:${l.count/F.preferences.submitted*100}%"></span></span><span class="num">${l.count}</span></div>`).join('')}
+        ${F.preferences.avoided.map(l=>`<div class="bar avoid"><span>${l.kind} 빼기</span><span class="track"><span class="fill" style="width:${l.count/F.preferences.submitted*100}%"></span></span><span class="num">${l.count}</span></div>`).join('')}
+        
+      </div>
+      <p class="privacy">${icon('lock',18)}<span>누가 무엇을 골랐는지는 보이지 않아요. 기피한 곳은 코스에 넣지 않아요.</span></p>
+    </div>
+  </section>
+  <div class="dock">
+    <button class="btn primary">모인 사람으로 코스 보기</button>
+    <button class="btn secondary">기다리기</button>
+  </div>`,
+
+active: () => `
+  <header class="top">
+    <button class="iconbtn" aria-label="뒤로">${icon('back',22)}</button>
+    <h1>진행 중 · ${F.plan.name}</h1>
+    <span class="region num" style="border-color:var(--now);color:var(--now)">지금 ${F.active.now}</span>
+  </header>
+  <h2 class="sr">코스 시간표</h2>
+  <ol class="rail" aria-label="코스 시간표">
+    ${F.plan.steps.map(s=>`
+      ${s.state==='current'?'':''}
+      <li class="step" data-state="${s.state}">
+        <span class="t num">${s.at}<small>${s.end}</small></span>
+        <p class="travel">${icon(s.travelIn.startsWith('버스')?'bus':'walk',14)}${s.travelIn}</p>
+        <div class="block">
+          <h3>${s.state==='done'?'<span class="sr">완료: </span>':''}${s.name}</h3>
+          ${s.state==='current'?`
+            <div class="nowline" aria-hidden="true"><span class="num">${F.active.now}</span></div>
+            <p class="delay">${icon('clock',16)} 끝나는 시각 <span class="num">17:25 → 17:50</span></p>
+            <div class="acts"><button class="act">${icon('check',16)} 다 했어요</button><button class="act">${icon('nav',16)} 다음 장소 길찾기</button></div>`:''}
+        </div>
+      </li>`).join('')}
+  </ol>
+  <div class="scrim"></div>
+  <section class="replan" role="dialog" aria-modal="true" aria-labelledby="rp-title">
+    <div class="grab"></div>
+    <h2 id="rp-title">남은 코스를 바꿀까요?</h2>
+    <p class="why">${F.replan.reason}. 기준 시각 <span class="num">${F.active.now}</span></p>
+    <table class="cmp num">
+      <thead><tr><th scope="col"><span class="sr">항목</span></th><th scope="col">${F.replan.keep.label}</th><th scope="col" class="pick">${F.replan.change.label}</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">끝나는 시각</th><td class="bad">${F.replan.keep.endAt}<small>원래 ${F.replan.before.endAt}</small></td><td class="pick">${F.replan.change.endAt}</td></tr>
+        <tr><th scope="row">21:30까지 여유</th><td class="bad">${F.replan.keep.slack}<small>원래 ${F.replan.before.slack}</small></td><td class="pick good">${F.replan.change.slack}</td></tr>
+        <tr><th scope="row">1인 비용</th><td>${F.replan.keep.cost}</td><td class="pick">${F.replan.change.cost}</td></tr>
+      </tbody>
+    </table>
+    <p class="who">${icon('users',16)} 방장이 정하면 모두의 화면이 함께 바뀌어요</p>
+    <div class="btns">
+      <button class="btn secondary">그대로 진행</button>
+      <button class="btn go">서점 카페 빼기</button>
+    </div>
+  </section>`,
+};
+app.innerHTML = screens[screen] ? screens[screen]() : screens.home();
+document.title = `NOW 시안 A · ${screen}`;
+</script>
+</body>
+</html>
