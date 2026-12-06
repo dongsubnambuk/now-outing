@@ -41,6 +41,8 @@ now/
 └── reference/
 ```
 
+현재 구현(2026-12-06, T04): `apps/web`, `packages/contracts`, `packages/ui`, `experiments/*`. `packages/domain`·`packages/providers`·`supabase/`·`scripts/ingest/`는 해당 작업(T05·T06·T10)에서 만든다. CI는 `.github/workflows/ci.yml`(ADR-023).
+
 pnpm workspace. 공통 계약은 서버/클라이언트 공유 가능하되 DB service role·경로 인증키·원본 수집 코드는 분리. Edge runtime에서 Node 전용 API가 필요한 경우 별도 worker/CLI에 둔다. Start/Next 선택 시 apps/web 서버 라우트가 일부 API를 담당할 수 있지만 DB/RLS/순수 엔진·계약 경계는 유지. 같은 로직을 중복 구현하지 않는다.
 
 ## 상태 소유권

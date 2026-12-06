@@ -1,0 +1,54 @@
+# NOW CI: lint → typecheck → unit test → build → SPA deep link e2e (T04, docs/04)
+# 액션은 커밋 SHA로 고정한다(태그 이동 방지). 버전은 공개 7일이 지난 최신 안정판(2026-12-06 확인).
+# 외부 API 키를 쓰지 않는다. 실제 키 smoke test는 별도 opt-in 워크플로로 만든다(docs/04).
+name: ci
+
+on:
+  push:
+    branches: [main, 'claude/**']
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # pnpm 버전은 package.json packageManager(pnpm@10.28.0)를 따른다
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Unit test
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
+
+      - name: Install Playwright Chromium
+        run: pnpm --filter @now/web exec playwright install --with-deps chromium
+
+      - name: E2E (SPA deep link)
+        run: pnpm e2e

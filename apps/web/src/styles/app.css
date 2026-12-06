@@ -1,0 +1,19 @@
+/* 앱 레이아웃 최소 규칙. 색·간격은 @now/ui 토큰만 쓴다 */
+.app-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--now-space-3);
+  padding: 0 var(--now-gutter) var(--now-space-10);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

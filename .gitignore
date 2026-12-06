@@ -12,3 +12,7 @@ packages/ui/dist-gallery/
 .next/
 .tanstack/
 experiments/frontend/next/next-env.d.ts
+
+# Playwright 결과
+apps/web/test-results/
+apps/web/playwright-report/

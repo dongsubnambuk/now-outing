@@ -7,10 +7,12 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "typecheck": "pnpm -r --filter \"./packages/**\" typecheck",
-    "test": "pnpm -r --filter \"./packages/**\" test",
+    "typecheck": "pnpm -r --filter \"./apps/**\" --filter \"./packages/**\" typecheck",
+    "test": "pnpm -r --filter \"./apps/**\" --filter \"./packages/**\" test",
     "lint": "biome check .",
-    "build": "pnpm -r --filter \"./packages/**\" build",
+    "build": "pnpm -r --filter \"./apps/**\" --filter \"./packages/**\" build",
+    "e2e": "pnpm --filter @now/web e2e",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
     "exp:typecheck": "pnpm -r --filter \"./experiments/**\" typecheck"
   },
   "devDependencies": {

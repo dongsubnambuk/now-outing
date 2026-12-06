@@ -13,7 +13,8 @@
 | 프레임워크 실측 비교 (T01) | DONE (mock 벤치마크, 2026-12-04). 기능 14/14 동등. ADR-021 **승인(2026-12-04)**: Vite + TanStack Router 유지 |
 | API 제공처 계약 확인 (T02) | DONE(공식 문서·키 없는 실측 기준, 2026-12-04). docs/15. TMAP 유료 단가·지도 결합 조항·헤더명은 미확인 |
 | 전국 데이터 샘플링 (T03) | PARTIAL. 표준데이터(축제·공연행사) 16개 시도 실측 완료. TourAPI·상가·TMAP 실호출은 **BLOCKED(인증키 없음)** |
-| 정식 프로젝트 초기화/DB/프론트/백엔드 | TODO |
+| 저장소·CI·공통 계약 (T04) | DONE(로컬 검증, 2026-12-06). apps/web 골격, packages/contracts, CI. GitHub Actions 실제 실행 결과는 아래 기록 참고 |
+| DB/RLS/Auth (T05) 이후 | TODO |
 | 실제 사용자 검증/공개 배포 | TODO |
 
 현재 작업: Phase 0. `START_HERE.md`의 프롬프트부터 실행. 실제 개발은 Claude Code 담당. 기존 PoC를 참고하되 production 구현으로 간주하지 않는다.
@@ -134,6 +135,26 @@
   2. data.go.kr 키 실호출 방법: 개인 환경의 환경 변수로 넣기 vs 사용자 PC에서 스크립트 실행
   3. TMAP 가입 여부(무료 한도 내 검증)
 - 다음 작업: T04(Vite 기준 저장소·CI). 키가 생기면 T03 실호출을 병행한다
+
+### 2026-12-06 / ADR-022 승인, T04 저장소·CI·공통 계약
+- ADR-022 승인 기록(사용자 "ADR-022 승인"). docs/01·05·10·11·12·15, START_HERE의 '17개 시도' 표현을 '전국 광역자치단체(현재 16개)'로 바꿨다. ADR-001 원문은 이력으로 남겼다
+- PR #1(claude/now-phase0 → main)은 병합됨. 같은 브랜치를 main에서 다시 이어 작업한다
+- 변경 파일: `apps/web/*`(신규), `packages/contracts/*`(신규), `.github/workflows/ci.yml`, `.env.example`, `.node-version`, 루트 `package.json` 스크립트(apps 포함, `check`, `e2e`), `pnpm-workspace.yaml`(apps/*), `biome.json`(apps), `packages/ui/package.json`(vite 8.4.0, vitest 5.1.2), `.gitignore`, ADR-023
+- 실행 결과(로컬, 원격 컨테이너 Node 22.23.5):
+  - `pnpm install --frozen-lockfile` 통과
+  - `pnpm lint` 오류 0(기존 설정 deprecated 안내 1건)
+  - `pnpm typecheck` 통과(apps/web, packages/contracts, packages/ui)
+  - `pnpm test`: contracts 11/11, ui 54/54, web 7/7
+  - `pnpm build`: ui 갤러리, web(초기 JS 132.7KB gzip, 라우트별 청크 분리)
+  - `pnpm e2e`(Playwright 1.65.1, 사전 설치 Chromium): 4/4. 초대 deep link 직접 열기·새로고침, no-referrer, 404와 복귀, 390px 가로 넘침 0
+  - `pnpm exp:typecheck` 통과
+  - 라이트·다크 스크린샷 육안 확인(골격 화면 3종)
+- 미검증:
+  - GitHub Actions 실제 실행(푸시 후 확인)
+  - 실제 정적 호스팅의 SPA fallback(호스팅 미선정. vite preview 기준만 확인)
+  - PWA, CSP 헤더(호스팅 선정 때)
+- 범위 밖: 홈·탐색·세션 실제 화면(T07~), DB·RLS(T05), domain·providers 패키지
+- 다음 작업: T05 DB/RLS/Auth. Supabase 프로젝트 생성·연결은 외부 시스템 쓰기라 사용자 승인이 필요하다. 로컬 Supabase CLI(Docker) 가능 여부부터 확인한다
 
 ## 작업 기록 템플릿
 

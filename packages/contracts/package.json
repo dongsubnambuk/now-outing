@@ -1,0 +1,22 @@
+{
+  "name": "@now/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "description": "서버·클라이언트 공통 계약(Zod). docs/06·docs/07 기준. 프레임워크·DB에 의존하지 않는다",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
