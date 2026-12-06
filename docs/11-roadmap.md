@@ -7,7 +7,7 @@
 | T00 | 0 | 환경/PoC 감사 | git/Node/pnpm/네트워크 확인, 이전 소스 및 테스트 회귀 결과 기록 |
 | T01 | 0 | FE 비교 실험 | docs/03 실측 결과, 안정 버전·보안, ADR 및 사용자 승인 |
 | T02 | 0 | API 제공처 계약 확인 | 공식 스키마/요금/권한/키 필요 항목 및 실패 정책 문서화 |
-| T03 | 0 | 전국 데이터/경로 샘플링 | 17개 시도 커버리지 표, 실호출과 mock 구분; 인증키 없으면 BLOCKED |
+| T03 | 0 | 전국 데이터/경로 샘플링 | 광역자치단체별(현재 16개, ADR-022) 커버리지 표, 실호출과 mock 구분; 인증키 없으면 BLOCKED |
 | T04 | 1 | 저장소·CI·공통 계약 | 승인 스택, pnpm workspace, lint/typecheck/build/test, .env.example, SPA deep link |
 | T05 | 1 | DB/RLS/Auth | migration 및 권한 테스트, 익명 인증, session 초기 skeleton |
 | T06 | 2 | 전국 데이터 수직 슬라이스 | ingest → validate → upsert → PostGIS 검색, 출처 및 정보 품질 표시 |

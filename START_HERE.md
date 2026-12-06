@@ -17,7 +17,7 @@ Phase 0부터 시작해서 React+Vite+TanStack Router, TanStack Start, Next.js�
 | 단계 | Claude Code 요청 |
 |---|---|
 | 기술 검증 | `docs/03-stack-benchmark.md 기준 동일 기능 비교 및 결과 ADR 작성` |
-| 데이터 실험 | `docs/05-data.md 기준 provider 계약 테스트와 17개 시도 커버리지 측정 계획 실행` |
+| 데이터 실험 | `docs/05-data.md 기준 provider 계약 테스트와 광역자치단체별(현재 16개) 커버리지 측정 계획 실행` |
 | 초기 환경 | `승인된 ADR 기준으로 저장소 초기화, CI, 로컬 Supabase, 환경변수 및 테스트 구성` |
 | 데이터 계층 | `수집·검증·정규화·PostGIS 검색까지 수직 슬라이스 구현` |
 | 공동 세션 | `익명 인증, 초대, RLS, 준비 상태와 재접속 구현 및 다중 브라우저 E2E` |
