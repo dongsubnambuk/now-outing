@@ -110,6 +110,12 @@ pnpm probe:std --all
 pnpm deploy:hosted
 ```
 
+배포 단계 없이 상태 진단·첫 동기화·장소 검색 확인만 다시 할 때(비밀을 바꾸지 않는다):
+
+```bash
+pnpm deploy:hosted --check
+```
+
 `pnpm check`는 lint, typecheck, test, build를 차례로 실행한다. `pnpm e2e`는 빌드 결과를 정적 SPA로 띄워 deep link를 확인한다. 사전 설치 Chromium을 쓰려면 `PW_CHROMIUM_PATH`를 지정한다. 환경 변수 이름은 `.env.example` 참고.
 
 ## v1.3 UI 개발 도구 추가
