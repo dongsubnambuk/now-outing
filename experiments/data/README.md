@@ -1,6 +1,6 @@
 # experiments/data — T02/T03 데이터 제공처 검증
 
-정식 수집 파이프라인이 아니다. 제공처 계약 확인과 전국 커버리지 표본 조사용 스크립트다. 결과 해석은 `docs/15-provider-contracts.md`.
+정식 수집 파이프라인이 아니다. CSV 파서·시도 코드표는 T06에서 검토 후 `packages/providers`로 옮겼다(정식 코드는 그쪽). 제공처 계약 확인과 전국 커버리지 표본 조사용 스크립트다. 결과 해석은 `docs/15-provider-contracts.md`.
 
 ## 원칙
 

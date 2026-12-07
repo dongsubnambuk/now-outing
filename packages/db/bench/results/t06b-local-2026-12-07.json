@@ -1,0 +1,237 @@
+{
+  "task": "T06b",
+  "measuredAt": "2026-12-07",
+  "environment": "로컬 Supabase 스택(Docker, 같은 컨테이너). 운영 수치가 아니다",
+  "input": {
+    "dataset": "소상공인시장진흥공단_상가(상권)정보_20260930",
+    "url": "https://www.data.go.kr/data/15083033/fileData.do",
+    "zipSha256": "c83b30e7a1d1144864a91d0e1818abf360f565972878d6e3c88d75ceafe2286a",
+    "dataAsOf": "2026-09-30",
+    "files": 17
+  },
+  "firstLoad": {
+    "status": "SUCCESS",
+    "errorCode": null,
+    "elapsedSec": 139,
+    "inputSha256": "ec7bd6e9425c39a77d83a6785ae6346a57dc839e71621e3c3ec07b756a7a8846",
+    "counts": {
+      "rows": 2753778,
+      "malformedRows": 0,
+      "skippedClass": 1895902,
+      "normalized": 857876,
+      "rejected": 0,
+      "inserted": 857876,
+      "updated": 0,
+      "seen": 857876,
+      "missingActive": 0,
+      "deactivatedMissing": 0
+    },
+    "rejectedByReason": {},
+    "byCategory": {
+      "CAFE": 119065,
+      "RESTAURANT": 555273,
+      "PUB": 66505,
+      "SPORTS_LEISURE": 34545,
+      "BAKERY_DESSERT": 42471,
+      "ENTERTAINMENT": 40017
+    },
+    "byRegion": {
+      "11": 146265,
+      "12": 58456,
+      "26": 52564,
+      "27": 38480,
+      "28": 43147,
+      "30": 25126,
+      "31": 19598,
+      "36": 5227,
+      "41": 191829,
+      "43": 32230,
+      "44": 41335,
+      "47": 52671,
+      "48": 61259,
+      "50": 19662,
+      "51": 38428,
+      "52": 31599
+    }
+  },
+  "reload": {
+    "status": "SUCCESS",
+    "errorCode": null,
+    "elapsedSec": 100,
+    "inputSha256": "ec7bd6e9425c39a77d83a6785ae6346a57dc839e71621e3c3ec07b756a7a8846",
+    "counts": {
+      "rows": 2753778,
+      "malformedRows": 0,
+      "skippedClass": 1895902,
+      "normalized": 857876,
+      "rejected": 0,
+      "inserted": 0,
+      "updated": 0,
+      "seen": 857876,
+      "missingActive": 0,
+      "deactivatedMissing": 0
+    },
+    "rejectedByReason": {},
+    "byCategory": {
+      "CAFE": 119065,
+      "RESTAURANT": 555273,
+      "PUB": 66505,
+      "SPORTS_LEISURE": 34545,
+      "BAKERY_DESSERT": 42471,
+      "ENTERTAINMENT": 40017
+    },
+    "byRegion": {
+      "11": 146265,
+      "12": 58456,
+      "26": 52564,
+      "27": 38480,
+      "28": 43147,
+      "30": 25126,
+      "31": 19598,
+      "36": 5227,
+      "41": 191829,
+      "43": 32230,
+      "44": 41335,
+      "47": 52671,
+      "48": 61259,
+      "50": 19662,
+      "51": 38428,
+      "52": 31599
+    }
+  },
+  "dbSize": {
+    "afterFirstLoadVacuumed": "541 MB",
+    "afterReloadVacuumed": "656 MB",
+    "places": "table 164 MB + index 98 MB",
+    "placeSources": "table 122 MB + index 137 MB",
+    "emptyBaseline": "21 MB",
+    "note": "재적재 시 place_sources 행을 모두 다시 써서(last_seen_run_id) 약 115MB 늘었다. VACUUM은 공간을 재사용 가능하게만 하고 파일을 줄이지 않는다"
+  },
+  "search": {
+    "limit": 50,
+    "calls": 306,
+    "p50Ms": 9,
+    "p95Ms": 21,
+    "rows": [
+      {
+        "code": "11",
+        "label": "서울시청",
+        "all1km": "1000+",
+        "cafe1km": 736,
+        "play3km": 517
+      },
+      {
+        "code": "12",
+        "label": "옛 광주시청",
+        "all1km": 805,
+        "cafe1km": 105,
+        "play3km": 364
+      },
+      {
+        "code": "12",
+        "label": "옛 전남도청",
+        "all1km": 543,
+        "cafe1km": 78,
+        "play3km": 91
+      },
+      {
+        "code": "26",
+        "label": "부산시청",
+        "all1km": "1000+",
+        "cafe1km": 211,
+        "play3km": 500
+      },
+      {
+        "code": "27",
+        "label": "대구시청",
+        "all1km": "1000+",
+        "cafe1km": 457,
+        "play3km": 654
+      },
+      {
+        "code": "28",
+        "label": "인천시청",
+        "all1km": "1000+",
+        "cafe1km": 198,
+        "play3km": "1000+"
+      },
+      {
+        "code": "30",
+        "label": "대전시청",
+        "all1km": "1000+",
+        "cafe1km": 288,
+        "play3km": 639
+      },
+      {
+        "code": "31",
+        "label": "울산시청",
+        "all1km": "1000+",
+        "cafe1km": 150,
+        "play3km": 512
+      },
+      {
+        "code": "36",
+        "label": "세종시청",
+        "all1km": 392,
+        "cafe1km": 60,
+        "play3km": 111
+      },
+      {
+        "code": "41",
+        "label": "경기도청",
+        "all1km": "1000+",
+        "cafe1km": 211,
+        "play3km": 766
+      },
+      {
+        "code": "43",
+        "label": "충북도청",
+        "all1km": 951,
+        "cafe1km": 204,
+        "play3km": 476
+      },
+      {
+        "code": "44",
+        "label": "충남도청",
+        "all1km": 440,
+        "cafe1km": 52,
+        "play3km": 48
+      },
+      {
+        "code": "47",
+        "label": "경북도청",
+        "all1km": 156,
+        "cafe1km": 24,
+        "play3km": 42
+      },
+      {
+        "code": "48",
+        "label": "경남도청",
+        "all1km": 474,
+        "cafe1km": 118,
+        "play3km": 253
+      },
+      {
+        "code": "50",
+        "label": "제주도청",
+        "all1km": "1000+",
+        "cafe1km": 87,
+        "play3km": 318
+      },
+      {
+        "code": "51",
+        "label": "강원도청",
+        "all1km": 717,
+        "cafe1km": 109,
+        "play3km": 324
+      },
+      {
+        "code": "52",
+        "label": "전북도청",
+        "all1km": "1000+",
+        "cafe1km": 177,
+        "play3km": 453
+      }
+    ]
+  }
+}

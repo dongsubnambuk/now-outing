@@ -1,0 +1,179 @@
+{
+  "note": "T06 로컬 Supabase 실측(호스팅 아님). 원본 CSV는 커밋하지 않는다. 집계값과 입력 SHA-256만 둔다",
+  "measuredAt": "2026-12-07",
+  "referenceDate": "2026-12-07",
+  "ingest": {
+    "festival": {
+      "status": "SUCCESS",
+      "encoding": "euc-kr",
+      "inputSha256": "253b31d7aa343a47d61181fec08bd75e2812869253b9c98c9c5f9a3208b7cfe1",
+      "counts": {
+        "rows": 1390,
+        "malformedRows": 0,
+        "replacementChars": 0,
+        "normalized": 26,
+        "rejected": 7,
+        "skippedEnded": 1357,
+        "inserted": 26,
+        "updated": 0,
+        "seen": 26,
+        "missingActive": 0,
+        "deactivatedMissing": 0,
+        "deactivatedEnded": 0
+      },
+      "rejectedByReason": {
+        "COORD_MISSING": 5,
+        "END_BEFORE_START": 2
+      },
+      "byRegion": {
+        "11": 1,
+        "12": 3,
+        "26": 3,
+        "27": 4,
+        "28": 2,
+        "41": 1,
+        "44": 1,
+        "47": 2,
+        "48": 1,
+        "50": 1,
+        "51": 5,
+        "52": 2
+      }
+    },
+    "event": {
+      "status": "SUCCESS",
+      "encoding": "euc-kr",
+      "inputSha256": "6b8fbdbc3388a9c59f844b993f1c226672545ee9da36fd0991e842b4abbecc2d",
+      "counts": {
+        "rows": 10790,
+        "malformedRows": 0,
+        "replacementChars": 2,
+        "normalized": 152,
+        "rejected": 10,
+        "skippedEnded": 10628,
+        "inserted": 152,
+        "updated": 0,
+        "seen": 152,
+        "missingActive": 0,
+        "deactivatedMissing": 0,
+        "deactivatedEnded": 0
+      },
+      "rejectedByReason": {
+        "DUPLICATE": 4,
+        "COORD_MISSING": 2,
+        "END_BEFORE_START": 4
+      },
+      "byRegion": {
+        "11": 12,
+        "12": 21,
+        "26": 10,
+        "27": 10,
+        "28": 10,
+        "31": 4,
+        "41": 25,
+        "43": 11,
+        "44": 3,
+        "47": 10,
+        "48": 3,
+        "50": 1,
+        "51": 3,
+        "52": 29
+      }
+    }
+  },
+  "search": {
+    "method": "시·도청 부근 근사 기준점 17곳, 반경 30km, 30일, limit 100, 지점당 7회(첫 회 제외). supabase-js → Kong → PostgREST → Postgres, 같은 컨테이너",
+    "from": "2026-12-07",
+    "to": "2027-01-06",
+    "calls": 102,
+    "p50Ms": 3,
+    "p95Ms": 6,
+    "byPoint": [
+      {
+        "code": "11",
+        "label": "서울시청",
+        "total30km30d": 0
+      },
+      {
+        "code": "12",
+        "label": "옛 광주시청",
+        "total30km30d": 0
+      },
+      {
+        "code": "12",
+        "label": "옛 전남도청",
+        "total30km30d": 0
+      },
+      {
+        "code": "26",
+        "label": "부산시청",
+        "total30km30d": 0
+      },
+      {
+        "code": "27",
+        "label": "대구시청",
+        "total30km30d": 0
+      },
+      {
+        "code": "28",
+        "label": "인천시청",
+        "total30km30d": 0
+      },
+      {
+        "code": "30",
+        "label": "대전시청",
+        "total30km30d": 0
+      },
+      {
+        "code": "31",
+        "label": "울산시청",
+        "total30km30d": 0
+      },
+      {
+        "code": "36",
+        "label": "세종시청",
+        "total30km30d": 0
+      },
+      {
+        "code": "41",
+        "label": "경기도청",
+        "total30km30d": 0
+      },
+      {
+        "code": "43",
+        "label": "충북도청",
+        "total30km30d": 0
+      },
+      {
+        "code": "44",
+        "label": "충남도청",
+        "total30km30d": 0
+      },
+      {
+        "code": "47",
+        "label": "경북도청",
+        "total30km30d": 0
+      },
+      {
+        "code": "48",
+        "label": "경남도청",
+        "total30km30d": 0
+      },
+      {
+        "code": "50",
+        "label": "제주도청",
+        "total30km30d": 0
+      },
+      {
+        "code": "51",
+        "label": "강원도청",
+        "total30km30d": 0
+      },
+      {
+        "code": "52",
+        "label": "전북도청",
+        "total30km30d": 0
+      }
+    ]
+  }
+}

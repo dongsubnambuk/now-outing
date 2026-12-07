@@ -12,10 +12,13 @@
 | D2 디자인 시스템 `packages/ui` | DONE (갤러리 기준). 토큰·컴포넌트·Playwright QA 완료. 실제 기기 미검증. production 화면 미작성 |
 | 프레임워크 실측 비교 (T01) | DONE (mock 벤치마크, 2026-12-04). 기능 14/14 동등. ADR-021 **승인(2026-12-04)**: Vite + TanStack Router 유지 |
 | API 제공처 계약 확인 (T02) | DONE(공식 문서·키 없는 실측 기준, 2026-12-04). docs/15. TMAP 유료 단가·지도 결합 조항·헤더명은 미확인 |
-| 전국 데이터 샘플링 (T03) | PARTIAL. 표준데이터(축제·공연행사) 16개 시도 실측 완료. TourAPI·상가·TMAP 실호출은 **BLOCKED(인증키 없음)** |
+| 전국 데이터 샘플링 (T03) | PARTIAL. 표준데이터(축제·공연행사)·상가(상권)정보 파일은 16개 시도 실측 완료. TourAPI·상가 API·TMAP 실호출은 **BLOCKED(인증키 없음)**. 상가 API는 가짜 키로 오류 응답 형식만 확인(2026-12-07) |
 | 저장소·CI·공통 계약 (T04) | DONE(2026-12-06). apps/web 골격, packages/contracts, CI. GitHub Actions 실행 성공(run 47718899642) |
-| DB/RLS/Auth (T05) | DONE(로컬 Supabase 스택 기준, 2026-12-07). 마이그레이션 3개, RPC 6개, 통합 테스트 43/43. **호스팅 Supabase 프로젝트는 미생성(사용자 승인 필요)** |
-| T06 이후 | TODO |
+| DB/RLS/Auth (T05) | DONE(2026-12-07). 로컬 스택 통합 테스트 43/43. 호스팅 프로젝트(서울) 마이그레이션 적용·익명 로그인 켬 확인(읽기 전용 점검). 운영 쓰기 smoke test는 미실행 |
+| 전국 데이터 수직 슬라이스 (T06) | DONE(로컬 기준, 2026-12-07). 표준데이터 축제·공연행사 수집 → 검증·격리 → upsert → PostGIS 검색. 실제 전국 파일 로컬 적재 178건. **호스팅 DB 적재·법 해석은 사용자 확인 필요**. TourAPI·상가는 키 없음 |
+| 상시 장소: 카페·음식점·놀거리 (T06b) | DONE(로컬 기준, 2026-12-07). 상가(상권)정보 파일 → 업종 허용 목록 → upsert → `search_places`. 전국 857,876곳 로컬 적재, 16개 시도 모두 검색됨. 호스팅은 파일 적재 대신 T06c 방식(용량 541MB > 무료 500MB, ADR-026·027) |
+| 상시 장소 호스팅: API 반경 조회 + 캐시 (T06c) | 구현(로컬, 2026-12-07). Edge Function `places-nearby` → 격자 셀 → 상가 OpenAPI → DB 캐시(상한·LRU) → `search_places`. 가짜 API로 테스트. **실키 응답 미확인(키 없음), Edge 런타임 로컬 기동 미실행, 호스팅 적용·배포는 사용자 승인 필요**(ADR-027) |
+| T07 이후 | TODO |
 | 실제 사용자 검증/공개 배포 | TODO |
 
 현재 작업: Phase 0. `START_HERE.md`의 프롬프트부터 실행. 실제 개발은 Claude Code 담당. 기존 PoC를 참고하되 production 구현으로 간주하지 않는다.
@@ -184,6 +187,115 @@
   1. 호스팅 Supabase 프로젝트 생성 여부(무료 요금제, 리전). 생성 전까지는 로컬·CI에서만 검증한다
   2. ADR-024의 잠정 수치(생성 1시간 10개, 외출 24시간 이하 등)
 - 다음 작업: T06 전국 데이터 수직 슬라이스(ingest → validate → upsert → PostGIS 검색). TourAPI 키가 없으면 표준데이터 파일 기준으로 진행한다
+
+### 2026-12-07 / 호스팅 Supabase 연결
+- 사용자가 Supabase 프로젝트를 만들었다. 처음 만든 도쿄(ap-northeast-1) 프로젝트는 개인정보 국외 이전(docs/09)과 리전 변경 불가 때문에 쓰지 않기로 하고, 서울(ap-northeast-2) 프로젝트 `now-outing`(ref `owtktoesmnwlavulujux`)로 다시 만들었다
+- 사용자 PC에서 실행: `supabase login` → `supabase link --project-ref owtktoesmnwlavulujux` → `supabase db push --remote`. CLI 3.x는 기본 대상이 로컬이라 `--remote`가 필요하다. 이 컨테이너는 Postgres 포트(5432)가 막혀 있어 push를 할 수 없다
+- 대시보드: 익명 로그인 켬. Captcha는 웹 앱 연동(T08) 전까지 끔. Confirm email은 기본값(익명 로그인과 무관)
+- 이 컨테이너에서 공개(publishable) 키로 한 읽기 전용 점검(쓰기 없음):
+  - `/auth/v1/settings`: `anonymous_users: true`
+  - anon 역할로 6개 테이블 읽기: 모두 `42501` 권한 거부(HTTP 401)
+  - anon 역할로 `get_session_snapshot` 호출: `42501` 권한 거부 → 함수는 있고 실행 권한은 막힘
+- 미실행: 운영 DB 쓰기 smoke test(익명 로그인 → 세션 생성 → 취소). 실제 익명 사용자와 세션이 생기므로 사용자 승인 후 실행한다
+- 미결정: 운영 익명 로그인 한도(기본 30/시간/IP 유지 중), Captcha 제공처, 도쿄 프로젝트 삭제
+- 키: publishable 키는 브라우저 공개용이라 사용자 PC의 `apps/web/.env.local`에만 둔다. 저장소에 넣지 않았다
+
+### 2026-12-07 / T06 전국 데이터 수직 슬라이스
+- 요청: "T06 진행해"
+- 완료 조건(작업 전 정의): 표준데이터 축제·공연행사 → 정규화·검증(격리) → 출처 ID upsert(완전 스냅샷일 때만 미관측 비활성) → PostGIS 반경 검색(출처·품질 포함). 가상 fixture로 단위·통합 테스트, 실제 전국 파일은 로컬 DB에만 적재해 실측
+- 이용허락 확인: 데이터 페이지에 표기 없음. 공공데이터법 제3조 제4항·제17조 제1항 제2호 원문을 국가법령정보센터에서 확인(시행 2026-08-28). 사실 필드만 저장하기로 하고 ADR-025에 기록(사용자 확인 필요)
+- 변경 파일:
+  - `packages/providers`(신규): CSV 파서·시도 코드표(experiments/data에서 검토 후 이관), 디코딩(UTF-8 → EUC-KR, U+FFFD 집계), 표준데이터 정규화·검증, 가상 fixture 2개(`[가상]` 표기)
+  - `supabase/migrations/20261207000004_places_activities.sql`, `20261207000005_ingest_search_rpc.sql`
+  - `scripts/ingest`(신규, 서버 전용): `run.ts`, `cli.ts`. 루트 `pnpm ingest:std`
+  - `packages/contracts/src/activity-search.ts`(검색 응답 스키마)
+  - `packages/db/test/places-ingest.test.ts`, `packages/db/bench/search-by-region.ts`, `bench/results/t06-local-2026-12-07.json`
+  - 문서: ADR-025, docs/04·05·06·15 현재 구현, README, `.env.example`(SUPABASE_URL), `experiments/data/README.md`
+- 실행 결과(실제 실행):
+  - `pnpm --filter @now/providers test` 19/19
+  - `pnpm db:test` 64/64(T05 43 + T06 21): 수집·멱등·스냅샷 비활성·축소 방지·종료 비활성·동시 실행 1개·권한·검색 필터·입력 검증
+  - `pnpm db:lint`: 오류·경고 0, advisors warn 이상 0
+  - `pnpm check`: lint 오류 0, typecheck 통과, 단위 테스트 contracts 14·providers 19·ui 54·web 7, build 성공
+  - 실제 전국 파일 로컬 적재(기준일 2026-12-07, 입력 SHA-256은 T03과 같음):
+    - 축제 1,390행 → 저장 26, 격리 7(좌표 없음 5, 종료<시작 2), 종료 1,357
+    - 공연행사 10,790행 → 저장 152, 격리 10(중복 4, 종료<시작 4, 좌표 없음 2), 종료 10,628
+    - 처음에 공연행사 파일이 엄격한 EUC-KR 디코딩에서 실패했다. 읽을 수 없는 글자 2개가 소개 글 쪽에 있어 비엄격 디코딩 + 저장 필드 U+FFFD 격리로 바꿨다
+    - 시도별 저장: 대전·세종 0건. 나머지 14개 시도는 1건 이상
+  - 검색 실측: 시·도청 부근 근사 기준점 17곳, 반경 30km·30일, 102회 p50 3ms·p95 6ms. EXPLAIN ANALYZE에서 `places_location_gist` 사용
+  - GitHub Actions run 47728358204: `check`·`db` 잡 모두 success
+- 테스트 실수 2건(코드 문제 아님): 합성 CSV의 `\r` 미제거, 기준일 전 종료 건수 기대값 오류. 고친 뒤 통과
+- 미실행/미구현:
+  - 호스팅 DB 적재(운영 DB 쓰기, 사용자 승인 필요)
+  - TourAPI·상가정보(키 없음), 상시 장소 운영시간, 교차 출처 병합, 정기 수집 실행, 이미지
+  - 지역 검색 화면(T07)
+- 사용자 결정 필요:
+  1. ADR-025의 저장 범위(사실 필드만)와 법 조항 해석 확인
+  2. 호스팅 DB에 표준데이터 적재 여부(로컬과 같은 명령, service_role 키는 사용자 PC 환경 변수로)
+  3. 데이터 부족 지역(대전·세종 0건) 보완: TourAPI 키 발급이 가장 직접적이다
+- 다음 작업: T07 홈·탐색·지역 선택(UI 워크플로 v1.3 적용)
+
+### 2026-12-07 / T06b 상시 장소(카페·음식점·놀거리)
+- 요청: "공연행사뿐만 아니라 카페나 식당 등등 놀거리도 넣어야지 이렇게 되면 그냥 공연 행사 탐색뿐이잖아"
+- 완료 조건(작업 전 정의): 키 없이 받을 수 있는 상가(상권)정보 파일로 카페·음식점·놀거리를 장소 검색에 넣는다. 업종 허용 목록 → 검증·격리 → upsert(완전 스냅샷 비활성) → 반경 검색. 가상 fixture로 단위·통합 테스트, 실제 전국 파일은 로컬 DB에만 적재해 용량·속도를 실측
+- 출처 확인: 데이터 페이지(15083033) 이용허락범위 "제한 없음", 무료, 분기 갱신, 파일 기준 2026-09-30. 포털 다운로드 버튼과 같은 경로(`selectFileDataDownload` → `check-limit` → `fileDownload`)로 받음. CAPTCHA 요구 없음(`needCaptcha:false`). zip 349MB, 시도별 CSV 17개, UTF-8. 원본은 커밋하지 않았다
+- 원천 분석(전국 2,753,778행): 음식 815,570, 예술·스포츠 115,472. 카페 119,065(대전 3,732, 세종 844). 상가업소번호 중복 0, 음식·여가 업소 좌표 이상 0
+- 변경 파일:
+  - `packages/providers/src/commercial-stores.ts`(업종 허용 목록·행 단위 정규화), 가상 fixture `sbiz-stores.sample.csv`, 테스트 5건
+  - `supabase/migrations/20261207000006_store_places.sql`: `data_sources.entity`, 상가 출처 행, `places.category_detail`·`floor`, `place_sources.last_seen_run_id`, `ingest_place_upsert`, `ingest_finish`(장소 출처 분기), `search_places`, 행사 수집 RPC가 장소 출처에 쓰지 못하게 하는 트리거, `search_activities` 출처 목록을 행사 출처로 한정, 전체 GIST 인덱스 → 활성 부분 인덱스
+  - `scripts/ingest/src/stores.ts`(스트리밍 수집), `cli.ts`(`stores` 종류, zip 직접 읽기), 루트 `pnpm ingest:stores`
+  - `packages/contracts/src/place-search.ts`
+  - `packages/db/test/store-places.test.ts`(15건), `bench/places-by-region.ts`, `bench/results/t06b-local-2026-12-07.json`
+  - 문서: ADR-026, docs/05·06·15, README
+- 실행 결과(실제 실행):
+  - `pnpm --filter @now/providers test` 24/24
+  - `pnpm db:test` 79/79(T05 43 + T06 21 + T06b 15)
+  - `pnpm db:lint`: 오류·경고 0, advisors warn 이상 0
+  - 전국 파일 로컬 적재: 2,753,778행 → 허용 업종 857,876곳 저장, 격리 0, 업종 제외 1,895,902. 첫 적재 139초, 재적재 100초(바뀐 장소 0, 다시 쓴 장소 행 0)
+    - 분류: 음식점 555,273, 카페 119,065, 주점 66,505, 빵·디저트 42,471, 오락 40,017, 스포츠·레저 34,545
+    - 시도: 16개 모두 5,227곳(세종) 이상
+  - 용량: 빈 DB 21MB → 첫 적재 후 541MB → 재적재 후 656MB(VACUUM 후). Supabase 무료 한도 500MB 초과
+  - 검색: 시·도청 부근 17곳 × 3가지(전체 1km, 카페 1km, 놀거리 3km) 306회 p50 9ms·p95 21ms. 대전시청 카페 1km 288곳, 세종시청 60곳, 경북도청 24곳
+  - GitHub Actions run 47739546547: `check`·`db` 잡 모두 success
+- 문제와 수정:
+  - 첫 측정에서 DB 656MB. 중복 GIST 인덱스 삭제, 출처 행의 URL·매핑 버전 반복 저장 제거로 첫 적재 541MB
+  - 같은 파일 재적재가 86만 장소 행을 모두 다시 써서 용량이 늘었다. 값이 바뀐 행만 쓰도록 고쳤다
+  - 리셋 직후 첫 적재 한 번이 4.8만 건에서 statement timeout(통계 없음으로 나쁜 계획). 배치 시작 시 통계가 많이 낡았으면 ANALYZE하도록 고친 뒤 처음부터 다시 적재해 성공
+  - `search_activities`가 상가 출처까지 출처 목록에 넣어 T06 테스트 1건 실패. 행사 출처로 한정
+- 미실행/미구현:
+  - 호스팅 DB 적재(운영 DB 쓰기 + 용량 문제, 사용자 결정 필요)
+  - 운영시간·가격(원천에 없음), 사진, TourAPI 관광지·문화시설, 상가 업소와 행사 장소 중복 병합
+- 사용자 결정: ADR-026 (7) 호스팅 방식 → (c) API 반경 조회(2026-12-07, T06c)
+- 다음 작업: T07 홈·탐색·지역 선택(UI 워크플로 v1.3)
+
+### 2026-12-07 / T06c 상시 장소 호스팅: API 반경 조회 + 캐시
+- 요청: "c로 해야할 거 같은데 난 무료로 할거야"(ADR-026 (c), 무료 플랜 유지)
+- 완료 조건(작업 전 정의): 검색 지역에 필요한 부분만 상가 OpenAPI로 받아 DB에 캐시하고 기존 `search_places`로 검색한다. 하루 호출·사용자별·캐시 용량 상한을 DB에서 지킨다. 키는 서버 비밀로만. 가짜 API로 단위·DB 통합·핸들러 테스트. 실제 키 호출은 사용자 PC에서 점검 CLI로
+- 출처 확인: 데이터 페이지 15012005 이용허락범위 "제한 없음", 무료, 개발계정 일 10,000건, 자동승인(2026-12-07)
+- 변경 파일:
+  - `packages/providers/src/commercial-api.ts`(반경 조회 URL·응답 해석·약 2.5km 격자), `stores-on-demand.ts`(셀 임대 → 예산 → 페이지 조회 → 저장/실패 → LRU 삭제)
+  - `supabase/migrations/20261207000007_place_cache.sql`: 'sbiz-api' 출처, `place_cache_cells`, `places.cache_cell_id`, `provider_api_usage`, `place_cache_user_usage`, RPC `place_cache_claim`·`api_budget_take`·`place_cache_store`·`place_cache_fail`·`place_cache_evict`(service_role 전용), `search_places` 출처 목록에 API 출처 추가
+  - `supabase/functions/places-nearby/`(handler.ts 요청 처리, index.ts Deno 연결, deno.json 버전 고정), `supabase/config.jsonc` 함수 설정
+  - `packages/contracts/src/place-search.ts`: `placesNearbyRequest`·`placesNearbyResponse`·`placeCoverage`
+  - `scripts/ingest/src/probe-sbiz-api.ts`, 루트 `pnpm probe:sbiz`(실키 점검. 키·URL·업소 값은 출력하지 않음)
+  - 테스트: providers `commercial-api.test.ts`(19건 추가), DB `place-cache.test.ts`(13건), `places-nearby-handler.test.ts`(6건)
+  - 문서: ADR-027, ADR-026 상태, docs/05·06·15, README, `.env.example`
+- 실행 결과(실제 실행):
+  - `pnpm check`(lint·typecheck·test·build) 통과. providers 43, contracts 14, ui 54, web 7
+  - `pnpm db:test` 98/98(T05 43 + T06 21 + T06b 15 + T06c 캐시 13 + 핸들러 6)
+  - `pnpm db:lint`: 오류·경고 0, advisors 0
+  - GitHub Actions run 47745019997: `check`·`db` 잡 모두 success
+  - 상가 API 실호출(가짜 키 'INVALID_PROBE', 2회): HTTP 403, JSON `OpenAPI_ServiceResponse.cmmMsgHeader.returnReasonCode` '30'(등록되지 않은 서비스키). 이 형식을 파서가 MALFORMED로 처리하던 것을 GATEWAY로 고치고 fixture·테스트 추가
+- 문제와 수정:
+  - plpgsql_check가 `'{}'` 배열 초기값 형 추론 경고 → `'{}'::text[]`
+  - Node 타입 제거 모드가 생성자 매개변수 프로퍼티를 못 읽어 점검 CLI가 실행되지 않음 → 일반 필드로 변경
+  - 게이트웨이 오류가 XML이 아니라 JSON으로 옴(위 실호출) → 파서 수정
+- 미실행/미구현:
+  - **Edge 런타임 로컬 기동**: `supabase functions serve`(edge-runtime 1.79.5) 컨테이너가 이 작업 환경의 프록시 인증서를 믿지 않아 `npm:@supabase/supabase-js`를 받지 못하고 503(BOOT_ERROR). 핸들러는 Node에서 실제 로컬 Supabase에 연결해 테스트했고, `index.ts`의 Deno 연결부는 실행하지 않았다
+  - **실제 키 응답**: 정상 응답 JSON 구조, 데이터 없음 코드('03')는 추정. 사용자 PC에서 `pnpm probe:sbiz`로 확인 필요
+  - 호스팅 마이그레이션 적용, Edge Function 배포, secrets 등록(사용자 승인 필요)
+  - 화면(T07), 행사 장소와 상가 업소 중복 병합, 운영시간·가격(원천에 없음)
+- 사용자 작업 필요: 상가 OpenAPI 활용신청(15012005, 자동승인) → `.env.local`에 키 → `pnpm probe:sbiz` 결과 공유(키는 출력되지 않음)
+- 다음 작업: 실키 확인 후 호스팅 적용 승인 요청, 그다음 T07 홈·탐색·지역 선택
 
 ## 작업 기록 템플릿
 

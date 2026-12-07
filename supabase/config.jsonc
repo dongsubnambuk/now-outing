@@ -451,6 +451,8 @@
   },
 
   "edge_runtime": {
+    // T06c places-nearby(ADR-027). `supabase start`(DB 테스트·CI)에는 필요 없어 끈다.
+    // 함수 로컬 실행은 `supabase functions serve`가 런타임을 따로 띄운다
     "enabled": false,
     // Supported request policies: `oneshot`, `per_worker`.
     // `per_worker` (default) — enables hot reload during local development.
@@ -494,6 +496,15 @@
       // formatted with uppercase keywords, indent 2, max width 180, trailing commas,
       // and column/key alignment. Set to "null" to emit raw, unformatted SQL.
       // "format_options": "{\"keywordCase\":\"upper\",\"indent\":2,\"maxWidth\":180,\"commaStyle\":\"trailing\"}",
+    }
+  },
+  "functions": {
+    "places-nearby": {
+      "enabled": true,
+      // 게이트웨이 JWT 검사 대신 함수 안에서 auth.getUser로 사용자를 확인한다(익명 로그인 포함)
+      "verify_jwt": false,
+      "import_map": "./functions/places-nearby/deno.json",
+      "entrypoint": "./functions/places-nearby/index.ts"
     }
   }
 }
