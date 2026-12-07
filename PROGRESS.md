@@ -323,6 +323,7 @@
 - 실행 결과(실제 실행):
   - `pnpm check` 통과. providers 52, contracts 14, ui 54, web 7
   - `pnpm db:reset` 후 `pnpm db:test` 104/104(T06d 6건 추가), `pnpm db:lint` 오류·경고 0
+  - GitHub Actions run 47751684211: `check`·`db` 잡 모두 success
   - cron: 로컬 DB에 `now-events-sync` 등록 확인. Vault 비밀이 없으면 NOTICE만 내고 건너뜀. 임시 Vault 비밀(로컬 가짜 주소)로 실행하면 pg_net이 `Authorization: Bearer <비밀>`로 POST 하는 것을 로컬 수신 서버에서 확인(HTTP 200). 임시 비밀은 바로 삭제
   - 표준데이터 API 실호출(가짜 키, 2회): HTTP 403, 상가 API와 같은 게이트웨이 JSON(코드 30)
   - CPU: 합성 공연행사 11,000건(응답 31MB) 조회·해시·정규화 CPU 180~211ms(Node, 3회). Supabase Edge Function 한도 CPU 2초·메모리 256MB·실행 150초(공식 문서 2026-12-07)
