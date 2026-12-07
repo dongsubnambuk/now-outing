@@ -75,11 +75,12 @@ erDiagram
 
 | 구분 | 내용 |
 |---|---|
-| 구현 테이블 | T05: profiles, outing_sessions, session_members, session_invites, outing_events, idempotency_keys(계약 외 추가: 생성 재전송 멱등). T06: data_sources, places, place_sources, activities, activity_sources, data_sync_runs, data_quarantine |
+| 구현 테이블 | T05: profiles, outing_sessions, session_members, session_invites, outing_events, idempotency_keys(계약 외 추가: 생성 재전송 멱등). T06: data_sources, places, place_sources, activities, activity_sources, data_sync_runs, data_quarantine. T06b: 같은 테이블에 상시 장소(상가) 추가 |
 | 계약과 다른 점 | `session_members.nickname` 추가(세션별 표시 이름). `outing_sessions.active_itinerary_id`는 itineraries와 함께 추가. `outing_events.target_stop_id`·`idempotency_key`는 진행 기능(T12)에서 추가 |
 | 미구현 테이블 | member_constraints, member_preferences(T09), availability_rules·availability_exceptions(상시 장소 연동 때), itineraries, itinerary_stops(T10), feedback |
 | T06 계약과 다른 점 | activities 기간은 `event_start_date`·`event_end_date`(date) + `local_start_time`·`local_end_time`(time), `fee_label`·`fee_text` 추가, `homepage_url`·`organizer` 추가. activity_sources에 `last_seen_run_id`·제공기관 추가. data_sync_runs에 `input_sha256`·`reference_date`·`mapping_version` 추가. data_quarantine은 `row_number`·`field`만 쓰고 `redacted_payload`는 비운다(ADR-025) |
 | 쓰기 | public RPC만: `create_session`, `create_invite`, `join_session`, `leave_session`, `cancel_session`, 읽기용 `get_session_snapshot`. 수집은 service_role 전용 `ingest_begin`·`ingest_upsert`·`ingest_quarantine`·`ingest_finish`, 검색은 `search_activities` |
 | 읽기 | 활성 참여자 RLS + 컬럼 grant(다른 사용자 auth ID 제외). 초대·멱등 키는 클라이언트 접근 없음 |
-| 검증 | `pnpm db:test` 64건(T05 43 + T06 21), `pnpm db:lint`(plpgsql_check + advisors) |
+| T06b 변경 | `data_sources.entity`(ACTIVITY/PLACE), `places.category_detail`·`floor`·분류 check, `place_sources.last_seen_run_id`(장소 출처 행은 `source_url` null), 활성 부분 GIST 인덱스만 유지. RPC `ingest_place_upsert`, `search_places`. 행사 수집 RPC의 장소 출처 사용을 트리거로 차단(ADR-026) |
+| 검증 | `pnpm db:test` 79건(T05 43 + T06 21 + T06b 15), `pnpm db:lint`(plpgsql_check + advisors) |
 | 미구현 운영 | 만료 상태 표시·보존 삭제 작업, 멱등 키 정리, Realtime 채널 권한 |

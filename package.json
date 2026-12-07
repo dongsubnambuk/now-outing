@@ -19,7 +19,8 @@
     "db:reset": "supabase db reset --workdir .",
     "db:lint": "supabase db lint --workdir . --schema public,private --level warning --fail-on warning && supabase db advisors --workdir . --fail-on warn",
     "db:test": "pnpm --filter @now/db test:db",
-    "ingest:std": "node scripts/ingest/src/cli.ts"
+    "ingest:std": "node scripts/ingest/src/cli.ts",
+    "ingest:stores": "node scripts/ingest/src/cli.ts stores"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.8",

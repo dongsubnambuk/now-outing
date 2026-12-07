@@ -60,4 +60,12 @@
   - 시도별 저장 건수: 대전·세종 0건(T03과 같음). 반경 30km 검색에서는 이웃 시도 행사가 잡힌다.
   - 검색 RPC 102회 p50 3ms, p95 6ms(같은 컨테이너, 데이터 178건). GIST 인덱스 사용 확인.
 - 결과 파일: `packages/db/bench/results/t06-local-2026-12-07.json`(집계값과 입력 SHA-256만).
-- 미구현: TourAPI·상가(키 없음), 상시 장소 운영시간(availability_rules), 교차 출처 병합, 수집 예약 실행(분기), 이미지.
+- 미구현: TourAPI(키 없음), 상시 장소 운영시간(availability_rules), 교차 출처 병합, 수집 예약 실행(분기), 이미지.
+
+## 현재 구현 (T06b 상시 장소, 2026-12-07)
+
+- 상가(상권)정보 **파일**(키 불필요, 분기) → 업종 허용 목록 → `ingest_place_upsert` → `search_places`. 결정 ADR-026.
+- NOW 장소 분류 6개: CAFE, BAKERY_DESSERT, RESTAURANT, PUB, ENTERTAINMENT, SPORTS_LEISURE. 구내식당·유흥주점·회원제 시설 등은 저장하지 않는다.
+- 운영시간·가격·예약은 원천에 없다. 검색 응답 품질은 항상 UNKNOWN이고, "영업 중"은 파일 기준일 등록 상태다. 화면은 "확인 필요"로 보여야 한다.
+- 로컬 실측(2026-09-30 기준 파일): 857,876곳 저장, 격리 0. 16개 시도 모두 5,227곳 이상. 검색 p50 9ms·p95 21ms. DB 541MB(재적재 후 656MB) → Supabase 무료 500MB 초과. 호스팅 적재 방식은 사용자 결정 대기.
+- 결과 파일: `packages/db/bench/results/t06b-local-2026-12-07.json`.

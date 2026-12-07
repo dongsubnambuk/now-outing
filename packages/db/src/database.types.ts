@@ -97,14 +97,14 @@ isOneToOne: false
                   ]
                 },"data_sources": {
                   Row: {
-                    "allowed_use": string,"attribution": string,"code": string,"id": string,"last_reviewed_at": string,"licence": string,"name": string,"retention_days": number | null,"source_url": string,"sync_policy": string
+                    "allowed_use": string,"attribution": string,"code": string,"entity": string,"id": string,"last_reviewed_at": string,"licence": string,"name": string,"retention_days": number | null,"source_url": string,"sync_policy": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "allowed_use": string,"attribution": string,"code": string,"id"?: string,"last_reviewed_at": string,"licence": string,"name": string,"retention_days"?: number | null,"source_url": string,"sync_policy": string
+                    "allowed_use": string,"attribution": string,"code": string,"entity"?: string,"id"?: string,"last_reviewed_at": string,"licence": string,"name": string,"retention_days"?: number | null,"source_url": string,"sync_policy": string
                   }
                   Update: {
-                    "allowed_use"?: string,"attribution"?: string,"code"?: string,"id"?: string,"last_reviewed_at"?: string,"licence"?: string,"name"?: string,"retention_days"?: number | null,"source_url"?: string,"sync_policy"?: string
+                    "allowed_use"?: string,"attribution"?: string,"code"?: string,"entity"?: string,"id"?: string,"last_reviewed_at"?: string,"licence"?: string,"name"?: string,"retention_days"?: number | null,"source_url"?: string,"sync_policy"?: string
                   }
                   Relationships: [
                     
@@ -197,17 +197,23 @@ isOneToOne: false
                   ]
                 },"place_sources": {
                   Row: {
-                    "external_id": string,"fetched_at": string,"id": string,"metadata": NonNullable<Json>,"place_id": string,"source_id": string,"source_updated_at": string | null,"source_url": string
+                    "external_id": string,"fetched_at": string,"id": string,"last_seen_run_id": string | null,"metadata": NonNullable<Json>,"place_id": string,"source_id": string,"source_updated_at": string | null,"source_url": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "external_id": string,"fetched_at": string,"id"?: string,"metadata"?: NonNullable<Json>,"place_id": string,"source_id": string,"source_updated_at"?: string | null,"source_url": string
+                    "external_id": string,"fetched_at": string,"id"?: string,"last_seen_run_id"?: string | null,"metadata"?: NonNullable<Json>,"place_id": string,"source_id": string,"source_updated_at"?: string | null,"source_url"?: string | null
                   }
                   Update: {
-                    "external_id"?: string,"fetched_at"?: string,"id"?: string,"metadata"?: NonNullable<Json>,"place_id"?: string,"source_id"?: string,"source_updated_at"?: string | null,"source_url"?: string
+                    "external_id"?: string,"fetched_at"?: string,"id"?: string,"last_seen_run_id"?: string | null,"metadata"?: NonNullable<Json>,"place_id"?: string,"source_id"?: string,"source_updated_at"?: string | null,"source_url"?: string | null
                   }
                   Relationships: [
                     {
+      foreignKeyName: "place_sources_last_seen_run_id_fkey"
+      columns: ["last_seen_run_id"]
+isOneToOne: false
+      referencedRelation: "data_sync_runs"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "place_sources_place_id_fkey"
       columns: ["place_id"]
 isOneToOne: false
@@ -223,14 +229,14 @@ isOneToOne: false
                   ]
                 },"places": {
                   Row: {
-                    "active": boolean,"address": string | null,"category_code": string,"created_at": string,"id": string,"location": unknown,"name": string,"region_code": string | null,"updated_at": string
+                    "active": boolean,"address": string | null,"category_code": string,"category_detail": string | null,"created_at": string,"floor": string | null,"id": string,"location": unknown,"name": string,"region_code": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "active"?: boolean,"address"?: string | null,"category_code": string,"created_at"?: string,"id"?: string,"location": unknown,"name": string,"region_code"?: string | null,"updated_at"?: string
+                    "active"?: boolean,"address"?: string | null,"category_code": string,"category_detail"?: string | null,"created_at"?: string,"floor"?: string | null,"id"?: string,"location": unknown,"name": string,"region_code"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "active"?: boolean,"address"?: string | null,"category_code"?: string,"created_at"?: string,"id"?: string,"location"?: unknown,"name"?: string,"region_code"?: string | null,"updated_at"?: string
+                    "active"?: boolean,"address"?: string | null,"category_code"?: string,"category_detail"?: string | null,"created_at"?: string,"floor"?: string | null,"id"?: string,"location"?: unknown,"name"?: string,"region_code"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -325,6 +331,9 @@ isOneToOne: false
 "ingest_finish":
 { Args: { "p_complete_snapshot": boolean,"p_counts": Json,"p_run_id": string,"p_status": string }; Returns: Json
                            },
+"ingest_place_upsert":
+{ Args: { "p_data_as_of": string,"p_places": Json,"p_run_id": string }; Returns: Json
+                           },
 "ingest_quarantine":
 { Args: { "p_items": Json,"p_run_id": string }; Returns: number
                            },
@@ -339,6 +348,9 @@ isOneToOne: false
                            },
 "search_activities":
 { Args: { "p_categories"?: (string)[],"p_from": string,"p_lat": number,"p_limit"?: number,"p_lng": number,"p_radius_m": number,"p_to": string }; Returns: Json
+                           },
+"search_places":
+{ Args: { "p_categories"?: (string)[],"p_lat": number,"p_limit"?: number,"p_lng": number,"p_radius_m": number }; Returns: Json
                            }
           }
           Enums: {

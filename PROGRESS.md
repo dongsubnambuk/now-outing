@@ -12,10 +12,11 @@
 | D2 디자인 시스템 `packages/ui` | DONE (갤러리 기준). 토큰·컴포넌트·Playwright QA 완료. 실제 기기 미검증. production 화면 미작성 |
 | 프레임워크 실측 비교 (T01) | DONE (mock 벤치마크, 2026-12-04). 기능 14/14 동등. ADR-021 **승인(2026-12-04)**: Vite + TanStack Router 유지 |
 | API 제공처 계약 확인 (T02) | DONE(공식 문서·키 없는 실측 기준, 2026-12-04). docs/15. TMAP 유료 단가·지도 결합 조항·헤더명은 미확인 |
-| 전국 데이터 샘플링 (T03) | PARTIAL. 표준데이터(축제·공연행사) 16개 시도 실측 완료. TourAPI·상가·TMAP 실호출은 **BLOCKED(인증키 없음)** |
+| 전국 데이터 샘플링 (T03) | PARTIAL. 표준데이터(축제·공연행사)·상가(상권)정보 파일은 16개 시도 실측 완료. TourAPI·상가 API·TMAP 실호출은 **BLOCKED(인증키 없음)** |
 | 저장소·CI·공통 계약 (T04) | DONE(2026-12-06). apps/web 골격, packages/contracts, CI. GitHub Actions 실행 성공(run 47718899642) |
 | DB/RLS/Auth (T05) | DONE(2026-12-07). 로컬 스택 통합 테스트 43/43. 호스팅 프로젝트(서울) 마이그레이션 적용·익명 로그인 켬 확인(읽기 전용 점검). 운영 쓰기 smoke test는 미실행 |
 | 전국 데이터 수직 슬라이스 (T06) | DONE(로컬 기준, 2026-12-07). 표준데이터 축제·공연행사 수집 → 검증·격리 → upsert → PostGIS 검색. 실제 전국 파일 로컬 적재 178건. **호스팅 DB 적재·법 해석은 사용자 확인 필요**. TourAPI·상가는 키 없음 |
+| 상시 장소: 카페·음식점·놀거리 (T06b) | DONE(로컬 기준, 2026-12-07). 상가(상권)정보 파일 → 업종 허용 목록 → upsert → `search_places`. 전국 857,876곳 로컬 적재, 16개 시도 모두 검색됨. **호스팅 적재는 용량(541MB > 무료 500MB) 때문에 사용자 결정 필요**(ADR-026) |
 | T07 이후 | TODO |
 | 실제 사용자 검증/공개 배포 | TODO |
 
@@ -231,6 +232,38 @@
   2. 호스팅 DB에 표준데이터 적재 여부(로컬과 같은 명령, service_role 키는 사용자 PC 환경 변수로)
   3. 데이터 부족 지역(대전·세종 0건) 보완: TourAPI 키 발급이 가장 직접적이다
 - 다음 작업: T07 홈·탐색·지역 선택(UI 워크플로 v1.3 적용)
+
+### 2026-12-07 / T06b 상시 장소(카페·음식점·놀거리)
+- 요청: "공연행사뿐만 아니라 카페나 식당 등등 놀거리도 넣어야지 이렇게 되면 그냥 공연 행사 탐색뿐이잖아"
+- 완료 조건(작업 전 정의): 키 없이 받을 수 있는 상가(상권)정보 파일로 카페·음식점·놀거리를 장소 검색에 넣는다. 업종 허용 목록 → 검증·격리 → upsert(완전 스냅샷 비활성) → 반경 검색. 가상 fixture로 단위·통합 테스트, 실제 전국 파일은 로컬 DB에만 적재해 용량·속도를 실측
+- 출처 확인: 데이터 페이지(15083033) 이용허락범위 "제한 없음", 무료, 분기 갱신, 파일 기준 2026-09-30. 포털 다운로드 버튼과 같은 경로(`selectFileDataDownload` → `check-limit` → `fileDownload`)로 받음. CAPTCHA 요구 없음(`needCaptcha:false`). zip 349MB, 시도별 CSV 17개, UTF-8. 원본은 커밋하지 않았다
+- 원천 분석(전국 2,753,778행): 음식 815,570, 예술·스포츠 115,472. 카페 119,065(대전 3,732, 세종 844). 상가업소번호 중복 0, 음식·여가 업소 좌표 이상 0
+- 변경 파일:
+  - `packages/providers/src/commercial-stores.ts`(업종 허용 목록·행 단위 정규화), 가상 fixture `sbiz-stores.sample.csv`, 테스트 5건
+  - `supabase/migrations/20261207000006_store_places.sql`: `data_sources.entity`, 상가 출처 행, `places.category_detail`·`floor`, `place_sources.last_seen_run_id`, `ingest_place_upsert`, `ingest_finish`(장소 출처 분기), `search_places`, 행사 수집 RPC가 장소 출처에 쓰지 못하게 하는 트리거, `search_activities` 출처 목록을 행사 출처로 한정, 전체 GIST 인덱스 → 활성 부분 인덱스
+  - `scripts/ingest/src/stores.ts`(스트리밍 수집), `cli.ts`(`stores` 종류, zip 직접 읽기), 루트 `pnpm ingest:stores`
+  - `packages/contracts/src/place-search.ts`
+  - `packages/db/test/store-places.test.ts`(15건), `bench/places-by-region.ts`, `bench/results/t06b-local-2026-12-07.json`
+  - 문서: ADR-026, docs/05·06·15, README
+- 실행 결과(실제 실행):
+  - `pnpm --filter @now/providers test` 24/24
+  - `pnpm db:test` 79/79(T05 43 + T06 21 + T06b 15)
+  - `pnpm db:lint`: 오류·경고 0, advisors warn 이상 0
+  - 전국 파일 로컬 적재: 2,753,778행 → 허용 업종 857,876곳 저장, 격리 0, 업종 제외 1,895,902. 첫 적재 139초, 재적재 100초(바뀐 장소 0, 다시 쓴 장소 행 0)
+    - 분류: 음식점 555,273, 카페 119,065, 주점 66,505, 빵·디저트 42,471, 오락 40,017, 스포츠·레저 34,545
+    - 시도: 16개 모두 5,227곳(세종) 이상
+  - 용량: 빈 DB 21MB → 첫 적재 후 541MB → 재적재 후 656MB(VACUUM 후). Supabase 무료 한도 500MB 초과
+  - 검색: 시·도청 부근 17곳 × 3가지(전체 1km, 카페 1km, 놀거리 3km) 306회 p50 9ms·p95 21ms. 대전시청 카페 1km 288곳, 세종시청 60곳, 경북도청 24곳
+- 문제와 수정:
+  - 첫 측정에서 DB 656MB. 중복 GIST 인덱스 삭제, 출처 행의 URL·매핑 버전 반복 저장 제거로 첫 적재 541MB
+  - 같은 파일 재적재가 86만 장소 행을 모두 다시 써서 용량이 늘었다. 값이 바뀐 행만 쓰도록 고쳤다
+  - 리셋 직후 첫 적재 한 번이 4.8만 건에서 statement timeout(통계 없음으로 나쁜 계획). 배치 시작 시 통계가 많이 낡았으면 ANALYZE하도록 고친 뒤 처음부터 다시 적재해 성공
+  - `search_activities`가 상가 출처까지 출처 목록에 넣어 T06 테스트 1건 실패. 행사 출처로 한정
+- 미실행/미구현:
+  - 호스팅 DB 적재(운영 DB 쓰기 + 용량 문제, 사용자 결정 필요)
+  - 운영시간·가격(원천에 없음), 사진, TourAPI 관광지·문화시설, 상가 업소와 행사 장소 중복 병합
+- 사용자 결정 필요: ADR-026 (7) 호스팅 적재 방식 (a) Pro 전환 (b) 범위 축소 (c) API 반경 조회
+- 다음 작업: T07 홈·탐색·지역 선택(UI 워크플로 v1.3)
 
 ## 작업 기록 템플릿
 

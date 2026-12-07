@@ -5,7 +5,8 @@
   "description": "서버 전용 데이터 수집기. service_role 키로 수집 RPC를 부른다. 브라우저 번들에 넣지 않는다",
   "type": "module",
   "exports": {
-    ".": "./src/run.ts"
+    ".": "./src/run.ts",
+    "./stores": "./src/stores.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json"
