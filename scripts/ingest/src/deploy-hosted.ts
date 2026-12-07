@@ -56,18 +56,23 @@ function supabase(
   return { status: r.status ?? 1, stdout: r.stdout ?? '' };
 }
 
-/** --output-format json 출력. 실패하면 CLI가 오류도 표준 출력에 JSON({_tag:'Error', error:{message}})으로 쓴다 */
+/**
+ * --output-format json 출력. 형태가 대상에 따라 다르다(CLI 3.4.0 실측, 2026-12-07).
+ * - 로컬 스택: `{boundary, rows:[…], warning}`
+ * - 호스팅(--remote): 행 배열 `[…]`
+ * - 실패: 오류도 표준 출력에 `{_tag:'Error', error:{code, message}}`
+ */
 function parseQueryOutput(stdout: string): { rows: Record<string, unknown>[]; error: string | null } {
-  const start = stdout.indexOf('{');
-  if (start < 0)
-    return { rows: [], error: stdout.trim() ? `해석할 수 없는 출력: ${stdout.trim().slice(0, 300)}` : null };
+  const unreadable = `해석할 수 없는 출력: ${stdout.trim().slice(0, 300)}`;
+  const starts = [stdout.indexOf('['), stdout.indexOf('{')].filter((i) => i >= 0);
+  if (starts.length === 0) return { rows: [], error: stdout.trim() ? unreadable : null };
   try {
-    const j = JSON.parse(stdout.slice(start)) as {
-      rows?: Record<string, unknown>[];
-      error?: { code?: string; message?: string };
-    };
-    if (j.error) return { rows: [], error: `${j.error.code ?? 'Error'}: ${j.error.message ?? ''}` };
-    return { rows: Array.isArray(j.rows) ? j.rows : [], error: null };
+    const j = JSON.parse(stdout.slice(Math.min(...starts))) as unknown;
+    if (Array.isArray(j)) return { rows: j as Record<string, unknown>[], error: null };
+    const o = j as { rows?: Record<string, unknown>[]; error?: { code?: string; message?: string } };
+    if (o.error) return { rows: [], error: `${o.error.code ?? 'Error'}: ${o.error.message ?? ''}` };
+    if (!Array.isArray(o.rows)) return { rows: [], error: unreadable };
+    return { rows: o.rows, error: null };
   } catch {
     return { rows: [], error: `해석할 수 없는 출력: ${stdout.trim().slice(0, 300)}` };
   }
