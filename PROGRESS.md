@@ -18,7 +18,7 @@
 | 전국 데이터 수직 슬라이스 (T06) | DONE(로컬 기준, 2026-12-07). 표준데이터 축제·공연행사 수집 → 검증·격리 → upsert → PostGIS 검색. 실제 전국 파일 로컬 적재 178건. **호스팅 DB 적재·법 해석은 사용자 확인 필요**. TourAPI·상가는 키 없음 |
 | 상시 장소: 카페·음식점·놀거리 (T06b) | DONE(로컬 기준, 2026-12-07). 상가(상권)정보 파일 → 업종 허용 목록 → upsert → `search_places`. 전국 857,876곳 로컬 적재, 16개 시도 모두 검색됨. 호스팅은 파일 적재 대신 T06c 방식(용량 541MB > 무료 500MB, ADR-026·027) |
 | 상시 장소 호스팅: API 반경 조회 + 캐시 (T06c) | 구현(로컬, 2026-12-07). Edge Function `places-nearby` → 격자 셀 → 상가 OpenAPI → DB 캐시(상한·LRU) → `search_places`. 가짜 API로 테스트, 실키 응답 구조 확인 완료. **Edge 런타임 로컬 기동 미실행, 호스팅 적용·배포는 사용자 승인 필요**(ADR-027) |
-| 축제·공연행사 API 일일 동기화 (T06d) | 구현(로컬, 2026-12-07). pg_cron(매일 03:17) → Edge Function `events-sync` → 표준데이터 API 전국 전체 → T06 정규화·수집 RPC. 가짜 API로 테스트. **실키 응답 미확인, Edge 런타임 로컬 기동 미실행, 호스팅 적용·배포·비밀 등록은 사용자 승인 필요**(ADR-028) |
+| 축제·공연행사 API 일일 동기화 (T06d) | 구현(로컬, 2026-12-07). pg_cron(매일 03:17) → Edge Function `events-sync` → 표준데이터 API 전국 전체 → T06 정규화·수집 RPC. 가짜 API로 테스트. 실키 응답 구조 확인 완료. **전국 전체 조회 실측·Edge 런타임 로컬 기동 미실행, 호스팅 적용·배포·비밀 등록은 사용자 승인 필요**(ADR-028) |
 | T07 이후 | TODO |
 | 실제 사용자 검증/공개 배포 | TODO |
 
@@ -331,11 +331,23 @@
   - 같은 내용을 다시 받아도 T06 `ingest_upsert`가 기존 행을 updated로 센다(확인 시각 갱신). 하루 약 200행이라 그대로 두고 테스트 기대값을 실제 동작에 맞췄다
   - 비활성 테스트가 처음에 중복 행을 빼서 결과가 같았다. 한 번만 나오는 행을 빼도록 고쳤다
 - 미실행/미구현:
-  - **실제 키 응답 구조**: 정상 응답 JSON 중첩은 추정(`response.header/body`). 사용자 PC에서 `pnpm probe:std` 필요
+  - **실제 키 응답 구조**: 당시 추정. 같은 날 후속 기록에서 확인 완료
   - **Edge 런타임 실기동**: T06c와 같은 이유(작업 환경 프록시 인증서)로 미실행. 핸들러는 Node에서 실제 로컬 DB로 테스트
   - 호스팅 마이그레이션 000004~000008 적용, Edge Function 배포, `EVENTS_SYNC_SECRET`·`PUBLIC_STD_API_KEY` secrets 등록, Vault `events_sync_url`·`events_sync_secret` 등록(사용자 승인 필요)
 - 사용자 작업 필요: 포털에서 전국문화축제표준데이터·전국공연행사정보표준데이터 API 활용신청 → `pnpm probe:std` 결과 공유
 - 다음 작업: 실키 확인 → 호스팅 적용 승인 요청 → T07
+
+### 2026-12-07 / T06d 후속: 표준데이터 API 실키 응답 확인
+- 사용자가 두 API 활용신청 후 PC에서 `pnpm probe:std` 실행(호출 2회). 키·URL은 출력되지 않았다
+- 결과:
+  - 축제: HTTP 200, resultCode 00, totalCount 1,390. 3건 모두 날짜 형식 정상, 기준일 2026-12-07에 모두 끝난 행사(저장 0, 격리 0)
+  - 공연행사: HTTP 200, resultCode 00, totalCount 10,790. 3건 같은 결과
+  - 구조: `header{resultCode, resultMsg}`, `body{items{item[]}, numOfRows, pageNo, totalCount}`. 처음 추정(`response` 감싸기)과 달랐지만 파서가 받는 형태라 코드 수정 없음
+  - 제공기관 키가 `insttCode`·`insttNm`(데이터 페이지 표는 `instt_code`·`instt_nm`). 처음부터 두 형태를 다 받게 해 둬서 코드 수정 없음
+- 변경: fixture를 실측 형태로, 두 제공기관 키 형태 테스트, 점검 CLI에 `--all`(전국 전체 조회 후 저장될 건수만 출력, DB에 쓰지 않음) 추가, ADR-028 (7)·docs/05·15·README
+- 실행 결과: providers 52/52, DB `events-sync`·`places-ingest` 27/27
+- 남은 확인: `pnpm probe:std --all`로 전체 조회 시간과 저장 건수(파일 적재 실측 축제 26·공연행사 152와 비교), 데이터 없음 응답 모양(미실측)
+- 다음 작업: 호스팅 적용 승인 요청(마이그레이션 000004~000008, Edge Function 2개, secrets·Vault)
 
 ## 작업 기록 템플릿
 

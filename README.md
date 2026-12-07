@@ -98,6 +98,12 @@ pnpm probe:sbiz
 pnpm probe:std
 ```
 
+전국 전체를 받아 저장될 건수만 확인(호출 약 13회, DB에 쓰지 않음):
+
+```bash
+pnpm probe:std --all
+```
+
 `pnpm check`는 lint, typecheck, test, build를 차례로 실행한다. `pnpm e2e`는 빌드 결과를 정적 SPA로 띄워 deep link를 확인한다. 사전 설치 Chromium을 쓰려면 `PW_CHROMIUM_PATH`를 지정한다. 환경 변수 이름은 `.env.example` 참고.
 
 ## v1.3 UI 개발 도구 추가

@@ -55,7 +55,11 @@ describe('API 항목 → 파일 레코드', () => {
     expect(rec.제공기관코드).toBe('9990001');
   });
 
-  it('제공기관 키가 insttCode 형태여도 받는다', () => {
+  it('제공기관 키: 실측 insttCode·insttNm, 데이터 페이지 표기 instt_code·instt_nm 둘 다 받는다', () => {
+    expect(stdItemToRecord('festival', { instt_code: '2', instt_nm: '가상군' })).toMatchObject({
+      제공기관코드: '2',
+      제공기관명: '가상군',
+    });
     expect(stdItemToRecord('festival', { insttCode: '1', insttNm: '가상시' })).toMatchObject({
       제공기관코드: '1',
       제공기관명: '가상시',
@@ -87,7 +91,10 @@ describe('전체 조회', () => {
     const api = fakeStdApi({ event: items }, 5);
     const short = async (url: string) =>
       url.includes('pageNo=2')
-        ? { status: 200, text: '{"response":{"header":{"resultCode":"00"},"body":{"items":[],"totalCount":"13"}}}' }
+        ? {
+            status: 200,
+            text: '{"header":{"resultCode":"00"},"body":{"items":{"item":[]},"numOfRows":5,"pageNo":2,"totalCount":13}}',
+          }
         : api.fetchText(url);
     expect(await fetchAllStandard('event', { fetchText: short, serviceKey: KEY, numOfRows: 5 })).toMatchObject({
       ok: false,
@@ -96,7 +103,7 @@ describe('전체 조회', () => {
     const changed = async (url: string) => {
       const r = await api.fetchText(url);
       return url.includes('pageNo=2')
-        ? { ...r, text: r.text.replace(`"totalCount":"${items.length}"`, '"totalCount":"99"') }
+        ? { ...r, text: r.text.replace(`"totalCount":${items.length}`, '"totalCount":99') }
         : r;
     };
     expect(await fetchAllStandard('event', { fetchText: changed, serviceKey: KEY, numOfRows: 5 })).toMatchObject({
