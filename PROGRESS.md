@@ -283,6 +283,7 @@
   - `pnpm check`(lint·typecheck·test·build) 통과. providers 43, contracts 14, ui 54, web 7
   - `pnpm db:test` 98/98(T05 43 + T06 21 + T06b 15 + T06c 캐시 13 + 핸들러 6)
   - `pnpm db:lint`: 오류·경고 0, advisors 0
+  - GitHub Actions run 47745019997: `check`·`db` 잡 모두 success
   - 상가 API 실호출(가짜 키 'INVALID_PROBE', 2회): HTTP 403, JSON `OpenAPI_ServiceResponse.cmmMsgHeader.returnReasonCode` '30'(등록되지 않은 서비스키). 이 형식을 파서가 MALFORMED로 처리하던 것을 GATEWAY로 고치고 fixture·테스트 추가
 - 문제와 수정:
   - plpgsql_check가 `'{}'` 배열 초기값 형 추론 경고 → `'{}'::text[]`
