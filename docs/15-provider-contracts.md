@@ -62,7 +62,7 @@
 - 공연행사 필드: 위에 더해 시작·종료시각, 요금정보(유료/무료/혼합), 관람요금(자유 텍스트), 객석수, 입장연령, 할인, 예매정보, 주차장 여부.
 - API 요청변수(데이터 페이지 표, 2026-12-07): `pageNo`, `numOfRows`(최대 1,000), `type`, 그리고 출력 필드와 같은 이름의 값 일치 조건(`fstvlNm`, `opar`, `fstvlStartDate`, …, `latitude`, `longitude`). **반경·거리·기간 범위 검색이 없다.** 그래서 전국 전체를 받아 DB에서 거른다(ADR-028).
 - API 출력 항목: 축제 `fstvlNm, opar, fstvlStartDate, fstvlEndDate, fstvlCo, mnnstNm, auspcInsttNm, suprtInsttNm, phoneNumber, homepageUrl, relateInfo, rdnmadr, lnmadr, latitude, longitude, referenceDate, instt_code, instt_nm`. 공연행사 `eventNm, opar, eventCo, eventStartDate, eventEndDate, eventStartTime, eventEndTime, chrgeInfo, mnnstNm, auspcInsttNm, phoneNumber, suprtInsttNm, seatNumber, admfee, entncAge, dscntInfo, atpn, homepageUrl, advantkInfo, prkplceYn, rdnmadr, lnmadr, latitude, longitude, referenceDate, instt_code, instt_nm`.
-- 게이트웨이 오류(가짜 키 실호출, `api.data.go.kr`): 상가 API와 같은 HTTP 403 JSON `OpenAPI_ServiceResponse.cmmMsgHeader`, 미등록 키 코드 30. 정상 응답 JSON 구조는 **미확인**(`pnpm probe:std`).
+- 게이트웨이 오류(가짜 키 실호출, `api.data.go.kr`): 상가 API와 같은 HTTP 403 JSON `OpenAPI_ServiceResponse.cmmMsgHeader`, 미등록 키 코드 30. 정상 응답: 실키 확인(2026-12-07, 사용자 PC `pnpm probe:std`): 정상 응답은 `{header:{resultCode, resultMsg}, body:{items:{item:[…]}, numOfRows, pageNo, totalCount}}`(response 감싸기 없음, 쪽 정보는 숫자, 항목 값은 모두 문자열). 제공기관 키는 데이터 페이지 표기 `instt_code`·`instt_nm`과 달리 `insttCode`·`insttNm`이다(파서가 둘 다 받음). 전체 건수 축제 1,390·공연행사 10,790(파일과 같음) → 전체 조회 2회 + 11회. 날짜는 YYYY-MM-DD.
 - 관람요금 예: "전석 10000원", "관내7000원+관외10000원", "협의중", "0". 정수 KRW로 바로 바꾸지 않는다. "0"을 무료로 해석하지 않는다.
 
 ### TMAP
