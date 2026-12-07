@@ -212,7 +212,7 @@ describe('장소 검색', () => {
       quality: { hours: 'UNKNOWN', price: 'UNKNOWN', reservation: 'UNKNOWN', openStatus: 'REGISTERED_AT_SOURCE_DATE' },
     });
     expect(r).toMatchObject({ total: 3, totalCapped: false, truncated: false });
-    expect(r.sources[0]).toMatchObject({ code: 'sbiz-stores', referenceDate: '2026-12-07' });
+    expect(r.sources.find((x) => x.code === 'sbiz-stores')).toMatchObject({ referenceDate: '2026-12-07' });
   });
 
   it('분류 필터와 limit', async () => {
@@ -254,6 +254,9 @@ describe('장소 검색', () => {
     const client = (await signInAnon()).db as unknown as SupabaseClient;
     const r = await search(client);
     expect(r).toMatchObject({ items: [], total: 0, truncated: false });
-    expect(r.sources[0]).toMatchObject({ code: 'sbiz-stores', lastSuccessAt: null });
+    expect(r.sources.map((x) => [x.code, x.lastSuccessAt])).toEqual([
+      ['sbiz-api', null],
+      ['sbiz-stores', null],
+    ]);
   });
 });

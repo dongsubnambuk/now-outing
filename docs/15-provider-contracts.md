@@ -50,6 +50,10 @@
 - 응답: `bizesId`, `bizesNm`, `brchNm`, 업종 대·중·소분류(`indsLclsCd` 등), `ksicCd`, 행정동·법정동 코드, 주소, `lon`, `lat`. **운영시간·요금·전화 없음.**
 - 업종 대분류 중 관련 있는 것: R1 예술·스포츠·여가, I2 음식점. 상호명에 성명이 있으면 가명 처리된다.
 - `reqStoreModify`(업소정보 변경요청)는 외부 시스템 쓰기다. 쓰지 않는다.
+- API(15012005, 2026-12-07 데이터 페이지): 이용허락범위 "제한 없음", 무료, 개발계정 일 10,000건, 개발·운영 자동승인. 운영계정은 활용사례 등록 후 트래픽 증가 신청.
+- 반경 조회 요청: `radius`(최대 2,000m), `cx`(경도), `cy`(위도), `indsLclsCd`, `numOfRows`(최대 1,000), `pageNo`, `type=json`, `serviceKey`(쿼리). 30 tps.
+- 게이트웨이 오류(실호출, 가짜 키): HTTP 403, `type=json`이면 JSON `{"OpenAPI_ServiceResponse":{"cmmMsgHeader":{"errMsg","returnAuthMsg","returnReasonCode"}}}`. 미등록 키 코드 30.
+- 정상 응답 JSON 중첩 구조와 데이터 없음 코드는 **미확인**(문서에 XML 예시만). 파서는 `header/body`·`response.header/body`·평면 형태를 모두 받는다. 실키 확인: `pnpm probe:sbiz`(ADR-027).
 - 파일 경로(T06b, 2026-12-07 실측): [15083033](https://www.data.go.kr/data/15083033/fileData.do) `소상공인시장진흥공단_상가(상권)정보_20260930`. 이용허락범위 "제한 없음", 무료, 분기(차기 2027-01-31). zip 349MB 안에 시도별 UTF-8 CSV 17개(1.5GB), 39열. 2,753,778행, 상가업소번호 중복 0. 시도 코드는 2026-07 통합 코드(12)다. 음식 815,570, 예술·스포츠 115,472, 카페 119,065. 저장 범위는 ADR-026.
 
 ### 표준데이터(축제·공연행사)

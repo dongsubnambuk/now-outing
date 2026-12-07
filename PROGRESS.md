@@ -12,11 +12,12 @@
 | D2 디자인 시스템 `packages/ui` | DONE (갤러리 기준). 토큰·컴포넌트·Playwright QA 완료. 실제 기기 미검증. production 화면 미작성 |
 | 프레임워크 실측 비교 (T01) | DONE (mock 벤치마크, 2026-12-04). 기능 14/14 동등. ADR-021 **승인(2026-12-04)**: Vite + TanStack Router 유지 |
 | API 제공처 계약 확인 (T02) | DONE(공식 문서·키 없는 실측 기준, 2026-12-04). docs/15. TMAP 유료 단가·지도 결합 조항·헤더명은 미확인 |
-| 전국 데이터 샘플링 (T03) | PARTIAL. 표준데이터(축제·공연행사)·상가(상권)정보 파일은 16개 시도 실측 완료. TourAPI·상가 API·TMAP 실호출은 **BLOCKED(인증키 없음)** |
+| 전국 데이터 샘플링 (T03) | PARTIAL. 표준데이터(축제·공연행사)·상가(상권)정보 파일은 16개 시도 실측 완료. TourAPI·상가 API·TMAP 실호출은 **BLOCKED(인증키 없음)**. 상가 API는 가짜 키로 오류 응답 형식만 확인(2026-12-07) |
 | 저장소·CI·공통 계약 (T04) | DONE(2026-12-06). apps/web 골격, packages/contracts, CI. GitHub Actions 실행 성공(run 47718899642) |
 | DB/RLS/Auth (T05) | DONE(2026-12-07). 로컬 스택 통합 테스트 43/43. 호스팅 프로젝트(서울) 마이그레이션 적용·익명 로그인 켬 확인(읽기 전용 점검). 운영 쓰기 smoke test는 미실행 |
 | 전국 데이터 수직 슬라이스 (T06) | DONE(로컬 기준, 2026-12-07). 표준데이터 축제·공연행사 수집 → 검증·격리 → upsert → PostGIS 검색. 실제 전국 파일 로컬 적재 178건. **호스팅 DB 적재·법 해석은 사용자 확인 필요**. TourAPI·상가는 키 없음 |
-| 상시 장소: 카페·음식점·놀거리 (T06b) | DONE(로컬 기준, 2026-12-07). 상가(상권)정보 파일 → 업종 허용 목록 → upsert → `search_places`. 전국 857,876곳 로컬 적재, 16개 시도 모두 검색됨. **호스팅 적재는 용량(541MB > 무료 500MB) 때문에 사용자 결정 필요**(ADR-026) |
+| 상시 장소: 카페·음식점·놀거리 (T06b) | DONE(로컬 기준, 2026-12-07). 상가(상권)정보 파일 → 업종 허용 목록 → upsert → `search_places`. 전국 857,876곳 로컬 적재, 16개 시도 모두 검색됨. 호스팅은 파일 적재 대신 T06c 방식(용량 541MB > 무료 500MB, ADR-026·027) |
+| 상시 장소 호스팅: API 반경 조회 + 캐시 (T06c) | 구현(로컬, 2026-12-07). Edge Function `places-nearby` → 격자 셀 → 상가 OpenAPI → DB 캐시(상한·LRU) → `search_places`. 가짜 API로 테스트. **실키 응답 미확인(키 없음), Edge 런타임 로컬 기동 미실행, 호스팅 적용·배포는 사용자 승인 필요**(ADR-027) |
 | T07 이후 | TODO |
 | 실제 사용자 검증/공개 배포 | TODO |
 
@@ -263,8 +264,37 @@
 - 미실행/미구현:
   - 호스팅 DB 적재(운영 DB 쓰기 + 용량 문제, 사용자 결정 필요)
   - 운영시간·가격(원천에 없음), 사진, TourAPI 관광지·문화시설, 상가 업소와 행사 장소 중복 병합
-- 사용자 결정 필요: ADR-026 (7) 호스팅 적재 방식 (a) Pro 전환 (b) 범위 축소 (c) API 반경 조회
+- 사용자 결정: ADR-026 (7) 호스팅 방식 → (c) API 반경 조회(2026-12-07, T06c)
 - 다음 작업: T07 홈·탐색·지역 선택(UI 워크플로 v1.3)
+
+### 2026-12-07 / T06c 상시 장소 호스팅: API 반경 조회 + 캐시
+- 요청: "c로 해야할 거 같은데 난 무료로 할거야"(ADR-026 (c), 무료 플랜 유지)
+- 완료 조건(작업 전 정의): 검색 지역에 필요한 부분만 상가 OpenAPI로 받아 DB에 캐시하고 기존 `search_places`로 검색한다. 하루 호출·사용자별·캐시 용량 상한을 DB에서 지킨다. 키는 서버 비밀로만. 가짜 API로 단위·DB 통합·핸들러 테스트. 실제 키 호출은 사용자 PC에서 점검 CLI로
+- 출처 확인: 데이터 페이지 15012005 이용허락범위 "제한 없음", 무료, 개발계정 일 10,000건, 자동승인(2026-12-07)
+- 변경 파일:
+  - `packages/providers/src/commercial-api.ts`(반경 조회 URL·응답 해석·약 2.5km 격자), `stores-on-demand.ts`(셀 임대 → 예산 → 페이지 조회 → 저장/실패 → LRU 삭제)
+  - `supabase/migrations/20261207000007_place_cache.sql`: 'sbiz-api' 출처, `place_cache_cells`, `places.cache_cell_id`, `provider_api_usage`, `place_cache_user_usage`, RPC `place_cache_claim`·`api_budget_take`·`place_cache_store`·`place_cache_fail`·`place_cache_evict`(service_role 전용), `search_places` 출처 목록에 API 출처 추가
+  - `supabase/functions/places-nearby/`(handler.ts 요청 처리, index.ts Deno 연결, deno.json 버전 고정), `supabase/config.jsonc` 함수 설정
+  - `packages/contracts/src/place-search.ts`: `placesNearbyRequest`·`placesNearbyResponse`·`placeCoverage`
+  - `scripts/ingest/src/probe-sbiz-api.ts`, 루트 `pnpm probe:sbiz`(실키 점검. 키·URL·업소 값은 출력하지 않음)
+  - 테스트: providers `commercial-api.test.ts`(19건 추가), DB `place-cache.test.ts`(13건), `places-nearby-handler.test.ts`(6건)
+  - 문서: ADR-027, ADR-026 상태, docs/05·06·15, README, `.env.example`
+- 실행 결과(실제 실행):
+  - `pnpm check`(lint·typecheck·test·build) 통과. providers 43, contracts 14, ui 54, web 7
+  - `pnpm db:test` 98/98(T05 43 + T06 21 + T06b 15 + T06c 캐시 13 + 핸들러 6)
+  - `pnpm db:lint`: 오류·경고 0, advisors 0
+  - 상가 API 실호출(가짜 키 'INVALID_PROBE', 2회): HTTP 403, JSON `OpenAPI_ServiceResponse.cmmMsgHeader.returnReasonCode` '30'(등록되지 않은 서비스키). 이 형식을 파서가 MALFORMED로 처리하던 것을 GATEWAY로 고치고 fixture·테스트 추가
+- 문제와 수정:
+  - plpgsql_check가 `'{}'` 배열 초기값 형 추론 경고 → `'{}'::text[]`
+  - Node 타입 제거 모드가 생성자 매개변수 프로퍼티를 못 읽어 점검 CLI가 실행되지 않음 → 일반 필드로 변경
+  - 게이트웨이 오류가 XML이 아니라 JSON으로 옴(위 실호출) → 파서 수정
+- 미실행/미구현:
+  - **Edge 런타임 로컬 기동**: `supabase functions serve`(edge-runtime 1.79.5) 컨테이너가 이 작업 환경의 프록시 인증서를 믿지 않아 `npm:@supabase/supabase-js`를 받지 못하고 503(BOOT_ERROR). 핸들러는 Node에서 실제 로컬 Supabase에 연결해 테스트했고, `index.ts`의 Deno 연결부는 실행하지 않았다
+  - **실제 키 응답**: 정상 응답 JSON 구조, 데이터 없음 코드('03')는 추정. 사용자 PC에서 `pnpm probe:sbiz`로 확인 필요
+  - 호스팅 마이그레이션 적용, Edge Function 배포, secrets 등록(사용자 승인 필요)
+  - 화면(T07), 행사 장소와 상가 업소 중복 병합, 운영시간·가격(원천에 없음)
+- 사용자 작업 필요: 상가 OpenAPI 활용신청(15012005, 자동승인) → `.env.local`에 키 → `pnpm probe:sbiz` 결과 공유(키는 출력되지 않음)
+- 다음 작업: 실키 확인 후 호스팅 적용 승인 요청, 그다음 T07 홈·탐색·지역 선택
 
 ## 작업 기록 템플릿
 

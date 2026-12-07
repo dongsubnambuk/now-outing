@@ -20,7 +20,8 @@
     "db:lint": "supabase db lint --workdir . --schema public,private --level warning --fail-on warning && supabase db advisors --workdir . --fail-on warn",
     "db:test": "pnpm --filter @now/db test:db",
     "ingest:std": "node scripts/ingest/src/cli.ts",
-    "ingest:stores": "node scripts/ingest/src/cli.ts stores"
+    "ingest:stores": "node scripts/ingest/src/cli.ts stores",
+    "probe:sbiz": "node --env-file-if-exists=.env.local scripts/ingest/src/probe-sbiz-api.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.8",

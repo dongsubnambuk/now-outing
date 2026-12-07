@@ -82,5 +82,6 @@ erDiagram
 | 쓰기 | public RPC만: `create_session`, `create_invite`, `join_session`, `leave_session`, `cancel_session`, 읽기용 `get_session_snapshot`. 수집은 service_role 전용 `ingest_begin`·`ingest_upsert`·`ingest_quarantine`·`ingest_finish`, 검색은 `search_activities` |
 | 읽기 | 활성 참여자 RLS + 컬럼 grant(다른 사용자 auth ID 제외). 초대·멱등 키는 클라이언트 접근 없음 |
 | T06b 변경 | `data_sources.entity`(ACTIVITY/PLACE), `places.category_detail`·`floor`·분류 check, `place_sources.last_seen_run_id`(장소 출처 행은 `source_url` null), 활성 부분 GIST 인덱스만 유지. RPC `ingest_place_upsert`, `search_places`. 행사 수집 RPC의 장소 출처 사용을 트리거로 차단(ADR-026) |
-| 검증 | `pnpm db:test` 79건(T05 43 + T06 21 + T06b 15), `pnpm db:lint`(plpgsql_check + advisors) |
+| T06c 변경 | `place_cache_cells`(격자 셀 상태 FETCHING/READY/FAILED·임대·TTL·LRU), `places.cache_cell_id`(셀 삭제 시 장소도 삭제), `provider_api_usage`(출처·날짜별 호출 수, Asia/Seoul), `place_cache_user_usage`(사용자·시간별 새 셀 수). 모두 RLS 켜고 클라이언트 권한 없음. service_role 전용 RPC `place_cache_claim`·`api_budget_take`·`place_cache_store`·`place_cache_fail`·`place_cache_evict`. `search_places` 출처 목록에 API 출처 포함(ADR-027) |
+| 검증 | `pnpm db:test` 98건(T05 43 + T06 21 + T06b 15 + T06c 캐시 13 + Edge 핸들러 6), `pnpm db:lint`(plpgsql_check + advisors) |
 | 미구현 운영 | 만료 상태 표시·보존 삭제 작업, 멱등 키 정리, Realtime 채널 권한 |

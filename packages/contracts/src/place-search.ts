@@ -70,3 +70,35 @@ export const placeSearchResponse = z
   .strict();
 
 export type PlaceSearchResponse = z.infer<typeof placeSearchResponse>;
+
+/** 온디맨드 캐시 채우기 결과(Edge Function places-nearby, ADR-027). PARTIAL이면 화면에 "일부 지역만 표시" 안내 */
+export const placeCoverage = z
+  .object({
+    status: z.enum(['COMPLETE', 'PARTIAL']),
+    reasons: z.array(
+      z.enum([
+        'DAILY_LIMIT',
+        'USER_LIMIT',
+        'PROVIDER_ERROR',
+        'PROVIDER_NOT_CONFIGURED',
+        'RADIUS_TOO_LARGE',
+        'IN_PROGRESS',
+      ]),
+    ),
+  })
+  .strict();
+
+export const placesNearbyRequest = z
+  .object({
+    latitude: z.number().min(33).max(38.7),
+    longitude: z.number().min(124.5).max(132),
+    radiusM: z.number().int().min(100).max(20000),
+    categories: z.array(placeCategory).min(1).max(6).optional(),
+    limit: z.number().int().min(1).max(100).optional(),
+  })
+  .strict();
+
+export const placesNearbyResponse = placeSearchResponse.extend({ coverage: placeCoverage }).strict();
+
+export type PlacesNearbyRequest = z.infer<typeof placesNearbyRequest>;
+export type PlacesNearbyResponse = z.infer<typeof placesNearbyResponse>;

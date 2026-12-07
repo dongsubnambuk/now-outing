@@ -257,6 +257,9 @@ importers:
       '@now/ingest':
         specifier: workspace:*
         version: link:../../scripts/ingest
+      '@now/providers':
+        specifier: workspace:*
+        version: link:../providers
       '@supabase/supabase-js':
         specifier: 2.119.2
         version: 2.119.2(@opentelemetry/api@1.10.0)

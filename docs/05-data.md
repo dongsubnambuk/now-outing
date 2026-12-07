@@ -67,5 +67,14 @@
 - 상가(상권)정보 **파일**(키 불필요, 분기) → 업종 허용 목록 → `ingest_place_upsert` → `search_places`. 결정 ADR-026.
 - NOW 장소 분류 6개: CAFE, BAKERY_DESSERT, RESTAURANT, PUB, ENTERTAINMENT, SPORTS_LEISURE. 구내식당·유흥주점·회원제 시설 등은 저장하지 않는다.
 - 운영시간·가격·예약은 원천에 없다. 검색 응답 품질은 항상 UNKNOWN이고, "영업 중"은 파일 기준일 등록 상태다. 화면은 "확인 필요"로 보여야 한다.
-- 로컬 실측(2026-09-30 기준 파일): 857,876곳 저장, 격리 0. 16개 시도 모두 5,227곳 이상. 검색 p50 9ms·p95 21ms. DB 541MB(재적재 후 656MB) → Supabase 무료 500MB 초과. 호스팅 적재 방식은 사용자 결정 대기.
+- 로컬 실측(2026-09-30 기준 파일): 857,876곳 저장, 격리 0. 16개 시도 모두 5,227곳 이상. 검색 p50 9ms·p95 21ms. DB 541MB(재적재 후 656MB) → Supabase 무료 500MB 초과. 그래서 호스팅에는 파일을 적재하지 않고 T06c 방식을 쓴다(ADR-027).
 - 결과 파일: `packages/db/bench/results/t06b-local-2026-12-07.json`.
+
+## 현재 구현 (T06c 상시 장소 호스팅, 2026-12-07)
+
+- 상가 OpenAPI 반경 조회(`storeListInRadius`) + DB 캐시. 결정 ADR-027. 무료 플랜 안에서 운영한다.
+- 앱은 Edge Function `places-nearby`를 부른다. 함수가 검색 반경을 덮는 약 2.5km 격자 셀을 계산하고, 캐시가 없거나 30일 지난 셀만 API로 채운 뒤 `search_places` 결과를 돌려준다.
+- 응답의 `coverage`가 PARTIAL이면 일부 지역이 비어 있을 수 있다. 이유: DAILY_LIMIT(하루 호출 한도), USER_LIMIT(사용자 시간당 한도), PROVIDER_ERROR, PROVIDER_NOT_CONFIGURED(키 없음), RADIUS_TOO_LARGE(3km 넘는 반경), IN_PROGRESS(다른 요청이 채우는 중). 화면은 "일부 지역만 표시"를 알려야 한다.
+- 정규화는 파일과 같은 허용 목록(ADR-026)을 쓴다. 품질 표시도 같다(운영시간·가격·예약 UNKNOWN).
+- 상한: API 하루 8,000회, 사용자 시간당 새 셀 30개, 캐시 장소 30만 곳(넘으면 오래 안 쓴 셀부터 삭제).
+- 실제 키 응답 구조는 아직 확인하지 않았다. `pnpm probe:sbiz`로 확인한다.

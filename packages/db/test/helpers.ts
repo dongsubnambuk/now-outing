@@ -47,6 +47,14 @@ export async function signInAnon(): Promise<{ db: Db; userId: string; isAnonymou
   return { db, userId: data.user.id, isAnonymous: data.user.is_anonymous ?? false };
 }
 
+/** 요청 헤더의 토큰으로 만든 사용자 클라이언트(Edge Function의 userClient와 같은 방식) */
+export function clientWithAuthorization(authorization: string): Db {
+  return createClient<Database>(API_URL as string, PUBLISHABLE_KEY as string, {
+    ...options,
+    global: { headers: { Authorization: authorization } },
+  });
+}
+
 /** 검증용 관리자 클라이언트(RLS 우회). 테스트에서 저장 상태 확인·시각 조작에만 쓴다 */
 export function adminClient(): Db {
   return createClient<Database>(API_URL as string, SECRET_KEY as string, options);

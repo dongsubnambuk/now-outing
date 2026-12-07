@@ -195,6 +195,40 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"place_cache_cells": {
+                  Row: {
+                    "api_calls": number,"cell_id": string,"center": unknown,"error_code": string | null,"fetched_at": string | null,"item_count": number,"last_accessed_at": string,"lease_until": string | null,"source_data_as_of": string | null,"source_id": string,"status": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "api_calls"?: number,"cell_id": string,"center": unknown,"error_code"?: string | null,"fetched_at"?: string | null,"item_count"?: number,"last_accessed_at"?: string,"lease_until"?: string | null,"source_data_as_of"?: string | null,"source_id": string,"status": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "api_calls"?: number,"cell_id"?: string,"center"?: unknown,"error_code"?: string | null,"fetched_at"?: string | null,"item_count"?: number,"last_accessed_at"?: string,"lease_until"?: string | null,"source_data_as_of"?: string | null,"source_id"?: string,"status"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "place_cache_cells_source_id_fkey"
+      columns: ["source_id"]
+isOneToOne: false
+      referencedRelation: "data_sources"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"place_cache_user_usage": {
+                  Row: {
+                    "cells": number,"usage_hour": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "cells"?: number,"usage_hour": string,"user_id": string
+                  }
+                  Update: {
+                    "cells"?: number,"usage_hour"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"place_sources": {
                   Row: {
                     "external_id": string,"fetched_at": string,"id": string,"last_seen_run_id": string | null,"metadata": NonNullable<Json>,"place_id": string,"source_id": string,"source_updated_at": string | null,"source_url": string | null
@@ -229,17 +263,23 @@ isOneToOne: false
                   ]
                 },"places": {
                   Row: {
-                    "active": boolean,"address": string | null,"category_code": string,"category_detail": string | null,"created_at": string,"floor": string | null,"id": string,"location": unknown,"name": string,"region_code": string | null,"updated_at": string
+                    "active": boolean,"address": string | null,"cache_cell_id": string | null,"category_code": string,"category_detail": string | null,"created_at": string,"floor": string | null,"id": string,"location": unknown,"name": string,"region_code": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "active"?: boolean,"address"?: string | null,"category_code": string,"category_detail"?: string | null,"created_at"?: string,"floor"?: string | null,"id"?: string,"location": unknown,"name": string,"region_code"?: string | null,"updated_at"?: string
+                    "active"?: boolean,"address"?: string | null,"cache_cell_id"?: string | null,"category_code": string,"category_detail"?: string | null,"created_at"?: string,"floor"?: string | null,"id"?: string,"location": unknown,"name": string,"region_code"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "active"?: boolean,"address"?: string | null,"category_code"?: string,"category_detail"?: string | null,"created_at"?: string,"floor"?: string | null,"id"?: string,"location"?: unknown,"name"?: string,"region_code"?: string | null,"updated_at"?: string
+                    "active"?: boolean,"address"?: string | null,"cache_cell_id"?: string | null,"category_code"?: string,"category_detail"?: string | null,"created_at"?: string,"floor"?: string | null,"id"?: string,"location"?: unknown,"name"?: string,"region_code"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
-                    
+                    {
+      foreignKeyName: "places_cache_cell_id_fkey"
+      columns: ["cache_cell_id"]
+isOneToOne: false
+      referencedRelation: "place_cache_cells"
+      referencedColumns: ["cell_id"]
+    }
                   ]
                 },"profiles": {
                   Row: {
@@ -254,6 +294,26 @@ isOneToOne: false
                   }
                   Relationships: [
                     
+                  ]
+                },"provider_api_usage": {
+                  Row: {
+                    "calls": number,"source_id": string,"usage_date": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "calls"?: number,"source_id": string,"usage_date": string
+                  }
+                  Update: {
+                    "calls"?: number,"source_id"?: string,"usage_date"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "provider_api_usage_source_id_fkey"
+      columns: ["source_id"]
+isOneToOne: false
+      referencedRelation: "data_sources"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"session_invites": {
                   Row: {
@@ -313,7 +373,10 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "cancel_session":
+            "api_budget_take":
+{ Args: { "p_calls": number,"p_daily_cap": number,"p_source_code": string }; Returns: boolean
+                           },
+"cancel_session":
 { Args: { "p_expected_version": number,"p_session_id": string }; Returns: Json
                            },
 "create_invite":
@@ -345,6 +408,18 @@ isOneToOne: false
                            },
 "leave_session":
 { Args: { "p_expected_version": number,"p_session_id": string }; Returns: Json
+                           },
+"place_cache_claim":
+{ Args: { "p_cell_ids": (string)[],"p_fetch_enabled": boolean,"p_lease_sec": number,"p_ttl_days": number,"p_user_hourly_cap": number,"p_user_id": string }; Returns: Json
+                           },
+"place_cache_evict":
+{ Args: { "p_max_places": number }; Returns: number
+                           },
+"place_cache_fail":
+{ Args: { "p_api_calls": number,"p_cell_id": string,"p_error_code": string }; Returns: undefined
+                           },
+"place_cache_store":
+{ Args: { "p_api_calls": number,"p_cell_id": string,"p_data_as_of": string,"p_places": Json }; Returns: Json
                            },
 "search_activities":
 { Args: { "p_categories"?: (string)[],"p_from": string,"p_lat": number,"p_limit"?: number,"p_lng": number,"p_radius_m": number,"p_to": string }; Returns: Json
