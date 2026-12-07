@@ -53,7 +53,7 @@
 - API(15012005, 2026-12-07 데이터 페이지): 이용허락범위 "제한 없음", 무료, 개발계정 일 10,000건, 개발·운영 자동승인. 운영계정은 활용사례 등록 후 트래픽 증가 신청.
 - 반경 조회 요청: `radius`(최대 2,000m), `cx`(경도), `cy`(위도), `indsLclsCd`, `numOfRows`(최대 1,000), `pageNo`, `type=json`, `serviceKey`(쿼리). 30 tps.
 - 게이트웨이 오류(실호출, 가짜 키): HTTP 403, `type=json`이면 JSON `{"OpenAPI_ServiceResponse":{"cmmMsgHeader":{"errMsg","returnAuthMsg","returnReasonCode"}}}`. 미등록 키 코드 30.
-- 정상 응답 JSON 중첩 구조와 데이터 없음 코드는 **미확인**(문서에 XML 예시만). 파서는 `header/body`·`response.header/body`·평면 형태를 모두 받는다. 실키 확인: `pnpm probe:sbiz`(ADR-027).
+- 실키 확인(2026-12-07, 사용자 PC `pnpm probe:sbiz`): 정상 응답은 `{header:{description, columns[39], stdrYm, resultCode, resultMsg}, body:{items[], numOfRows, pageNo, totalCount}}`. 항목 39개 필드, `lon`·`lat`·`lnoMnno`·`bldMnno`·`numOfRows`·`pageNo`·`totalCount`는 숫자. 데이터 없음은 HTTP 200, resultCode '03', `body` 빈 객체, `stdrYm` 없음. 서울시청 반경 300m 음식(I2) totalCount 272, 기준년월 202609(파일 2026-09-30과 같음). 5건 정규화: 음식점 3, 주점 1, 허용 목록 밖 1, 격리 0. 파서는 문서상 다른 형태(`response.header/body`, `items.item`)도 계속 받는다(ADR-027).
 - 파일 경로(T06b, 2026-12-07 실측): [15083033](https://www.data.go.kr/data/15083033/fileData.do) `소상공인시장진흥공단_상가(상권)정보_20260930`. 이용허락범위 "제한 없음", 무료, 분기(차기 2027-01-31). zip 349MB 안에 시도별 UTF-8 CSV 17개(1.5GB), 39열. 2,753,778행, 상가업소번호 중복 0. 시도 코드는 2026-07 통합 코드(12)다. 음식 815,570, 예술·스포츠 115,472, 카페 119,065. 저장 범위는 ADR-026.
 
 ### 표준데이터(축제·공연행사)

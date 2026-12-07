@@ -77,4 +77,4 @@
 - 응답의 `coverage`가 PARTIAL이면 일부 지역이 비어 있을 수 있다. 이유: DAILY_LIMIT(하루 호출 한도), USER_LIMIT(사용자 시간당 한도), PROVIDER_ERROR, PROVIDER_NOT_CONFIGURED(키 없음), RADIUS_TOO_LARGE(3km 넘는 반경), IN_PROGRESS(다른 요청이 채우는 중). 화면은 "일부 지역만 표시"를 알려야 한다.
 - 정규화는 파일과 같은 허용 목록(ADR-026)을 쓴다. 품질 표시도 같다(운영시간·가격·예약 UNKNOWN).
 - 상한: API 하루 8,000회, 사용자 시간당 새 셀 30개, 캐시 장소 30만 곳(넘으면 오래 안 쓴 셀부터 삭제).
-- 실제 키 응답 구조는 아직 확인하지 않았다. `pnpm probe:sbiz`로 확인한다.
+- 실제 키 응답 구조는 `pnpm probe:sbiz`로 확인했다(2026-12-07). 파일과 같은 기준년월(202609)이다.

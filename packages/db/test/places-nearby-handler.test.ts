@@ -26,8 +26,8 @@ function fakeApi() {
         apiItem({
           bizesId: 'MA0000000000000HND1',
           bizesNm: '[가상] 핸들러 카페',
-          lat: String(ULSAN.lat),
-          lon: String(ULSAN.lng),
+          lat: ULSAN.lat,
+          lon: ULSAN.lng,
         }),
       ]),
     };
