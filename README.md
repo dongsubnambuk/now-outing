@@ -92,6 +92,12 @@ pnpm ingest:stores <소상공인시장진흥공단_상가(상권)정보_20260930
 pnpm probe:sbiz
 ```
 
+축제·공연행사는 Edge Function `events-sync`가 매일 표준데이터 API로 전국 전체를 받는다(ADR-028). 실제 키 응답 점검(`PUBLIC_STD_API_KEY`, 없으면 `COMMERCIAL_API_KEY`):
+
+```bash
+pnpm probe:std
+```
+
 `pnpm check`는 lint, typecheck, test, build를 차례로 실행한다. `pnpm e2e`는 빌드 결과를 정적 SPA로 띄워 deep link를 확인한다. 사전 설치 Chromium을 쓰려면 `PW_CHROMIUM_PATH`를 지정한다. 환경 변수 이름은 `.env.example` 참고.
 
 ## v1.3 UI 개발 도구 추가

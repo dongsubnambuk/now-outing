@@ -505,6 +505,13 @@
       "verify_jwt": false,
       "import_map": "./functions/places-nearby/deno.json",
       "entrypoint": "./functions/places-nearby/index.ts"
+    },
+    "events-sync": {
+      "enabled": true,
+      // 사용자 JWT가 아니라 cron이 보내는 호출 비밀(EVENTS_SYNC_SECRET)로 확인한다
+      "verify_jwt": false,
+      "import_map": "./functions/events-sync/deno.json",
+      "entrypoint": "./functions/events-sync/index.ts"
     }
   }
 }

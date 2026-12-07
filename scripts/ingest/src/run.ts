@@ -1,20 +1,21 @@
-// 표준데이터(축제·공연행사) 수집 실행: 파일 → 정규화·검증 → 수집 RPC(upsert·격리·종료).
+// 표준데이터(축제·공연행사) 파일 수집: 파일 → 디코딩·CSV → 공통 수집부(@now/providers ingestStandardRecords).
 // 서버 전용. service_role 클라이언트를 받는다. 키·원본 값은 로그에 남기지 않는다.
+// API 일일 동기화(ADR-028)는 같은 공통 수집부를 Edge Function events-sync에서 쓴다. 이 CLI는 로컬 검증·수동 적재용이다.
 import { createHash } from 'node:crypto';
 import {
   decodeKoreanText,
-  MAPPING_VERSION,
-  type NormalizedActivity,
-  normalizeStandardEvents,
+  ingestStandardRecords,
   parseCsv,
+  type RpcClient,
+  STANDARD_SOURCE_CODE,
   type StandardKind,
+  seoulToday,
   toRecords,
 } from '@now/providers';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-export const SOURCE_CODE: Record<StandardKind, string> = { festival: 'std-festival', event: 'std-event' };
-
-const BATCH = 500;
+export const SOURCE_CODE = STANDARD_SOURCE_CODE;
+export { seoulToday };
 
 export interface IngestOptions {
   kind: StandardKind;
@@ -50,114 +51,28 @@ export interface IngestSummary {
   byRegion: Record<string, number>;
 }
 
-/** 오늘 날짜(Asia/Seoul) */
-export function seoulToday(now = new Date()): string {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(now);
-}
-
-function unwrap<T>(r: { data: T | null; error: { message: string; details?: string } | null }, step: string): T {
-  if (r.error) throw new Error(`${step} 실패: ${r.error.message}${r.error.details ? ` (${r.error.details})` : ''}`);
-  return r.data as T;
-}
-
 export async function runStandardIngest(db: SupabaseClient, opt: IngestOptions): Promise<IngestSummary> {
   const inputSha256 = createHash('sha256').update(opt.bytes).digest('hex');
   const { text, encoding, replacementCount } = decodeKoreanText(opt.bytes);
   const { records, malformed } = toRecords(parseCsv(text));
-  const norm = await normalizeStandardEvents(opt.kind, records, opt.referenceDate);
-
-  const runId = unwrap(
-    await db.rpc('ingest_begin', {
-      p_source_code: SOURCE_CODE[opt.kind],
-      p_input_sha256: inputSha256,
-      p_reference_date: opt.referenceDate,
-      p_mapping_version: MAPPING_VERSION,
-    }),
-    'ingest_begin',
-  ) as string;
-
-  let inserted = 0;
-  let updated = 0;
-  let status: IngestSummary['status'] = 'SUCCESS';
-  let failure: string | null = null;
-
-  try {
-    for (let i = 0; i < norm.activities.length; i += BATCH) {
-      const batch: NormalizedActivity[] = norm.activities.slice(i, i + BATCH);
-      const r = unwrap(await db.rpc('ingest_upsert', { p_run_id: runId, p_activities: batch }), 'ingest_upsert') as {
-        inserted: number;
-        updated: number;
-      };
-      inserted += r.inserted;
-      updated += r.updated;
-    }
-    const quarantine = [
-      ...malformed.map((row) => ({ row, reason: 'MALFORMED_ROW', field: null })),
-      ...norm.rejected.map((x) => ({ row: x.row, reason: x.reason, field: x.field, externalId: x.externalId ?? null })),
-    ];
-    for (let i = 0; i < quarantine.length; i += 2000) {
-      unwrap(
-        await db.rpc('ingest_quarantine', { p_run_id: runId, p_items: quarantine.slice(i, i + 2000) }),
-        'ingest_quarantine',
-      );
-    }
-  } catch (e) {
-    // 일부 배치만 들어간 실행을 성공으로 기록하지 않는다. 비활성 처리도 하지 않는다
-    status = inserted + updated > 0 ? 'PARTIAL' : 'FAILED';
-    failure = e instanceof Error ? e.message : String(e);
-  }
-
-  const rejectedByReason: Record<string, number> = {};
-  for (const x of norm.rejected) rejectedByReason[x.reason] = (rejectedByReason[x.reason] ?? 0) + 1;
-  if (malformed.length) rejectedByReason.MALFORMED_ROW = malformed.length;
-  const byRegion: Record<string, number> = {};
-  for (const a of norm.activities) {
-    const k = a.venue.regionCode ?? 'unknown';
-    byRegion[k] = (byRegion[k] ?? 0) + 1;
-  }
-
-  const baseCounts = {
-    rows: records.length + malformed.length,
-    malformedRows: malformed.length,
-    replacementChars: replacementCount,
-    normalized: norm.activities.length,
-    rejected: norm.rejected.length,
-    skippedEnded: norm.skippedEnded,
-    inserted,
-    updated,
-  };
-  const fin = unwrap(
-    await db.rpc('ingest_finish', {
-      p_run_id: runId,
-      p_status: status,
-      p_counts: { ...baseCounts, rejectedByReason, encoding },
-      p_complete_snapshot: opt.completeSnapshot,
-    }),
-    'ingest_finish',
-  ) as {
-    status: IngestSummary['status'];
-    errorCode: string | null;
-    seen: number;
-    missingActive: number;
-    deactivatedMissing: number;
-    deactivatedEnded: number;
-  };
-  if (failure) console.error(`[ingest] ${failure}`);
-
+  const r = await ingestStandardRecords(db as unknown as RpcClient, {
+    kind: opt.kind,
+    records,
+    malformedRows: malformed,
+    inputSha256,
+    referenceDate: opt.referenceDate,
+    completeSnapshot: opt.completeSnapshot,
+    extraCounts: { replacementChars: replacementCount, encoding },
+    log: (m) => console.error(m),
+  });
   return {
-    runId,
-    status: fin.status,
-    errorCode: fin.errorCode,
+    runId: r.runId,
+    status: r.status,
+    errorCode: r.errorCode,
     encoding,
     inputSha256,
-    counts: {
-      ...baseCounts,
-      seen: fin.seen,
-      missingActive: fin.missingActive,
-      deactivatedMissing: fin.deactivatedMissing,
-      deactivatedEnded: fin.deactivatedEnded,
-    },
-    rejectedByReason,
-    byRegion,
+    counts: { ...r.counts, replacementChars: replacementCount },
+    rejectedByReason: r.rejectedByReason,
+    byRegion: r.byRegion,
   };
 }
