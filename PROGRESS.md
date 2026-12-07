@@ -14,7 +14,7 @@
 | API 제공처 계약 확인 (T02) | DONE(공식 문서·키 없는 실측 기준, 2026-12-04). docs/15. TMAP 유료 단가·지도 결합 조항·헤더명은 미확인 |
 | 전국 데이터 샘플링 (T03) | PARTIAL. 표준데이터(축제·공연행사) 16개 시도 실측 완료. TourAPI·상가·TMAP 실호출은 **BLOCKED(인증키 없음)** |
 | 저장소·CI·공통 계약 (T04) | DONE(2026-12-06). apps/web 골격, packages/contracts, CI. GitHub Actions 실행 성공(run 47718899642) |
-| DB/RLS/Auth (T05) | DONE(로컬 Supabase 스택 기준, 2026-12-07). 마이그레이션 3개, RPC 6개, 통합 테스트 43/43. **호스팅 Supabase 프로젝트는 미생성(사용자 승인 필요)** |
+| DB/RLS/Auth (T05) | DONE(2026-12-07). 로컬 스택 통합 테스트 43/43. 호스팅 프로젝트(서울) 마이그레이션 적용·익명 로그인 켬 확인(읽기 전용 점검). 운영 쓰기 smoke test는 미실행 |
 | T06 이후 | TODO |
 | 실제 사용자 검증/공개 배포 | TODO |
 
@@ -184,6 +184,18 @@
   1. 호스팅 Supabase 프로젝트 생성 여부(무료 요금제, 리전). 생성 전까지는 로컬·CI에서만 검증한다
   2. ADR-024의 잠정 수치(생성 1시간 10개, 외출 24시간 이하 등)
 - 다음 작업: T06 전국 데이터 수직 슬라이스(ingest → validate → upsert → PostGIS 검색). TourAPI 키가 없으면 표준데이터 파일 기준으로 진행한다
+
+### 2026-12-07 / 호스팅 Supabase 연결
+- 사용자가 Supabase 프로젝트를 만들었다. 처음 만든 도쿄(ap-northeast-1) 프로젝트는 개인정보 국외 이전(docs/09)과 리전 변경 불가 때문에 쓰지 않기로 하고, 서울(ap-northeast-2) 프로젝트 `now-outing`(ref `owtktoesmnwlavulujux`)로 다시 만들었다
+- 사용자 PC에서 실행: `supabase login` → `supabase link --project-ref owtktoesmnwlavulujux` → `supabase db push --remote`. CLI 3.x는 기본 대상이 로컬이라 `--remote`가 필요하다. 이 컨테이너는 Postgres 포트(5432)가 막혀 있어 push를 할 수 없다
+- 대시보드: 익명 로그인 켬. Captcha는 웹 앱 연동(T08) 전까지 끔. Confirm email은 기본값(익명 로그인과 무관)
+- 이 컨테이너에서 공개(publishable) 키로 한 읽기 전용 점검(쓰기 없음):
+  - `/auth/v1/settings`: `anonymous_users: true`
+  - anon 역할로 6개 테이블 읽기: 모두 `42501` 권한 거부(HTTP 401)
+  - anon 역할로 `get_session_snapshot` 호출: `42501` 권한 거부 → 함수는 있고 실행 권한은 막힘
+- 미실행: 운영 DB 쓰기 smoke test(익명 로그인 → 세션 생성 → 취소). 실제 익명 사용자와 세션이 생기므로 사용자 승인 후 실행한다
+- 미결정: 운영 익명 로그인 한도(기본 30/시간/IP 유지 중), Captcha 제공처, 도쿄 프로젝트 삭제
+- 키: publishable 키는 브라우저 공개용이라 사용자 PC의 `apps/web/.env.local`에만 둔다. 저장소에 넣지 않았다
 
 ## 작업 기록 템플릿
 
