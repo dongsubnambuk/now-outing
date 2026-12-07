@@ -172,6 +172,7 @@
   - `pnpm db:test`: **43/43 통과**(auth-rls 10, session-rpc 30, concurrency 3). PostgREST·GoTrue를 거치는 supabase-js 2.119.2 호출
   - `pnpm db:lint`: plpgsql_check 오류·경고 0(public, private). `db advisors` warn 이상 0. INFO 중 FK 인덱스 2건은 인덱스 추가로 해소. 남은 INFO: 빈 DB의 미사용 인덱스, 정책 없는 RLS 테이블 2개(의도: 클라이언트 접근 0)
   - `pnpm check`: lint 오류 0, typecheck 통과, 단위 테스트 contracts 14/14·ui 54/54·web 7/7, build 성공
+  - GitHub Actions run 47720846423(push)·47720850851(PR): `check` 잡과 `db` 잡(로컬 스택 기동 → lint·advisors → 생성 타입 일치 → 통합 테스트) 모두 success
 - 변이 검증(수동, 커밋하지 않음): join_session의 세션 행 잠금을 빼고 count와 insert 사이에 0.3초 지연을 넣으면 정원 3명 세션에 6명이 모두 들어가 동시성 테스트가 실패했다. 잠금을 두고 같은 지연을 넣으면 통과했다. 지연이 없으면 잠금을 빼도 통과한다(트랜잭션이 짧아 겹치지 않음). 즉 CI의 동시성 테스트는 회귀를 항상 잡지는 못한다
 - 미실행/미검증:
   - 호스팅 Supabase 프로젝트 생성·연결·마이그레이션(외부 시스템 쓰기, 사용자 승인 필요)
