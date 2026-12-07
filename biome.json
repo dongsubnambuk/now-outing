@@ -7,12 +7,14 @@
   },
   "files": {
     "includes": [
+      "apps/**",
       "packages/**",
       "experiments/frontend/**",
       "experiments/data/**",
       "!experiments/data/results",
       "!**/.next",
       "!**/routeTree.gen.ts",
+      "!**/database.types.ts",
       "!**/next-env.d.ts",
       "!**/bench/results",
       "!**/node_modules",

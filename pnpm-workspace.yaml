@@ -1,6 +1,11 @@
 packages:
+  - "apps/*"
   - "packages/*"
   # T01 프레임워크 비교 실험(정식 서비스 소스 아님)
   - "experiments/frontend/*"
   # T02/T03 데이터 제공처 검증 스크립트(정식 수집 파이프라인 아님)
   - "experiments/data"
+
+# supabase CLI npm 패키지는 postinstall에서 OS별 바이너리를 받는다(T05)
+onlyBuiltDependencies:
+  - supabase

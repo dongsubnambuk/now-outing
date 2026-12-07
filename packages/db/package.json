@@ -1,0 +1,22 @@
+{
+  "name": "@now/db",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Supabase DB 타입과 통합 테스트. 마이그레이션 원본은 저장소 루트 supabase/migrations",
+  "type": "module",
+  "exports": {
+    "./types": "./src/database.types.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test:db": "vitest run",
+    "gen:types": "supabase gen types typescript --local --workdir ../.. > src/database.types.ts"
+  },
+  "devDependencies": {
+    "@now/contracts": "workspace:*",
+    "@supabase/supabase-js": "2.119.2",
+    "@types/node": "22.20.5",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

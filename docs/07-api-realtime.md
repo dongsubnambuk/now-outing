@@ -30,6 +30,8 @@
 
 외출방 상태: CREATED → WAITING/SELECTING → PLANNED → IN_PROGRESS → COMPLETED. CANCELLED/EXPIRED는 terminal. 혼자일 경우 대기 생략. 참여자 입장은 계획 확정 전만 허용(이미 참여한 사람의 재접속은 허용). 방장 이탈은 출시 초기에는 명시적으로 세션 취소/종료하거나 사전 지정한 다른 참여자에게 양도하도록 요구, 임의 양도 금지. 기획 후속 기능으로 권한 양도 UI를 넣지 않는다면 이탈 대신 취소 흐름 구현. 상태 변경은 유효 전이만 허용하고 진행 중 조건 변경은 기존 코스를 조용히 덮지 않는다.
 
+현재 구현(T05, ADR-024): 세션 엔드포인트 일부는 Supabase PostgREST RPC(`/rest/v1/rpc/<함수>`)로 먼저 만들었다. `POST /sessions` → `create_session`, `GET /sessions/{id}` → `get_session_snapshot`, `POST /sessions/{id}/invites` → `create_invite`, `POST /invites/{token}/join` → `join_session`, `DELETE /sessions/{id}/members/me` → `leave_session`, `POST /sessions/{id}/cancel` → `cancel_session`. 응답 스키마는 `@now/contracts`의 `session-api.ts`. 오류는 HTTP 상태 + message 오류 코드이고 `{error:{...requestId}}` 봉투는 아직 없다(서버리스 API 계층에서 감싼다). 멱등 키는 HTTP 헤더가 아니라 `p_idempotency_key` 인자로 받는다.
+
 ## JSON 계약 예시 (가상)
 
 ```json

@@ -1,6 +1,6 @@
 # 06. 데이터베이스 설계 명세
 
-PostgreSQL + PostGIS. 아래는 마이그레이션 작성용 계약이며 실제 DB는 미구축. PK는 UUID(공개 식별자 포함), FK와 인덱스 명시. 날짜 시간은 timestamptz/UTC, 지역 운영시간은 Asia/Seoul의 현지 규칙, 금액은 KRW integer(>=0), 거리 m, 시간 초. 저장 용량과 쿼리 계획 실측 후 물리 설계 확정.
+PostgreSQL + PostGIS. 아래는 마이그레이션 작성용 계약이다. 실제 구현 범위는 문서 끝 '현재 구현'. PK는 UUID(공개 식별자 포함), FK와 인덱스 명시. 날짜 시간은 timestamptz/UTC, 지역 운영시간은 Asia/Seoul의 현지 규칙, 금액은 KRW integer(>=0), 거리 m, 시간 초. 저장 용량과 쿼리 계획 실측 후 물리 설계 확정.
 
 ```mermaid
 erDiagram
@@ -68,3 +68,17 @@ erDiagram
 ## 조회 및 유지보수
 
 공간 검색은 ST_DWithin(geography, geography, meters) 및 GIST. 경로 시간은 직선거리와 분리. 인덱스: session_members(user_id,status), itineraries(session_id,status), events(session_id,version), activities(place_id,active), source sync cursor, expiry. 실제 EXPLAIN ANALYZE와 relation size로 검증. 세션 데이터·정확 위치 삭제 정책은 09번 문서.
+
+## 현재 구현 (T05, 2026-12-07)
+
+마이그레이션 `supabase/migrations/`, 결정 ADR-024. 로컬 Supabase 스택과 CI에서만 적용했다. 호스팅 프로젝트는 아직 없다.
+
+| 구분 | 내용 |
+|---|---|
+| 구현 테이블 | profiles, outing_sessions, session_members, session_invites, outing_events, idempotency_keys(계약 외 추가: 생성 재전송 멱등) |
+| 계약과 다른 점 | `session_members.nickname` 추가(세션별 표시 이름). `outing_sessions.active_itinerary_id`는 itineraries와 함께 추가. `outing_events.target_stop_id`·`idempotency_key`는 진행 기능(T12)에서 추가 |
+| 미구현 테이블 | member_constraints, member_preferences(T09), data_sources, places, place_sources, activities, availability_*(T06), itineraries, itinerary_stops(T10), feedback, data_sync_runs, data_quarantine |
+| 쓰기 | public RPC만: `create_session`, `create_invite`, `join_session`, `leave_session`, `cancel_session`, 읽기용 `get_session_snapshot` |
+| 읽기 | 활성 참여자 RLS + 컬럼 grant(다른 사용자 auth ID 제외). 초대·멱등 키는 클라이언트 접근 없음 |
+| 검증 | `pnpm db:test` 43건, `pnpm db:lint`(plpgsql_check + advisors) |
+| 미구현 운영 | 만료 상태 표시·보존 삭제 작업, 멱등 키 정리, Realtime 채널 권한 |
