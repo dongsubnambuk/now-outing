@@ -50,3 +50,14 @@
 ## API 키 (예시 이름)
 
 서버 전용 `TOUR_API_KEY`, `COMMERCIAL_API_KEY`, `TMAP_API_KEY`, `TRANSIT_API_KEY`, 선택 `WEATHER_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`(관리/수집만). 브라우저에는 `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` 등 공개 가능 키만. 지도 SDK용 공개 키는 도메인 제한. 실제 값은 환경에 넣고 커밋 금지.
+
+## 현재 구현 (T06, 2026-12-07)
+
+- 표준데이터 축제·공연행사 파일 → `@now/providers` 정규화·검증 → `scripts/ingest` 수집 CLI → 수집 RPC → `search_activities`(PostGIS) 수직 슬라이스. 결정 ADR-025.
+- 로컬 Supabase에 2026-12-07 실제 전국 파일을 적재해 실측했다(호스팅 DB 적재는 사용자 승인 전).
+  - 축제: 1,390행 중 저장 26, 격리 7(좌표 없음 5, 종료가 시작보다 앞 2), 기준일 전 종료 1,357.
+  - 공연행사: 10,790행 중 저장 152, 격리 10(중복 4, 종료가 시작보다 앞 4, 좌표 없음 2), 기준일 전 종료 10,628. EUC-KR로 읽을 수 없는 글자 2개는 저장하지 않는 필드에 있었다.
+  - 시도별 저장 건수: 대전·세종 0건(T03과 같음). 반경 30km 검색에서는 이웃 시도 행사가 잡힌다.
+  - 검색 RPC 102회 p50 3ms, p95 6ms(같은 컨테이너, 데이터 178건). GIST 인덱스 사용 확인.
+- 결과 파일: `packages/db/bench/results/t06-local-2026-12-07.json`(집계값과 입력 SHA-256만).
+- 미구현: TourAPI·상가(키 없음), 상시 장소 운영시간(availability_rules), 교차 출처 병합, 수집 예약 실행(분기), 이미지.

@@ -1,0 +1,19 @@
+{
+  "name": "@now/providers",
+  "version": "0.0.0",
+  "private": true,
+  "description": "데이터 제공처 응답을 공통 모델로 정규화·검증하는 순수 TypeScript. 네트워크·DB에 의존하지 않는다",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

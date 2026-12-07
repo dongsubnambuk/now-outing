@@ -15,7 +15,8 @@
 | 전국 데이터 샘플링 (T03) | PARTIAL. 표준데이터(축제·공연행사) 16개 시도 실측 완료. TourAPI·상가·TMAP 실호출은 **BLOCKED(인증키 없음)** |
 | 저장소·CI·공통 계약 (T04) | DONE(2026-12-06). apps/web 골격, packages/contracts, CI. GitHub Actions 실행 성공(run 47718899642) |
 | DB/RLS/Auth (T05) | DONE(2026-12-07). 로컬 스택 통합 테스트 43/43. 호스팅 프로젝트(서울) 마이그레이션 적용·익명 로그인 켬 확인(읽기 전용 점검). 운영 쓰기 smoke test는 미실행 |
-| T06 이후 | TODO |
+| 전국 데이터 수직 슬라이스 (T06) | DONE(로컬 기준, 2026-12-07). 표준데이터 축제·공연행사 수집 → 검증·격리 → upsert → PostGIS 검색. 실제 전국 파일 로컬 적재 178건. **호스팅 DB 적재·법 해석은 사용자 확인 필요**. TourAPI·상가는 키 없음 |
+| T07 이후 | TODO |
 | 실제 사용자 검증/공개 배포 | TODO |
 
 현재 작업: Phase 0. `START_HERE.md`의 프롬프트부터 실행. 실제 개발은 Claude Code 담당. 기존 PoC를 참고하되 production 구현으로 간주하지 않는다.
@@ -196,6 +197,39 @@
 - 미실행: 운영 DB 쓰기 smoke test(익명 로그인 → 세션 생성 → 취소). 실제 익명 사용자와 세션이 생기므로 사용자 승인 후 실행한다
 - 미결정: 운영 익명 로그인 한도(기본 30/시간/IP 유지 중), Captcha 제공처, 도쿄 프로젝트 삭제
 - 키: publishable 키는 브라우저 공개용이라 사용자 PC의 `apps/web/.env.local`에만 둔다. 저장소에 넣지 않았다
+
+### 2026-12-07 / T06 전국 데이터 수직 슬라이스
+- 요청: "T06 진행해"
+- 완료 조건(작업 전 정의): 표준데이터 축제·공연행사 → 정규화·검증(격리) → 출처 ID upsert(완전 스냅샷일 때만 미관측 비활성) → PostGIS 반경 검색(출처·품질 포함). 가상 fixture로 단위·통합 테스트, 실제 전국 파일은 로컬 DB에만 적재해 실측
+- 이용허락 확인: 데이터 페이지에 표기 없음. 공공데이터법 제3조 제4항·제17조 제1항 제2호 원문을 국가법령정보센터에서 확인(시행 2026-08-28). 사실 필드만 저장하기로 하고 ADR-025에 기록(사용자 확인 필요)
+- 변경 파일:
+  - `packages/providers`(신규): CSV 파서·시도 코드표(experiments/data에서 검토 후 이관), 디코딩(UTF-8 → EUC-KR, U+FFFD 집계), 표준데이터 정규화·검증, 가상 fixture 2개(`[가상]` 표기)
+  - `supabase/migrations/20261207000004_places_activities.sql`, `20261207000005_ingest_search_rpc.sql`
+  - `scripts/ingest`(신규, 서버 전용): `run.ts`, `cli.ts`. 루트 `pnpm ingest:std`
+  - `packages/contracts/src/activity-search.ts`(검색 응답 스키마)
+  - `packages/db/test/places-ingest.test.ts`, `packages/db/bench/search-by-region.ts`, `bench/results/t06-local-2026-12-07.json`
+  - 문서: ADR-025, docs/04·05·06·15 현재 구현, README, `.env.example`(SUPABASE_URL), `experiments/data/README.md`
+- 실행 결과(실제 실행):
+  - `pnpm --filter @now/providers test` 19/19
+  - `pnpm db:test` 64/64(T05 43 + T06 21): 수집·멱등·스냅샷 비활성·축소 방지·종료 비활성·동시 실행 1개·권한·검색 필터·입력 검증
+  - `pnpm db:lint`: 오류·경고 0, advisors warn 이상 0
+  - `pnpm check`: lint 오류 0, typecheck 통과, 단위 테스트 contracts 14·providers 19·ui 54·web 7, build 성공
+  - 실제 전국 파일 로컬 적재(기준일 2026-12-07, 입력 SHA-256은 T03과 같음):
+    - 축제 1,390행 → 저장 26, 격리 7(좌표 없음 5, 종료<시작 2), 종료 1,357
+    - 공연행사 10,790행 → 저장 152, 격리 10(중복 4, 종료<시작 4, 좌표 없음 2), 종료 10,628
+    - 처음에 공연행사 파일이 엄격한 EUC-KR 디코딩에서 실패했다. 읽을 수 없는 글자 2개가 소개 글 쪽에 있어 비엄격 디코딩 + 저장 필드 U+FFFD 격리로 바꿨다
+    - 시도별 저장: 대전·세종 0건. 나머지 14개 시도는 1건 이상
+  - 검색 실측: 시·도청 부근 근사 기준점 17곳, 반경 30km·30일, 102회 p50 3ms·p95 6ms. EXPLAIN ANALYZE에서 `places_location_gist` 사용
+- 테스트 실수 2건(코드 문제 아님): 합성 CSV의 `\r` 미제거, 기준일 전 종료 건수 기대값 오류. 고친 뒤 통과
+- 미실행/미구현:
+  - 호스팅 DB 적재(운영 DB 쓰기, 사용자 승인 필요)
+  - TourAPI·상가정보(키 없음), 상시 장소 운영시간, 교차 출처 병합, 정기 수집 실행, 이미지
+  - 지역 검색 화면(T07)
+- 사용자 결정 필요:
+  1. ADR-025의 저장 범위(사실 필드만)와 법 조항 해석 확인
+  2. 호스팅 DB에 표준데이터 적재 여부(로컬과 같은 명령, service_role 키는 사용자 PC 환경 변수로)
+  3. 데이터 부족 지역(대전·세종 0건) 보완: TourAPI 키 발급이 가장 직접적이다
+- 다음 작업: T07 홈·탐색·지역 선택(UI 워크플로 v1.3 적용)
 
 ## 작업 기록 템플릿
 

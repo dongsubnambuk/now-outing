@@ -254,9 +254,24 @@ importers:
       '@now/contracts':
         specifier: workspace:*
         version: link:../contracts
+      '@now/ingest':
+        specifier: workspace:*
+        version: link:../../scripts/ingest
       '@supabase/supabase-js':
         specifier: 2.119.2
         version: 2.119.2(@opentelemetry/api@1.10.0)
+      '@types/node':
+        specifier: 22.20.5
+        version: 22.20.5
+      typescript:
+        specifier: 7.0.2
+        version: 7.0.2
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.5)(jsdom@31.0.1(@noble/hashes@1.8.0))(vite@8.4.0(@types/node@22.20.5)(jiti@2.7.0))
+
+  packages/providers:
+    devDependencies:
       '@types/node':
         specifier: 22.20.5
         version: 22.20.5
@@ -318,6 +333,22 @@ importers:
       vitest:
         specifier: 5.1.2
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.5)(jsdom@31.0.1(@noble/hashes@1.8.0))(vite@8.4.0(@types/node@22.20.5)(jiti@2.7.0))
+
+  scripts/ingest:
+    dependencies:
+      '@now/providers':
+        specifier: workspace:*
+        version: link:../../packages/providers
+      '@supabase/supabase-js':
+        specifier: 2.119.2
+        version: 2.119.2(@opentelemetry/api@1.10.0)
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.5
+        version: 22.20.5
+      typescript:
+        specifier: 7.0.2
+        version: 7.0.2
 
 packages:
 

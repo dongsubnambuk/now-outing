@@ -9,6 +9,7 @@
     "includes": [
       "apps/**",
       "packages/**",
+      "scripts/ingest/**",
       "experiments/frontend/**",
       "experiments/data/**",
       "!experiments/data/results",
