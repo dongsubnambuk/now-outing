@@ -13,7 +13,7 @@ import {
   radiusUrl,
   stdrYmToDate,
 } from '../src/index.ts';
-import { apiItem, apiPage, GATEWAY_KEY_JSON, GATEWAY_LIMIT_XML } from './fixtures/sbiz-api.ts';
+import { apiItem, apiPage, GATEWAY_KEY_JSON, GATEWAY_LIMIT_XML, NO_DATA_JSON } from './fixtures/sbiz-api.ts';
 
 const KEY = 'dummy+key/=='; // 가짜 키. 인코딩 확인용
 
@@ -28,8 +28,8 @@ describe('요청 URL', () => {
   });
 });
 
-describe('응답 해석(추정 형태 포함)', () => {
-  it('header/body 형태', () => {
+describe('응답 해석', () => {
+  it('header/body 형태(실측)', () => {
     const r = parseRadiusResponse(apiPage([apiItem()], 1));
     expect(r).toMatchObject({ resultCode: '00', totalCount: 1, stdrYm: '202609' });
     expect('items' in r && r.items).toHaveLength(1);
@@ -66,6 +66,10 @@ describe('응답 해석(추정 형태 포함)', () => {
     expect(parseRadiusResponse('{')).toMatchObject({ kind: 'MALFORMED' });
   });
 
+  it('데이터 없음(실측 형태: body 빈 객체, stdrYm 없음)', () => {
+    expect(parseRadiusResponse(NO_DATA_JSON)).toEqual({ kind: 'NO_DATA' });
+  });
+
   it('게이트웨이 오류(JSON, 실측 형태)', () => {
     expect(parseRadiusResponse(GATEWAY_KEY_JSON)).toEqual({
       kind: 'GATEWAY',
@@ -87,6 +91,14 @@ describe('응답 해석(추정 형태 포함)', () => {
     });
     expect(normalizeApiItem(apiItem({ indsSclsCd: 'I20701' }), 0, new Set())).toBe('SKIPPED');
     expect(normalizeApiItem(apiItem({ lat: '', lon: '' }), 0, new Set())).toMatchObject({ reason: 'COORD_MISSING' });
+    expect(normalizeApiItem(apiItem({ lat: null, lon: null }), 0, new Set())).toMatchObject({
+      reason: 'COORD_MISSING',
+    });
+    // 실측은 숫자, 문서(Swagger)는 문자열. 둘 다 같은 결과
+    expect(normalizeApiItem(apiItem({ lat: '35.5384', lon: '129.3114' }), 0, new Set())).toMatchObject({
+      latitude: 35.5384,
+      longitude: 129.3114,
+    });
   });
 
   it('기준년월 → 그 달 말일', () => {

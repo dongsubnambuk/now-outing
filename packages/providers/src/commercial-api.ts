@@ -2,8 +2,8 @@
 // 근거: 상가 OpenAPI 활용가이드(2026-08-05판) 10) 반경내 상가업소 조회, 포털 Swagger.
 // - 인증키는 쿼리 serviceKey로만 받는다(헤더는 '키 없음' 처리, docs/15 실측). URL을 로그에 남기지 않는다.
 // - radius 최대 2,000m, numOfRows 최대 1,000, 30 tps. type=json.
-// - JSON 응답의 중첩 구조는 문서에 없다(XML 예시와 평면 Swagger만 있음). 아래 파서는 header/body 형태와 평면 형태를 모두 받는다.
-//   실제 키로 확인하기 전까지 '추정'이다(ADR-027).
+// - JSON 응답 구조는 실키로 확인했다(2026-12-07, ADR-027): header/body, body.items 배열, 좌표는 숫자,
+//   데이터 없음은 resultCode '03' + 빈 body. 문서에 있는 다른 형태(response 감싸기, items.item)도 계속 받는다.
 import type { NormalizedStore, StoreRejected } from './commercial-stores.ts';
 import { normalizeStoreRecord } from './commercial-stores.ts';
 

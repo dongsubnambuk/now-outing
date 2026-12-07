@@ -27,8 +27,8 @@ function fakeApi(opts: { n?: number; prefix?: string; status?: number } = {}) {
       apiItem({
         bizesId: `${opts.prefix ?? 'MA00'}${String(i).padStart(14, '0')}`,
         bizesNm: `[가상] 캐시 카페 ${i}`,
-        lat: String(ULSAN.lat + i * 0.0001),
-        lon: String(ULSAN.lng),
+        lat: ULSAN.lat + i * 0.0001,
+        lon: ULSAN.lng,
       }),
     );
     return { status: 200, text: apiPage(items) };
