@@ -2,6 +2,7 @@
 //   준비: `supabase login`, `supabase link --project-ref <ref>`가 끝나 있고, 저장소 루트 .env.local에 COMMERCIAL_API_KEY가 있다.
 //   실행: pnpm deploy:hosted            (처음 또는 전체 반영)
 //         pnpm deploy:hosted --skip-push (DB 마이그레이션은 이미 적용, 나머지만)
+//         pnpm deploy:hosted --check     (1~4단계 없이 상태 진단·첫 동기화·장소 검색 확인만. 비밀을 바꾸지 않는다)
 //         pnpm deploy:hosted --dry-run   (실행할 명령만 출력, 비밀은 가린다)
 // 순서: 1) db push --remote  2) 함수 비밀 등록(COMMERCIAL_API_KEY, PUBLIC_STD_API_KEY, 새로 만든 EVENTS_SYNC_SECRET)
 //       3) Edge Function places-nearby·events-sync 배포  4) Vault events_sync_url·events_sync_secret 등록(있으면 갱신)
@@ -17,16 +18,21 @@ import { join } from 'node:path';
 const args = new Set(process.argv.slice(2));
 const dryRun = args.has('--dry-run');
 const skipPush = args.has('--skip-push');
+const checkOnly = args.has('--check');
 const isWin = process.platform === 'win32';
 
+/** 비밀 파일이 들어갈 수 있는 임시 폴더. process.exit는 finally를 건너뛰므로 fail에서도 지운다 */
+let tmpDir: string | null = null;
+
 function fail(msg: string): never {
+  if (tmpDir) rmSync(tmpDir, { recursive: true, force: true });
   console.error(`\n[중단] ${msg}`);
   process.exit(1);
 }
 
 const commercialKey = process.env.COMMERCIAL_API_KEY?.trim();
 const stdKey = process.env.PUBLIC_STD_API_KEY?.trim();
-if (!commercialKey) fail('.env.local에 COMMERCIAL_API_KEY가 없다');
+if (!commercialKey && !checkOnly) fail('.env.local에 COMMERCIAL_API_KEY가 없다');
 
 const refFile = join('supabase', '.temp', 'project-ref');
 const projectRef = existsSync(refFile) ? readFileSync(refFile, 'utf8').trim() : '';
@@ -50,26 +56,37 @@ function supabase(
   return { status: r.status ?? 1, stdout: r.stdout ?? '' };
 }
 
-function rowsOf(stdout: string): Record<string, unknown>[] {
+/** --output-format json 출력. 실패하면 CLI가 오류도 표준 출력에 JSON({_tag:'Error', error:{message}})으로 쓴다 */
+function parseQueryOutput(stdout: string): { rows: Record<string, unknown>[]; error: string | null } {
   const start = stdout.indexOf('{');
-  if (start < 0) return [];
+  if (start < 0)
+    return { rows: [], error: stdout.trim() ? `해석할 수 없는 출력: ${stdout.trim().slice(0, 300)}` : null };
   try {
-    const j = JSON.parse(stdout.slice(start)) as { rows?: Record<string, unknown>[] };
-    return Array.isArray(j.rows) ? j.rows : [];
+    const j = JSON.parse(stdout.slice(start)) as {
+      rows?: Record<string, unknown>[];
+      error?: { code?: string; message?: string };
+    };
+    if (j.error) return { rows: [], error: `${j.error.code ?? 'Error'}: ${j.error.message ?? ''}` };
+    return { rows: Array.isArray(j.rows) ? j.rows : [], error: null };
   } catch {
-    return [];
+    return { rows: [], error: `해석할 수 없는 출력: ${stdout.trim().slice(0, 300)}` };
   }
 }
 
 const tmp = mkdtempSync(join(tmpdir(), 'now-deploy-'));
+tmpDir = tmp;
 let sqlSeq = 0;
 
-/** SQL은 파일로 넘긴다(Windows 셸에서 따옴표·부등호·줄바꿈이 깨지지 않게) */
+/**
+ * SQL은 파일로 넘긴다(Windows 셸에서 따옴표·부등호·줄바꿈이 깨지지 않게). 비밀 값이 들어간 SQL은 이 함수로 돌리지 않는다.
+ * 오류는 화면에 그대로 출력한다(여기서 돌리는 SQL과 결과에는 비밀 값이 없다).
+ */
 function query(
   sql: string,
   label: string,
   mode: '--yes' | '--read-only',
-): { status: number; rows: Record<string, unknown>[] } {
+  opt: { quiet?: boolean } = {},
+): { status: number; rows: Record<string, unknown>[]; error: string | null } {
   const file = join(tmp, `q${++sqlSeq}.sql`);
   writeFileSync(file, sql, { mode: 0o600 });
   const r = supabase(['db', 'query', '--remote', mode, '--output-format', 'json', '-f', file], {
@@ -77,11 +94,54 @@ function query(
     shown: ['db', 'query', '--remote', mode, `<${label}>`],
   });
   rmSync(file, { force: true });
-  return { status: r.status, rows: rowsOf(r.stdout) };
+  const out = parseQueryOutput(r.stdout);
+  const error = out.error ?? (r.status !== 0 ? `종료 코드 ${r.status}` : null);
+  if (error && !opt.quiet) console.log(`  오류: ${error}`);
+  return { status: error ? r.status || 1 : 0, rows: out.rows, error };
+}
+
+/** 첫 동기화 호출이 안 될 때 원인을 좁힌다. 비밀 값은 읽지 않고 개수·형식·길이만 본다 */
+const DIAG_SQL = `select
+  (select max(version) from supabase_migrations.schema_migrations) as last_migration,
+  to_regprocedure('private.invoke_events_sync()') is not null as fn_exists,
+  (select pg_get_userbyid(proowner) from pg_proc where oid = to_regprocedure('private.invoke_events_sync()')) as fn_owner,
+  (select string_agg(extname, ',' order by extname) from pg_extension where extname in ('pg_net', 'pg_cron')) as extensions,
+  (select count(*) from vault.secrets where name in ('events_sync_url', 'events_sync_secret')) as vault_rows,
+  (select count(*) from vault.decrypted_secrets where name in ('events_sync_url', 'events_sync_secret') and decrypted_secret is not null) as vault_readable,
+  (select decrypted_secret ~ '^https?://[^ ]+/functions/v1/events-sync$' from vault.decrypted_secrets where name = 'events_sync_url') as url_ok,
+  (select length(decrypted_secret) from vault.decrypted_secrets where name = 'events_sync_secret') as secret_len`;
+
+function diagnose(): void {
+  console.log('\n상태 진단(비밀 값은 읽지 않는다):');
+  const d = query(DIAG_SQL, '상태 진단', '--yes');
+  if (d.rows[0]) {
+    for (const [k, v] of Object.entries(d.rows[0])) console.log(`  ${k}: ${JSON.stringify(v)}`);
+  }
+  // pg_cron이 없으면 cron 스키마가 없어 따로 본다
+  const c = query(
+    "select count(*) as cron_jobs from cron.job where jobname = 'now-events-sync'",
+    'cron 일정 확인',
+    '--yes',
+  );
+  if (c.rows[0]) console.log(`  cron_jobs: ${JSON.stringify(c.rows[0].cron_jobs)}`);
 }
 try {
   console.log(`대상 프로젝트: ${projectRef}${dryRun ? ' (dry-run: 명령만 출력)' : ''}`);
 
+  if (!checkOnly) deploy();
+  if (dryRun) {
+    rmSync(tmp, { recursive: true, force: true });
+    console.log('\n(dry-run 끝)');
+    process.exit(0);
+  }
+  await verify();
+  console.log('\n완료. 이 출력 전체를 공유해도 비밀 값은 들어 있지 않다.');
+} finally {
+  rmSync(tmp, { recursive: true, force: true });
+}
+
+/** 1~4단계: 마이그레이션, 함수 비밀, 함수 배포, Vault */
+function deploy(): void {
   // 1) 마이그레이션
   if (!skipPush) {
     if (supabase(['db', 'push', '--remote']).status !== 0) fail('db push 실패');
@@ -135,11 +195,10 @@ end $$;
     fail('Vault 등록 실패');
   }
   rmSync(vaultFile, { force: true });
-  if (dryRun) {
-    console.log('\n(dry-run 끝)');
-    process.exit(0);
-  }
+}
 
+/** 5~6단계: 첫 동기화와 결과 확인, places-nearby 확인 */
+async function verify(): Promise<void> {
   // 5) 첫 동기화. pg_net 요청은 비동기라 실행 기록을 기다린다
   const inv = query(
     'select now()::text as t, private.invoke_events_sync() is not null as requested',
@@ -147,7 +206,11 @@ end $$;
     '--yes',
   );
   const invRow = inv.rows[0];
-  if (inv.status !== 0 || invRow?.requested !== true) fail('동기화 호출 실패(Vault 값을 확인)');
+  if (inv.status !== 0 || invRow?.requested !== true) {
+    if (inv.status === 0) console.log('  호출 함수가 요청을 만들지 않았다(Vault 비밀 없음 또는 주소 형식 오류)');
+    diagnose();
+    fail('동기화 호출 실패. 위 진단 결과를 공유해 주세요');
+  }
   const since = String(invRow.t);
   console.log('\n동기화 결과를 기다리는 중(최대 2분)...');
   const check = `select s.code, r.status, r.error_code, r.counts->>'normalized' as saved, r.counts->>'fetchError' as fetch_error
@@ -155,19 +218,23 @@ from public.data_sync_runs r join public.data_sources s on s.id = r.source_id
 where r.started_at >= '${since.replace(/'/g, '')}'::timestamptz and s.code in ('std-festival', 'std-event')
 order by r.started_at`;
   let done: Record<string, unknown>[] = [];
+  let lastError: string | null = null;
   for (let i = 0; i < 24; i++) {
     await new Promise((r) => setTimeout(r, 5000));
-    const rows = query(check, '실행 기록 확인', '--read-only').rows;
-    if (rows.length >= 2 && rows.every((x) => x.status !== 'RUNNING')) {
-      done = rows;
+    // 같은 오류를 24번 찍지 않는다
+    const r = query(check, '실행 기록 확인', '--yes', { quiet: true });
+    if (r.error && r.error !== lastError) console.log(`  오류: ${r.error}`);
+    lastError = r.error;
+    if (r.rows.length >= 2 && r.rows.every((x) => x.status !== 'RUNNING')) {
+      done = r.rows;
       break;
     }
   }
   if (done.length === 0) {
     const last = query(
-      "select status_code, left(coalesce(error_msg, ''), 200) as error_msg from net._http_response order by id desc limit 1",
+      "select status_code, left(coalesce(error_msg, ''), 200) as error_msg, left(coalesce(content::text, ''), 300) as body from net._http_response order by id desc limit 1",
       '마지막 함수 호출 응답',
-      '--read-only',
+      '--yes',
     );
     console.log(`마지막 함수 호출 응답: ${JSON.stringify(last.rows[0] ?? null)}`);
     fail('2분 안에 동기화 기록이 끝나지 않았다');
@@ -209,7 +276,4 @@ order by r.started_at`;
       );
     }
   }
-  console.log('\n완료. 이 출력 전체를 공유해도 비밀 값은 들어 있지 않다.');
-} finally {
-  rmSync(tmp, { recursive: true, force: true });
 }

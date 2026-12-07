@@ -368,6 +368,23 @@
 - 미확인: 호스팅에서의 실제 실행. 특히 `functions deploy --use-api`가 함수 폴더 밖(`packages/`) 파일을 함께 올리는지, 호스팅 함수에 `SUPABASE_ANON_KEY`가 주어지는지
 - 다음 작업: 사용자 PC에서 `pnpm deploy:hosted` 실행 결과 확인
 
+### 2026-12-07 / 호스팅 반영 1차 실행(사용자 PC)
+- 결과(사용자 공유 출력)
+  - 1) `db push --remote`: "Remote database is up to date"(000008까지 이미 적용된 기록)
+  - 2) 함수 비밀: COMMERCIAL_API_KEY, EVENTS_SYNC_SECRET 2개 등록. `.env.local`에 PUBLIC_STD_API_KEY가 없어 events-sync는 COMMERCIAL_API_KEY를 쓴다
+  - 3) 함수 배포: places-nearby·events-sync 둘 다 성공. `--use-api`가 `packages/providers`·`packages/contracts` 파일을 함께 올렸다(미확인 위험 하나 해소)
+  - 4) Vault 등록: 성공(종료 코드 0)
+  - 5) 첫 동기화 호출: **실패**. 스크립트가 "동기화 호출 실패(Vault 값을 확인)"로 멈췄다
+- 원인 분석: `db query --output-format json`은 SQL 오류를 표준 출력에 JSON(`{_tag:'Error', error:{code, message}}`)으로 쓴다(로컬 재현). 스크립트가 표준 출력을 받아 두고 출력하지 않아 실제 오류가 화면에 나오지 않았다. 그래서 '함수 오류'인지 'Vault 값을 못 읽어 null'인지 구분할 수 없다
+- 수정
+  - 쿼리 오류를 그대로 출력한다
+  - 호출이 실패하면 상태 진단을 출력한다: 마지막 마이그레이션, 호출 함수 존재·소유자, pg_net·pg_cron 설치, Vault 행 수·복호화 가능 수, 주소 형식, 비밀 길이, cron 일정 수. 비밀 값은 읽어 출력하지 않는다
+  - `--check`: 1~4단계 없이 진단·첫 동기화·장소 검색 확인만 한다(비밀을 바꾸지 않는다)
+  - `fail()`에서도 임시 폴더를 지운다(`process.exit`는 finally를 건너뛴다)
+- 확인(실제 실행): 로컬 스택에서 `--remote`만 뺀 복사본으로 `--check` 실행 → Vault가 비어 진단 출력 후 중단, 없는 함수로 바꾸면 오류 메시지 출력, 임시 폴더 남지 않음. 타입체크 통과
+- 미확인: 호스팅에서의 실패 원인, 첫 동기화 결과, places-nearby 응답
+- 다음 작업: 사용자 PC에서 `pnpm deploy:hosted --check` 실행 결과 확인
+
 ## 작업 기록 템플릿
 
 - 날짜/작업 ID:
