@@ -18,6 +18,7 @@
 | 전국 데이터 수직 슬라이스 (T06) | DONE(로컬 기준, 2026-12-07). 표준데이터 축제·공연행사 수집 → 검증·격리 → upsert → PostGIS 검색. 실제 전국 파일 로컬 적재 178건. **호스팅 DB 적재·법 해석은 사용자 확인 필요**. TourAPI·상가는 키 없음 |
 | 상시 장소: 카페·음식점·놀거리 (T06b) | DONE(로컬 기준, 2026-12-07). 상가(상권)정보 파일 → 업종 허용 목록 → upsert → `search_places`. 전국 857,876곳 로컬 적재, 16개 시도 모두 검색됨. 호스팅은 파일 적재 대신 T06c 방식(용량 541MB > 무료 500MB, ADR-026·027) |
 | 상시 장소 호스팅: API 반경 조회 + 캐시 (T06c) | 구현(로컬, 2026-12-07). Edge Function `places-nearby` → 격자 셀 → 상가 OpenAPI → DB 캐시(상한·LRU) → `search_places`. 가짜 API로 테스트, 실키 응답 구조 확인 완료. **Edge 런타임 로컬 기동 미실행, 호스팅 적용·배포는 사용자 승인 필요**(ADR-027) |
+| 축제·공연행사 API 일일 동기화 (T06d) | 구현(로컬, 2026-12-07). pg_cron(매일 03:17) → Edge Function `events-sync` → 표준데이터 API 전국 전체 → T06 정규화·수집 RPC. 가짜 API로 테스트. **실키 응답 미확인, Edge 런타임 로컬 기동 미실행, 호스팅 적용·배포·비밀 등록은 사용자 승인 필요**(ADR-028) |
 | T07 이후 | TODO |
 | 실제 사용자 검증/공개 배포 | TODO |
 
@@ -306,6 +307,34 @@
 - 파서는 추정과 같아 바꾸지 않았다. fixture를 실측 형태로 바꿨다(좌표 숫자, `columns`, 데이터 없음 본문)
 - 실행 결과: providers 44/44, `pnpm db:test` 98/98
 - 남은 일: 호스팅 마이그레이션 적용·Edge Function 배포·secrets 등록(사용자 승인), Edge 런타임 실기동은 배포 후 확인
+
+### 2026-12-07 / T06d 축제·공연행사 API 일일 동기화
+- 요청: "근데 api를 호출하는데 행사 장소 캐시 테이블이 필요한가 행사 장소도 api로 뽑아와야해" → 선택지 ①(표준데이터 API 하루 1번 전체 동기화) "1로 ㄱㄱ", "ㄱㄱ"
+- 확인: 표준데이터 API 요청변수는 출력 필드의 값 일치 조건뿐이다. 반경·기간 검색이 없다(데이터 페이지 15013104·15013106 요청변수 표). 그래서 검색 때마다 부르지 않고 하루 1번 전국 전체를 받는다
+- 완료 조건(작업 전 정의): 파일 수동 적재 없이 API로 축제·공연행사를 매일 갱신한다. 정규화·저장 범위는 ADR-025와 같다. 받다가 실패하면 기존 데이터를 지킨다. 가짜 API로 단위·DB·핸들러 테스트, 실키는 사용자 PC 점검 CLI
+- 변경 파일:
+  - `packages/providers/src/standard-events-api.ts`(URL·영문 항목 → 국문 머리글·전체 페이지 조회), `standard-ingest.ts`(파일·API 공통 수집부), `standard-events-sync.ts`(동기화 실행), `standard-events.ts`(`sha256Hex` 공개)
+  - `scripts/ingest/src/run.ts`: 공통 수집부를 쓰도록 정리(동작 같음, T06 테스트 21건 통과)
+  - `supabase/migrations/20261207000008_events_api_sync.sql`: 출처 sync_policy, `pg_cron`·`pg_net`, `private.invoke_events_sync()`, cron `now-events-sync`
+  - `supabase/functions/events-sync/`(handler.ts 호출 비밀 확인·동기화, index.ts Deno 연결, deno.json), `supabase/config.jsonc`
+  - `scripts/ingest/src/probe-std-api.ts`, 루트 `pnpm probe:std`
+  - 테스트: providers `standard-events-api.test.ts`(8건), fixture `std-api.ts`(가상 CSV → API 형태), DB `events-sync.test.ts`(6건)
+  - 문서: ADR-028, ADR-025 상태, docs/05·06·15, README, `.env.example`
+- 실행 결과(실제 실행):
+  - `pnpm check` 통과. providers 52, contracts 14, ui 54, web 7
+  - `pnpm db:reset` 후 `pnpm db:test` 104/104(T06d 6건 추가), `pnpm db:lint` 오류·경고 0
+  - cron: 로컬 DB에 `now-events-sync` 등록 확인. Vault 비밀이 없으면 NOTICE만 내고 건너뜀. 임시 Vault 비밀(로컬 가짜 주소)로 실행하면 pg_net이 `Authorization: Bearer <비밀>`로 POST 하는 것을 로컬 수신 서버에서 확인(HTTP 200). 임시 비밀은 바로 삭제
+  - 표준데이터 API 실호출(가짜 키, 2회): HTTP 403, 상가 API와 같은 게이트웨이 JSON(코드 30)
+  - CPU: 합성 공연행사 11,000건(응답 31MB) 조회·해시·정규화 CPU 180~211ms(Node, 3회). Supabase Edge Function 한도 CPU 2초·메모리 256MB·실행 150초(공식 문서 2026-12-07)
+- 문제와 수정:
+  - 같은 내용을 다시 받아도 T06 `ingest_upsert`가 기존 행을 updated로 센다(확인 시각 갱신). 하루 약 200행이라 그대로 두고 테스트 기대값을 실제 동작에 맞췄다
+  - 비활성 테스트가 처음에 중복 행을 빼서 결과가 같았다. 한 번만 나오는 행을 빼도록 고쳤다
+- 미실행/미구현:
+  - **실제 키 응답 구조**: 정상 응답 JSON 중첩은 추정(`response.header/body`). 사용자 PC에서 `pnpm probe:std` 필요
+  - **Edge 런타임 실기동**: T06c와 같은 이유(작업 환경 프록시 인증서)로 미실행. 핸들러는 Node에서 실제 로컬 DB로 테스트
+  - 호스팅 마이그레이션 000004~000008 적용, Edge Function 배포, `EVENTS_SYNC_SECRET`·`PUBLIC_STD_API_KEY` secrets 등록, Vault `events_sync_url`·`events_sync_secret` 등록(사용자 승인 필요)
+- 사용자 작업 필요: 포털에서 전국문화축제표준데이터·전국공연행사정보표준데이터 API 활용신청 → `pnpm probe:std` 결과 공유
+- 다음 작업: 실키 확인 → 호스팅 적용 승인 요청 → T07
 
 ## 작업 기록 템플릿
 

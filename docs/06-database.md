@@ -83,5 +83,6 @@ erDiagram
 | 읽기 | 활성 참여자 RLS + 컬럼 grant(다른 사용자 auth ID 제외). 초대·멱등 키는 클라이언트 접근 없음 |
 | T06b 변경 | `data_sources.entity`(ACTIVITY/PLACE), `places.category_detail`·`floor`·분류 check, `place_sources.last_seen_run_id`(장소 출처 행은 `source_url` null), 활성 부분 GIST 인덱스만 유지. RPC `ingest_place_upsert`, `search_places`. 행사 수집 RPC의 장소 출처 사용을 트리거로 차단(ADR-026) |
 | T06c 변경 | `place_cache_cells`(격자 셀 상태 FETCHING/READY/FAILED·임대·TTL·LRU), `places.cache_cell_id`(셀 삭제 시 장소도 삭제), `provider_api_usage`(출처·날짜별 호출 수, Asia/Seoul), `place_cache_user_usage`(사용자·시간별 새 셀 수). 모두 RLS 켜고 클라이언트 권한 없음. service_role 전용 RPC `place_cache_claim`·`api_budget_take`·`place_cache_store`·`place_cache_fail`·`place_cache_evict`. `search_places` 출처 목록에 API 출처 포함(ADR-027) |
-| 검증 | `pnpm db:test` 98건(T05 43 + T06 21 + T06b 15 + T06c 캐시 13 + Edge 핸들러 6), `pnpm db:lint`(plpgsql_check + advisors) |
+| T06d 변경 | 테이블 변경 없음. `std-festival`·`std-event` 출처 `sync_policy`를 `DAILY_API_FULL_SNAPSHOT`으로. 확장 `pg_cron`·`pg_net`, `private.invoke_events_sync()`(Vault 비밀 `events_sync_url`·`events_sync_secret`이 없으면 건너뜀, 주소는 `/functions/v1/events-sync`로 끝나야 함), cron 작업 `now-events-sync`(`17 18 * * *` UTC). 다시 받은 행사는 내용이 같아도 T06 `ingest_upsert`가 updated로 세고 확인 시각만 갱신한다(하루 약 200행)(ADR-028) |
+| 검증 | `pnpm db:test` 104건(T05 43 + T06 21 + T06b 15 + T06c 캐시 13 + Edge 핸들러 6 + T06d 6), `pnpm db:lint`(plpgsql_check + advisors) |
 | 미구현 운영 | 만료 상태 표시·보존 삭제 작업, 멱등 키 정리, Realtime 채널 권한 |

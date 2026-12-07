@@ -4,4 +4,7 @@ export * from './csv.ts';
 export * from './decode.ts';
 export * from './regions.ts';
 export * from './standard-events.ts';
+export * from './standard-events-api.ts';
+export * from './standard-events-sync.ts';
+export * from './standard-ingest.ts';
 export * from './stores-on-demand.ts';

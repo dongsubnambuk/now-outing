@@ -60,6 +60,9 @@
 
 - 축제 필드: 축제명, 개최장소, 시작·종료일자, 내용, 주관·주최·후원기관, 전화, 홈페이지, 도로명·지번주소, 위도, 경도, 데이터기준일자, 제공기관. **원천 ID가 없다.**
 - 공연행사 필드: 위에 더해 시작·종료시각, 요금정보(유료/무료/혼합), 관람요금(자유 텍스트), 객석수, 입장연령, 할인, 예매정보, 주차장 여부.
+- API 요청변수(데이터 페이지 표, 2026-12-07): `pageNo`, `numOfRows`(최대 1,000), `type`, 그리고 출력 필드와 같은 이름의 값 일치 조건(`fstvlNm`, `opar`, `fstvlStartDate`, …, `latitude`, `longitude`). **반경·거리·기간 범위 검색이 없다.** 그래서 전국 전체를 받아 DB에서 거른다(ADR-028).
+- API 출력 항목: 축제 `fstvlNm, opar, fstvlStartDate, fstvlEndDate, fstvlCo, mnnstNm, auspcInsttNm, suprtInsttNm, phoneNumber, homepageUrl, relateInfo, rdnmadr, lnmadr, latitude, longitude, referenceDate, instt_code, instt_nm`. 공연행사 `eventNm, opar, eventCo, eventStartDate, eventEndDate, eventStartTime, eventEndTime, chrgeInfo, mnnstNm, auspcInsttNm, phoneNumber, suprtInsttNm, seatNumber, admfee, entncAge, dscntInfo, atpn, homepageUrl, advantkInfo, prkplceYn, rdnmadr, lnmadr, latitude, longitude, referenceDate, instt_code, instt_nm`.
+- 게이트웨이 오류(가짜 키 실호출, `api.data.go.kr`): 상가 API와 같은 HTTP 403 JSON `OpenAPI_ServiceResponse.cmmMsgHeader`, 미등록 키 코드 30. 정상 응답 JSON 구조는 **미확인**(`pnpm probe:std`).
 - 관람요금 예: "전석 10000원", "관내7000원+관외10000원", "협의중", "0". 정수 KRW로 바로 바꾸지 않는다. "0"을 무료로 해석하지 않는다.
 
 ### TMAP
@@ -104,7 +107,7 @@ data.go.kr 게이트웨이 오류는 성공 응답과 봉투가 다르다.
 |---|---|---|---|
 | `TOUR_API_KEY` | TourAPI | 쿼리 `serviceKey`(Decoding 키를 URL 인코딩) | 서버 전용 |
 | `COMMERCIAL_API_KEY` | 상가정보 | 쿼리 `serviceKey` | 서버 전용 |
-| `PUBLIC_STD_API_KEY`(신규 제안) | 축제·공연행사 표준 API | 쿼리 `serviceKey` | 서버 전용. 파일 다운로드를 쓰면 불필요 |
+| `PUBLIC_STD_API_KEY` | 축제·공연행사 표준 API | 쿼리 `serviceKey` | 서버 전용(Edge Function events-sync, ADR-028). 없으면 `COMMERCIAL_API_KEY`를 쓴다 |
 | `TMAP_API_KEY`, `TRANSIT_API_KEY` | TMAP | 앱키 헤더(헤더 이름은 문서가 JS로 렌더링돼 미확인) | 서버 전용. 지도 SDK 키는 도메인 제한 공개 키 |
 
 - 쿼리 파라미터 키는 URL에 들어가므로 로그·오류 메시지·원본 저장 시 반드시 지운다(`redact`).
