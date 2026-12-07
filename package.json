@@ -22,7 +22,8 @@
     "ingest:std": "node scripts/ingest/src/cli.ts",
     "ingest:stores": "node scripts/ingest/src/cli.ts stores",
     "probe:sbiz": "node --env-file-if-exists=.env.local scripts/ingest/src/probe-sbiz-api.ts",
-    "probe:std": "node --env-file-if-exists=.env.local scripts/ingest/src/probe-std-api.ts"
+    "probe:std": "node --env-file-if-exists=.env.local scripts/ingest/src/probe-std-api.ts",
+    "deploy:hosted": "node --env-file-if-exists=.env.local scripts/ingest/src/deploy-hosted.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.8",

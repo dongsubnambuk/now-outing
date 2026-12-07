@@ -357,6 +357,17 @@
 - 판단: 실행 시간 2초로 Edge Function 한도 150초에 여유가 크다. 호스팅 적용 준비 완료
 - 다음 작업: 호스팅 적용(사용자 승인·사용자 PC 실행)
 
+### 2026-12-07 / 호스팅 반영 준비: `pnpm deploy:hosted`
+- 요청: "이걸 꼭 해야하나?" → "아니 그니깐 로컬 운영 나누지 말고 걍 바로 해"
+  - 작업 규칙: 기능이 끝나면 호스팅에 바로 반영한다(미루지 않는다). 테스트·CI는 계속 로컬 스택에서 돌린다
+- 시도: 이 세션에서 직접 배포하려고 저장소 전용 클라우드 환경 `now-outing`을 만들어 옮겼다. 접속 허용 호스트는 Supabase, 공공데이터포털, GitHub, 컨테이너 이미지 저장소다. 이어서 Supabase 개인 액세스 토큰 등록을 요청했지만 사용자가 거절했다. 다시 요청하지 않는다
+- 대신 사용자 PC에서 한 번에 실행하는 `scripts/ingest/src/deploy-hosted.ts`(`pnpm deploy:hosted`)를 만들었다
+  - 순서: db push --remote → 함수 비밀(COMMERCIAL_API_KEY, PUBLIC_STD_API_KEY, 새로 만든 EVENTS_SYNC_SECRET) → places-nearby·events-sync 배포(`--use-api --no-verify-jwt`) → Vault 등록(있으면 갱신) → 첫 동기화 호출 → 실행 기록 확인(최대 2분) → places-nearby 익명 호출(publishable 키가 있을 때)
+  - 비밀은 출력하지 않는다. 임시 파일은 OS 임시 폴더에 만들고 지운다. SQL은 파일로 넘긴다(Windows 셸 따옴표 문제)
+- 확인(실제 실행): `--dry-run` 출력에 가짜 키가 나오지 않음, 타입체크 통과. 로컬 DB에서 Vault 등록 SQL 두 번 실행해도 비밀 2개 유지(갱신), `db query`가 여러 문장을 한 번에 받지 않아 문장별로 나눔
+- 미확인: 호스팅에서의 실제 실행. 특히 `functions deploy --use-api`가 함수 폴더 밖(`packages/`) 파일을 함께 올리는지, 호스팅 함수에 `SUPABASE_ANON_KEY`가 주어지는지
+- 다음 작업: 사용자 PC에서 `pnpm deploy:hosted` 실행 결과 확인
+
 ## 작업 기록 템플릿
 
 - 날짜/작업 ID:

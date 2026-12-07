@@ -104,6 +104,12 @@ pnpm probe:std
 pnpm probe:std --all
 ```
 
+호스팅 Supabase 반영(사용자 PC, `supabase login`·`link` 후). 마이그레이션 → 함수 비밀 → Edge Function 2개 배포 → Vault → 첫 동기화 확인까지 한 번에 한다. 비밀 값은 출력하지 않는다:
+
+```bash
+pnpm deploy:hosted
+```
+
 `pnpm check`는 lint, typecheck, test, build를 차례로 실행한다. `pnpm e2e`는 빌드 결과를 정적 SPA로 띄워 deep link를 확인한다. 사전 설치 Chromium을 쓰려면 `PW_CHROMIUM_PATH`를 지정한다. 환경 변수 이름은 `.env.example` 참고.
 
 ## v1.3 UI 개발 도구 추가
