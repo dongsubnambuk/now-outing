@@ -13,10 +13,16 @@
     "build": "pnpm -r --filter \"./apps/**\" --filter \"./packages/**\" build",
     "e2e": "pnpm --filter @now/web e2e",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
-    "exp:typecheck": "pnpm -r --filter \"./experiments/**\" typecheck"
+    "exp:typecheck": "pnpm -r --filter \"./experiments/**\" typecheck",
+    "db:start": "supabase start --workdir .",
+    "db:stop": "supabase stop --workdir .",
+    "db:reset": "supabase db reset --workdir .",
+    "db:lint": "supabase db lint --workdir . --schema public,private --level warning --fail-on warning && supabase db advisors --workdir . --fail-on warn",
+    "db:test": "pnpm --filter @now/db test:db"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.8",
+    "supabase": "3.4.0",
     "typescript": "7.0.2"
   }
 }

@@ -1,4 +1,4 @@
-# 진행 현황 — 2026-12-04 (Phase 0 진행 중)
+# 진행 현황 — 2026-12-07 (Phase 0 진행 중)
 
 | 단계 | 상태 |
 |---|---|
@@ -14,7 +14,8 @@
 | API 제공처 계약 확인 (T02) | DONE(공식 문서·키 없는 실측 기준, 2026-12-04). docs/15. TMAP 유료 단가·지도 결합 조항·헤더명은 미확인 |
 | 전국 데이터 샘플링 (T03) | PARTIAL. 표준데이터(축제·공연행사) 16개 시도 실측 완료. TourAPI·상가·TMAP 실호출은 **BLOCKED(인증키 없음)** |
 | 저장소·CI·공통 계약 (T04) | DONE(2026-12-06). apps/web 골격, packages/contracts, CI. GitHub Actions 실행 성공(run 47718899642) |
-| DB/RLS/Auth (T05) 이후 | TODO |
+| DB/RLS/Auth (T05) | DONE(로컬 Supabase 스택 기준, 2026-12-07). 마이그레이션 3개, RPC 6개, 통합 테스트 43/43. **호스팅 Supabase 프로젝트는 미생성(사용자 승인 필요)** |
+| T06 이후 | TODO |
 | 실제 사용자 검증/공개 배포 | TODO |
 
 현재 작업: Phase 0. `START_HERE.md`의 프롬프트부터 실행. 실제 개발은 Claude Code 담당. 기존 PoC를 참고하되 production 구현으로 간주하지 않는다.
@@ -155,6 +156,33 @@
   - PWA, CSP 헤더(호스팅 선정 때)
 - 범위 밖: 홈·탐색·세션 실제 화면(T07~), DB·RLS(T05), domain·providers 패키지
 - 다음 작업: T05 DB/RLS/Auth. Supabase 프로젝트 생성·연결은 외부 시스템 쓰기라 사용자 승인이 필요하다. 로컬 Supabase CLI(Docker) 가능 여부부터 확인한다
+
+### 2026-12-07 / T05 DB·RLS·익명 인증·세션 골격
+- 요청: "PR 만들고 T05 진행해". PR: https://github.com/dongsubnambuk/now-outing/pull/2
+- 완료 조건(작업 전 정의): 마이그레이션 적용, 직접 쓰기 차단, 활성 참여자만 읽기, 초대 해시 비노출, 생성·초대·참여·이탈·취소·snapshot RPC, 익명 로그인 실호출, 권한·동시성 테스트를 실제 DB로 실행
+- 환경: 컨테이너에서 `dockerd`를 직접 띄우고 Supabase CLI 3.4.0(npm, 정확한 버전)으로 로컬 스택을 올렸다. 이미지는 public.ecr.aws에서 받음. 호스팅 Supabase에는 접속·생성하지 않았다
+- 변경 파일:
+  - `supabase/config.jsonc`(project_id now-outing, 익명 로그인 켬, 불필요 서비스 끔), `supabase/migrations/20261207000001_core_tables.sql`·`000002_rls.sql`·`000003_session_rpc.sql`
+  - `packages/db`(신규): 생성 타입 `src/database.types.ts`, 통합 테스트 3파일
+  - `packages/contracts/src/session-api.ts`(RPC 응답·snapshot 스키마, `errorCodeFromRpc`), 계약 테스트 3건 추가
+  - 루트 `package.json`(supabase 3.4.0, `db:start|stop|reset|lint|test`), `pnpm-workspace.yaml`(supabase postinstall 허용), `biome.json`(생성 타입 제외), `.github/workflows/ci.yml`(`db` 잡), ADR-024, docs/06·07 현재 구현 메모, README
+- 실행 결과(실제 실행):
+  - `pnpm db:reset`: 마이그레이션 3개 적용
+  - 익명 로그인 실호출(로컬 GoTrue): `is_anonymous=true`, role `authenticated`
+  - `pnpm db:test`: **43/43 통과**(auth-rls 10, session-rpc 30, concurrency 3). PostgREST·GoTrue를 거치는 supabase-js 2.119.2 호출
+  - `pnpm db:lint`: plpgsql_check 오류·경고 0(public, private). `db advisors` warn 이상 0. INFO 중 FK 인덱스 2건은 인덱스 추가로 해소. 남은 INFO: 빈 DB의 미사용 인덱스, 정책 없는 RLS 테이블 2개(의도: 클라이언트 접근 0)
+  - `pnpm check`: lint 오류 0, typecheck 통과, 단위 테스트 contracts 14/14·ui 54/54·web 7/7, build 성공
+- 변이 검증(수동, 커밋하지 않음): join_session의 세션 행 잠금을 빼고 count와 insert 사이에 0.3초 지연을 넣으면 정원 3명 세션에 6명이 모두 들어가 동시성 테스트가 실패했다. 잠금을 두고 같은 지연을 넣으면 통과했다. 지연이 없으면 잠금을 빼도 통과한다(트랜잭션이 짧아 겹치지 않음). 즉 CI의 동시성 테스트는 회귀를 항상 잡지는 못한다
+- 미실행/미검증:
+  - 호스팅 Supabase 프로젝트 생성·연결·마이그레이션(외부 시스템 쓰기, 사용자 승인 필요)
+  - 웹 앱의 Supabase 클라이언트·익명 로그인 연결(세션 생성 화면 T08에서)
+  - Realtime 채널 권한·Broadcast(T09), 만료 상태 표시·보존 삭제 작업(pg_cron 등), 멱등 키 정리
+  - itineraries·preferences·constraints·places 등 나머지 테이블(T06·T09·T10)
+  - `pnpm e2e`는 웹 코드 변경이 없어 이번에 다시 돌리지 않았다(CI에서 실행)
+- 사용자 결정 필요:
+  1. 호스팅 Supabase 프로젝트 생성 여부(무료 요금제, 리전). 생성 전까지는 로컬·CI에서만 검증한다
+  2. ADR-024의 잠정 수치(생성 1시간 10개, 외출 24시간 이하 등)
+- 다음 작업: T06 전국 데이터 수직 슬라이스(ingest → validate → upsert → PostGIS 검색). TourAPI 키가 없으면 표준데이터 파일 기준으로 진행한다
 
 ## 작업 기록 템플릿
 

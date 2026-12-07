@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import {
   apiErrorSchema,
+  createInviteResponse,
   decideEvent,
   ERROR_STATUS,
+  errorCodeFromRpc,
   isRetryable,
   krw,
   latLng,
   realtimeEventSchema,
+  sessionSnapshot,
   sessionState,
   TERMINAL_STATES,
   utcTimestamp,
@@ -108,5 +111,44 @@ describe('실시간 이벤트', () => {
     expect(decideEvent(7, { version: 3 })).toBe('ignore');
     expect(decideEvent(7, { version: 8 })).toBe('reload');
     expect(decideEvent(7, { version: 10 })).toBe('gap');
+  });
+});
+
+describe('세션 RPC 계약', () => {
+  it('DB 함수 오류(PTxxx + 코드)만 오류 코드로 바꾼다', () => {
+    expect(errorCodeFromRpc({ code: 'PT409', message: 'SESSION_FULL' })).toBe('SESSION_FULL');
+    expect(errorCodeFromRpc({ code: 'PT410', message: 'INVITE_EXPIRED' })).toBe('INVITE_EXPIRED');
+    // 권한 거부·내부 오류는 원문을 노출하지 않도록 null
+    expect(errorCodeFromRpc({ code: '42501', message: 'permission denied for table x' })).toBeNull();
+    expect(errorCodeFromRpc({ code: 'PT409', message: 'something else' })).toBeNull();
+    expect(errorCodeFromRpc({})).toBeNull();
+  });
+
+  it('초대 토큰은 base64url 43자만', () => {
+    const ok = { token: 'a'.repeat(43), expiresAt: '2026-12-07T01:00:00.000Z' };
+    expect(createInviteResponse.safeParse(ok).success).toBe(true);
+    expect(createInviteResponse.safeParse({ ...ok, token: `${'a+'.repeat(21)}a` }).success).toBe(false);
+  });
+
+  it('snapshot에 auth 사용자 ID 같은 추가 필드가 있으면 거부한다', () => {
+    const snap = {
+      sessionId: SID,
+      state: 'WAITING',
+      version: 1,
+      origin: { latitude: 35.5, longitude: 129.3 },
+      destination: null,
+      finishType: 'RETURN_TO_ORIGIN',
+      startsAt: '2026-12-07T01:00:00.000Z',
+      endsAt: '2026-12-07T04:00:00.000Z',
+      transportMode: 'CAR',
+      maxMembers: 4,
+      budgetPerPerson: null,
+      expiresAt: '2026-12-08T04:00:00.000Z',
+      me: { memberId: MID, role: 'OWNER', status: 'JOINED' },
+      members: [{ memberId: MID, nickname: '방장', role: 'OWNER', status: 'JOINED' }],
+    };
+    expect(sessionSnapshot.safeParse(snap).success).toBe(true);
+    const leaked = { ...snap, members: [{ ...snap.members[0], userId: EID }] };
+    expect(sessionSnapshot.safeParse(leaked).success).toBe(false);
   });
 });

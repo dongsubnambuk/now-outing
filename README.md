@@ -38,8 +38,8 @@
 ## 중요한 상태
 
 - 사용자 확정: 대한민국 전국 대상, 실제 코딩은 Claude Code로 진행.
-- 프론트 스택 확정(ADR-021, T01 실측): React + TypeScript + Vite 8 + TanStack Router/Query 정적 SPA. TanStack Start는 공개 SEO가 필요할 때의 확장 경로, Next.js 제외. 백엔드 Supabase는 잠정(ADR-004).
-- 저장소 구성(ADR-023): `apps/web`, `packages/contracts`, `packages/ui`. 개발 명령은 아래 '개발 명령'.
+- 프론트 스택 확정(ADR-021, T01 실측): React + TypeScript + Vite 8 + TanStack Router/Query 정적 SPA. TanStack Start는 공개 SEO가 필요할 때의 확장 경로, Next.js 제외. 백엔드 Supabase는 잠정(ADR-004). DB·권한은 로컬 Supabase 스택으로 구현·검증(ADR-024), 호스팅 프로젝트는 미생성.
+- 저장소 구성(ADR-023): `apps/web`, `packages/contracts`, `packages/ui`, `packages/db`, `supabase/`. 개발 명령은 아래 '개발 명령'.
 - 이전 PoC: 추천 및 데이터 변환 테스트 32건 통과 기록이 있음. 현행 제품 개발 완료를 뜻하지 않는다.
 - 외부 API 키, 실호출, 전국 데이터 커버리지, 브라우저 성능 실측, 사용자 수요, 위치정보 관련 법적 판단, 운영 요금은 미검증.
 - 이 문서는 기존 기획의 충돌을 해소하기 위한 기준안이다. 명시적으로 사용자 승인되지 않은 기술·디자인·정책은 ADR에 기록하여 검증 후 확정한다.
@@ -62,6 +62,16 @@ pnpm --filter @now/web dev
 
 ```bash
 pnpm e2e
+```
+
+로컬 DB(Docker 필요, ADR-024):
+
+```bash
+pnpm db:start
+```
+
+```bash
+pnpm db:test
 ```
 
 `pnpm check`는 lint, typecheck, test, build를 차례로 실행한다. `pnpm e2e`는 빌드 결과를 정적 SPA로 띄워 deep link를 확인한다. 사전 설치 Chromium을 쓰려면 `PW_CHROMIUM_PATH`를 지정한다. 환경 변수 이름은 `.env.example` 참고.
