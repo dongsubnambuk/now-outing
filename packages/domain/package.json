@@ -1,0 +1,19 @@
+{
+  "name": "@now/domain",
+  "version": "0.0.0",
+  "private": true,
+  "description": "프레임워크·DB와 무관한 순수 TS 도메인(지역, 위치 상태, 이후 planner). 브라우저와 서버가 함께 쓴다",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
