@@ -1,4 +1,4 @@
-# 진행 현황 — 2026-12-07 (Phase 0 진행 중)
+# 진행 현황 — 2026-12-08 (Phase 0 진행 중)
 
 | 단계 | 상태 |
 |---|---|
@@ -19,7 +19,8 @@
 | 상시 장소: 카페·음식점·놀거리 (T06b) | DONE(로컬 기준, 2026-12-07). 상가(상권)정보 파일 → 업종 허용 목록 → upsert → `search_places`. 전국 857,876곳 로컬 적재, 16개 시도 모두 검색됨. 호스팅은 파일 적재 대신 T06c 방식(용량 541MB > 무료 500MB, ADR-026·027) |
 | 상시 장소 호스팅: API 반경 조회 + 캐시 (T06c) | 구현(로컬, 2026-12-07). Edge Function `places-nearby` → 격자 셀 → 상가 OpenAPI → DB 캐시(상한·LRU) → `search_places`. 가짜 API로 테스트, 실키 응답 구조 확인 완료. **Edge 런타임 로컬 기동 미실행, 호스팅 적용·배포는 사용자 승인 필요**(ADR-027) |
 | 축제·공연행사 API 일일 동기화 (T06d) | 구현(로컬, 2026-12-07). pg_cron(매일 03:17) → Edge Function `events-sync` → 표준데이터 API 전국 전체 → T06 정규화·수집 RPC. 가짜 API로 테스트. 실키 응답 구조·전국 전체 조회 확인 완료(저장 건수 파일과 같음). **Edge 런타임 로컬 기동 미실행, 호스팅 적용·배포·비밀 등록은 사용자 승인 필요**(ADR-028) |
-| T07 이후 | TODO |
+| 홈·발견·지역 선택 (T07) | 구현(2026-12-08). 목록 우선(지도 BLOCKED), 현재 위치·시군구 선택, 행사·가게 목록, 상세 시트, 빈·오류·오프라인·권한 거부 상태. 테스트 fixture로 e2e·렌더 QA 통과. **호스팅 화면 연결·웹 호스팅 미정**(ADR-029) |
+| T08 이후 | TODO |
 | 실제 사용자 검증/공개 배포 | TODO |
 
 현재 작업: Phase 0. `START_HERE.md`의 프롬프트부터 실행. 실제 개발은 Claude Code 담당. 기존 PoC를 참고하되 production 구현으로 간주하지 않는다.
@@ -410,6 +411,30 @@
   - 매일 03:17(Asia/Seoul) cron 자동 실행: 첫 예약 실행 뒤 `--check` 없이 실행 기록으로 확인 필요
 - 수정: Windows에서 인자 배열 + `shell:true`로 Node DEP0190 경고가 나와, 따옴표 처리한 한 줄 명령으로 넘긴다. 타입체크·Biome 통과, Linux에서 dry-run 확인. Windows 실행은 다음 사용자 실행에서 확인
 - 다음 작업: publishable 키를 `.env.local`에 넣고 `--check`로 places-nearby 확인, 이어서 T07(홈·발견·지역 선택)
+
+### 2026-12-08 / T07 홈·발견·지역 선택
+- 범위: 로드맵 T07 완료 조건 "모바일 GPS 거부 대응, 지도/목록, 데이터 부족/오류 처리". 지도는 제공처 미정이라 목록만 구현(ADR-029)
+- 변경 파일
+  - `packages/domain`(신규): 시군구 256개 목록·대표 좌표(`regions.data.ts`, 생성물), 지역 검색, 기준 위치 해석(`location.ts`)
+  - `scripts/ingest/src/gen-regions.ts`, 루트 `pnpm gen:regions`
+  - `packages/ui`: 카테고리 아트 5종(음식점·빵디저트·술집·운동레저·공연), 타일 색, `formatDistance`, 유료 가격, 행 전체 누르기(`now-stretch`), 4열 카테고리 격자
+  - `apps/web`: `lib/supabase.ts`(익명 세션), `features/discovery/*`(API·검증·오류 매핑·쿼리·위치·시트), `routes/index.tsx`(홈), `routes/explore.tsx`(탐색), `router.tsx`(검색 파라미터 문자열화), `styles/app.css`
+  - 테스트: `apps/web/test/discovery.test.ts`, `routes.test.tsx` 갱신, `test-int/discovery.int.test.ts`, `e2e/discovery.spec.ts`, `e2e/render-qa.spec.ts`(NOW_RENDER_QA=1일 때만), `e2e/support.ts`, `test/fixtures/discovery.ts`(테스트 전용 fixture)
+  - 루트 `pnpm db:test`가 웹 통합 테스트(`test:int`)까지 돈다
+- 실행 결과(원격 컨테이너, 2026-12-08)
+  - `pnpm check`: lint·typecheck·단위 테스트(contracts 14, domain 12, providers 52, ui 58, web 36)·build 통과
+  - `pnpm db:test`(로컬 Supabase): packages/db 104 + 웹 통합 4 통과. 웹 `searchEvents`가 새 클라이언트에서 익명 로그인 → `search_activities` → 계약 검증까지 실제로 동작
+  - e2e 13건 통과(Chromium 158, 네트워크 가로채기 + 테스트 fixture): GPS 허용·거부, 지역 검색·선택·기억, 상세 시트, 종류·반경 주소 동기화, 빈 결과 넓히기 제안, 서버 오류 다시 시도, 계약 위반 거부, 오프라인 복구, deep link
+  - 렌더 QA 62캡처(320/360/390/768/1440 × 라이트/다크): axe 위반 0, 가로 넘침 0, 키보드 순서·포커스 복귀 확인, Impeccable detect 0건. `design/reviews/T07/`
+  - 번들(gzip): 진입 약 147KB + 홈 공통 청크 약 64KB(supabase-js·계약 스키마·시군구 데이터). 분할 최적화는 하지 않았다
+- 리뷰 중 고친 것: 회색 바탕 위 보조 글자 대비(4.18:1 → 흰 카드), 하단 고정 버튼이 마지막 내용을 가림, 카드 상태 줄바꿈, '18:00 ~ ?' 표기, 1440px 전체 폭 늘어남, `?at=11440` 직접 열면 지역이 사라지던 문제
+- mock과 실API 구분: 화면 e2e·렌더 QA는 **테스트 fixture**(이름에 '테스트')다. 실제 DB 경로는 로컬 스택 통합 테스트로만 확인했다. 호스팅 Supabase로 그린 화면은 없다
+- 미확인·차단
+  - 호스팅 익명 로그인 설정, places-nearby 호스팅 응답: `.env.local`에 `VITE_SUPABASE_PUBLISHABLE_KEY`를 넣고 `pnpm deploy:hosted --check` 필요
+  - 지도: 제공처·표시 정책 미정(사용자 결정)
+  - 웹 정적 호스팅 미정(사용자 결정). 정해져야 프런트도 호스팅에 바로 반영할 수 있다
+  - 실제 기기 Safari·Chrome, 화면 읽기 프로그램
+- 다음 작업: 지도·호스팅 결정 반영, T08(외출 조건 입력)
 
 ## 작업 기록 템플릿
 

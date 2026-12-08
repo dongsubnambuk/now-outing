@@ -88,6 +88,11 @@
   --now-tile-play: #DFF3F6;
   --now-tile-event: #FFF0D2;
   --now-tile-karaoke: #ECEFF3;
+  --now-tile-food: #FFE8DE;
+  --now-tile-dessert: #FCE7EF;
+  --now-tile-pub: #E7EDF7;
+  --now-tile-sports: #E2F3EF;
+  --now-tile-show: #EEE8FB;
   --now-tile-all: #F2F4F6;
   --now-avatar-1: #D23C14;
   --now-avatar-2: #15784F;
@@ -143,6 +148,11 @@
   --now-tile-play: #172A2E;
   --now-tile-event: #2E2716;
   --now-tile-karaoke: #23262C;
+  --now-tile-food: #2F1E18;
+  --now-tile-dessert: #2D1B24;
+  --now-tile-pub: #1B212C;
+  --now-tile-sports: #162826;
+  --now-tile-show: #221D30;
   --now-tile-all: #202228;
   --now-avatar-1: #D23C14;
   --now-avatar-2: #15784F;
@@ -199,6 +209,11 @@
     --now-tile-play: #172A2E;
     --now-tile-event: #2E2716;
     --now-tile-karaoke: #23262C;
+    --now-tile-food: #2F1E18;
+    --now-tile-dessert: #2D1B24;
+    --now-tile-pub: #1B212C;
+    --now-tile-sports: #162826;
+    --now-tile-show: #221D30;
     --now-tile-all: #202228;
     --now-avatar-1: #D23C14;
     --now-avatar-2: #15784F;

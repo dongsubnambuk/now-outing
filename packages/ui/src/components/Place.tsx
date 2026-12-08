@@ -1,6 +1,14 @@
 import type { ReactNode } from 'react';
 import { cx } from '../cx.ts';
-import { formatDuration, formatMinutes, formatPrice, formatTravel, type Price, type TravelMode } from '../format.ts';
+import {
+  formatDistance,
+  formatDuration,
+  formatMinutes,
+  formatPrice,
+  formatTravel,
+  type Price,
+  type TravelMode,
+} from '../format.ts';
 import { CATEGORY_LABEL, CategoryArt, type CategoryKey, CategoryTile } from './CategoryArt.tsx';
 import { Icon } from './Icon.tsx';
 import { Notice, StatusLine, type StatusTone } from './Status.tsx';
@@ -12,7 +20,12 @@ export interface PlaceView {
   category: CategoryKey;
   /** 세부 분류 표시(공원, 체험 등). 없으면 카테고리 이름 */
   kindLabel?: string;
-  travel: { mode: TravelMode; seconds: number };
+  /** 확인된 경로의 이동 시간. 경로가 없으면 생략하고 distanceM을 쓴다(이동 시간을 지어내지 않는다) */
+  travel?: { mode: TravelMode; seconds: number };
+  /** 기준점에서의 직선거리(m) */
+  distanceM?: number;
+  /** 이름 아래 한 줄(예: 행사가 열리는 장소) */
+  subtitle?: string;
   status: { tone: StatusTone; label: string };
   price: Price;
   /** 머무는 시간(초). 모르면 생략 */
@@ -69,56 +82,79 @@ export function AddToggle({
   );
 }
 
+const reach = (p: PlaceView): string | null =>
+  p.travel
+    ? formatTravel(p.travel.mode, p.travel.seconds)
+    : p.distanceM !== undefined
+      ? formatDistance(p.distanceM)
+      : null;
+
 const meta = (p: PlaceView) =>
-  [
-    formatTravel(p.travel.mode, p.travel.seconds),
-    formatPrice(p.price),
-    p.staySeconds ? formatDuration(p.staySeconds) : null,
-  ]
-    .filter(Boolean)
-    .join(' · ');
+  [reach(p), formatPrice(p.price), p.staySeconds ? formatDuration(p.staySeconds) : null].filter(Boolean).join(' · ');
+
+/** 이름 글자. onOpen이 있으면 카드·행 전체를 누를 수 있는 버튼이 된다(가상 요소로 영역을 넓힌다) */
+function OpenName({ name, onOpen }: { name: string; onOpen?: () => void }) {
+  if (!onOpen) return <>{name}</>;
+  return (
+    <button type="button" className="now-stretch" onClick={onOpen}>
+      {name}
+    </button>
+  );
+}
 
 /** 가로 스크롤용 카드(홈 '지금 갈 수 있어요') */
-export function PlaceCard({ place, headingLevel = 3 }: { place: PlaceView; headingLevel?: 2 | 3 }) {
+export function PlaceCard({
+  place,
+  headingLevel = 3,
+  onOpen,
+}: {
+  place: PlaceView;
+  headingLevel?: 2 | 3;
+  onOpen?: () => void;
+}) {
   const H = headingLevel === 2 ? 'h2' : 'h3';
   return (
-    <article className="now-pcard">
+    <article className={cx('now-pcard', onOpen && 'now-pcard--open')}>
       <div className="now-pcard__thumb" style={{ background: `var(--now-tile-${place.category})` }}>
         <span className="now-pcard__kind">{place.kindLabel ?? CATEGORY_LABEL[place.category]}</span>
         <CategoryArt category={place.category} size={76} />
       </div>
       <div className="now-pcard__body">
-        <H className="now-pcard__name">{place.name}</H>
-        <span className="now-meta">
-          {formatTravel(place.travel.mode, place.travel.seconds)} · {formatPrice(place.price)}
-        </span>
+        <H className="now-pcard__name">
+          <OpenName name={place.name} onOpen={onOpen} />
+        </H>
+        {place.subtitle && <span className="now-pcard__sub">{place.subtitle}</span>}
+        <span className="now-meta">{[reach(place), formatPrice(place.price)].filter(Boolean).join(' · ')}</span>
         <StatusLine tone={place.status.tone}>{place.status.label}</StatusLine>
       </div>
     </article>
   );
 }
 
-/** 목록 행(탐색 시트) */
+/** 목록 행(탐색 시트). added를 주면 오른쪽에 담기 버튼, onOpen을 주면 행 전체가 상세 열기 버튼 */
 export function PlaceRow({
   place,
   added,
   onToggle,
+  onOpen,
   headingLevel = 3,
 }: {
   place: PlaceView;
-  added: boolean;
+  added?: boolean;
   onToggle?: () => void;
+  onOpen?: () => void;
   headingLevel?: 2 | 3;
 }) {
   const H = headingLevel === 2 ? 'h2' : 'h3';
   return (
-    <article className="now-prow">
+    <article className={cx('now-prow', onOpen && 'now-prow--open')}>
       <CategoryTile category={place.category} size={72} artSize={56} />
       <div className="now-prow__info">
         <H className="now-prow__name">
-          {place.name}
+          <OpenName name={place.name} onOpen={onOpen} />
           <small>{place.kindLabel ?? CATEGORY_LABEL[place.category]}</small>
         </H>
+        {place.subtitle && <span className="now-prow__sub">{place.subtitle}</span>}
         <StatusLine tone={place.status.tone}>{place.status.label}</StatusLine>
         <span className="now-meta">{meta(place)}</span>
         {place.notes?.map((n) => (
@@ -127,7 +163,12 @@ export function PlaceRow({
           </Notice>
         ))}
       </div>
-      <AddToggle added={added} placeName={place.name} onToggle={onToggle} />
+      {added !== undefined && <AddToggle added={added} placeName={place.name} onToggle={onToggle} />}
+      {onOpen && added === undefined && (
+        <span className="now-prow__chev" aria-hidden="true">
+          <Icon name="chevronRight" size={20} />
+        </span>
+      )}
     </article>
   );
 }
@@ -138,7 +179,7 @@ export function MapPin({
   selected,
   onSelect,
 }: {
-  place: Pick<PlaceView, 'name' | 'category' | 'travel' | 'status'>;
+  place: Pick<PlaceView, 'name' | 'category' | 'status'> & { travel: NonNullable<PlaceView['travel']> };
   selected?: boolean;
   onSelect?: () => void;
 }) {

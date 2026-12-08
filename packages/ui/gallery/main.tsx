@@ -205,9 +205,10 @@ function Explore() {
           <span className="g-map__me" style={{ left: '44%', top: '60%' }} aria-hidden="true" />
           {places.map((p) => {
             const [x, y] = PIN_POS[p.id] ?? [50, 50];
+            if (!p.travel) return null;
             return (
               <span key={p.id} className="g-map__pin" style={{ left: `${x}%`, top: `${y}%` }}>
-                <MapPin place={p} selected={sel === p.id} onSelect={() => setSel(p.id)} />
+                <MapPin place={{ ...p, travel: p.travel }} selected={sel === p.id} onSelect={() => setSel(p.id)} />
               </span>
             );
           })}

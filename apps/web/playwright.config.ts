@@ -25,6 +25,9 @@ export default defineConfig({
     command: `pnpm build && pnpm preview --port ${PORT} --strictPort`,
     url: `http://127.0.0.1:${PORT}`,
     reuseExistingServer: false,
+    // e2e 전용 가짜 연결 값. 이 주소로 가는 요청은 테스트가 가로채 테스트 fixture로 답한다(e2e/support.ts).
+    // 실제 키가 아니며, 실제 서버로는 요청이 나가지 않는다
+    env: { VITE_SUPABASE_URL: 'https://e2e.supabase.test', VITE_SUPABASE_PUBLISHABLE_KEY: 'e2e-test-only-key' },
     timeout: 120_000,
   },
 });
