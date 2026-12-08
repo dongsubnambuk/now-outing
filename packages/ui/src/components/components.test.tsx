@@ -202,6 +202,20 @@ describe('ParticipantList', () => {
     expect(within(list).getByRole('button', { name: '다시 보내기' })).toBeInTheDocument();
     expect(within(list).getByText('방장')).toBeInTheDocument();
   });
+
+  it('대기방: 들어온 사람과 본인 표시', () => {
+    render(
+      <ParticipantList
+        participants={[
+          { id: '1', name: '민지', host: true, me: true, state: 'joined' },
+          { id: '2', name: '민호', state: 'joined' },
+        ]}
+      />,
+    );
+    const items = screen.getAllByRole('listitem');
+    expect(items[0]).toHaveTextContent('민지나방장들어왔어요');
+    expect(items[1]).toHaveTextContent('민호들어왔어요');
+  });
 });
 
 describe('Schedule', () => {

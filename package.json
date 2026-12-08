@@ -19,6 +19,7 @@
     "db:reset": "supabase db reset --workdir .",
     "db:lint": "supabase db lint --workdir . --schema public,private --level warning --fail-on warning && supabase db advisors --workdir . --fail-on warn",
     "db:test": "pnpm --filter @now/db test:db && pnpm --filter @now/web test:int",
+    "e2e:local": "pnpm --filter @now/web e2e:local",
     "ingest:std": "node scripts/ingest/src/cli.ts",
     "ingest:stores": "node scripts/ingest/src/cli.ts stores",
     "probe:sbiz": "node --env-file-if-exists=.env.local scripts/ingest/src/probe-sbiz-api.ts",

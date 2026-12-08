@@ -87,6 +87,13 @@ jobs:
       - name: DB integration test
         run: pnpm db:test
 
+      # T08: 실제 로컬 스택에 붙는 브라우저 e2e(두 익명 사용자: 만들기 → 초대 → 참여 → 취소)
+      - name: Install Playwright Chromium
+        run: pnpm --filter @now/web exec playwright install --with-deps chromium
+
+      - name: E2E (로컬 Supabase)
+        run: pnpm e2e:local
+
       - name: Stop
         if: always()
         run: pnpm db:stop

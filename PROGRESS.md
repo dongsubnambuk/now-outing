@@ -20,7 +20,8 @@
 | 상시 장소 호스팅: API 반경 조회 + 캐시 (T06c) | 구현(로컬, 2026-12-07). Edge Function `places-nearby` → 격자 셀 → 상가 OpenAPI → DB 캐시(상한·LRU) → `search_places`. 가짜 API로 테스트, 실키 응답 구조 확인 완료. **Edge 런타임 로컬 기동 미실행, 호스팅 적용·배포는 사용자 승인 필요**(ADR-027) |
 | 축제·공연행사 API 일일 동기화 (T06d) | 구현(로컬, 2026-12-07). pg_cron(매일 03:17) → Edge Function `events-sync` → 표준데이터 API 전국 전체 → T06 정규화·수집 RPC. 가짜 API로 테스트. 실키 응답 구조·전국 전체 조회 확인 완료(저장 건수 파일과 같음). **Edge 런타임 로컬 기동 미실행, 호스팅 적용·배포·비밀 등록은 사용자 승인 필요**(ADR-028) |
 | 홈·발견·지역 선택 (T07) | 구현(2026-12-08). 목록 우선(지도 BLOCKED), 현재 위치·시군구 선택, 행사·가게 목록, 상세 시트, 빈·오류·오프라인·권한 거부 상태. 테스트 fixture로 e2e·렌더 QA 통과. **호스팅 화면 연결·웹 호스팅 미정**(ADR-029) |
-| T08 이후 | TODO |
+| 외출방 만들기·초대·참여 (T08) | 구현(2026-12-08). 조건 입력 → 외출방 → 초대 링크 → 참여 → 재입장·정원·만료·나가기·취소. 실제 로컬 스택에서 브라우저 4개로 확인. 실시간은 T09(지금은 15초 다시 읽기). **호스팅 마이그레이션 반영은 `pnpm deploy:hosted` 필요**(ADR-030) |
+| T09 이후 | TODO |
 | 실제 사용자 검증/공개 배포 | TODO |
 
 현재 작업: Phase 0. `START_HERE.md`의 프롬프트부터 실행. 실제 개발은 Claude Code 담당. 기존 PoC를 참고하되 production 구현으로 간주하지 않는다.
@@ -435,6 +436,33 @@
   - 웹 정적 호스팅 미정(사용자 결정). 정해져야 프런트도 호스팅에 바로 반영할 수 있다
   - 실제 기기 Safari·Chrome, 화면 읽기 프로그램
 - 다음 작업: 지도·호스팅 결정 반영, T08(외출 조건 입력)
+
+### 2026-12-08 / T08 세션 생성·초대
+- 범위: 로드맵 T08 "세션 생성/초대 | 토큰, 인원/멱등, 재입장, 만료, 보안 테스트". 실시간 구독·취향 입력은 T09
+- 변경 파일
+  - DB: `supabase/migrations/20261208000009_invite_preview.sql`(`preview_invite`, `list_my_sessions`), `packages/db/src/database.types.ts`(재생성), `packages/db/test/invite-preview.test.ts`
+  - 계약: `packages/contracts/src/session-api.ts`(`invitePreviewResponse`, `mySessionsResponse`) + 테스트 2
+  - 도메인: `packages/domain/src/outing.ts`(Asia/Seoul 시각 계산, 끝 시각 선택지, 입력 확인) + 테스트 14
+  - UI: `packages/ui` ParticipantList 'joined' 상태·'나' 배지, BottomBar note 알약 바탕, 배지 줄바꿈 방지
+  - 웹: `features/outing/*`(API·오류 매핑·멱등 키·쿼리·초대 메모리·홈 카드), `routes/outing.new.tsx`, `routes/outing.$id.tsx`, `routes/j.$token.tsx`(골격 → 실제 참여), `routes/index.tsx`(참여 중 외출방·외출 만들기 버튼), `styles/app.css`
+  - 테스트: `test/outing.test.ts`(11), `test-int/outing.int.test.ts`(5), `e2e/outing.spec.ts`(21), `e2e-local/outing.local.spec.ts`(3), `e2e/render-qa-t08.spec.ts`, `e2e/qa.ts`(T07 렌더 QA 공용 부분 분리), `test/fixtures/outing.ts`(테스트 전용)
+  - 실행: `playwright.local.config.ts`, 루트 `pnpm e2e:local`, CI db 작업에 로컬 스택 e2e 추가
+- 실행 결과(원격 컨테이너, 2026-12-08)
+  - `pnpm check`: lint·typecheck·단위 테스트(contracts 16, domain 26, providers 52, ui 59, web 47)·build 통과
+  - `pnpm db:lint`: 문제 없음, advisors 0
+  - `pnpm db:test`(로컬 Supabase): packages/db 113 + 웹 통합 9 통과
+  - `pnpm e2e`: 34 통과(가로채기, T07 13 + T08 21). 렌더 QA는 기본 건너뜀
+  - `pnpm e2e:local`: 3 통과. 실제 로컬 GoTrue·PostgREST에 브라우저 4개(방장·친구 2·늦은 사람)로 만들기 → 링크 → 참여 → 방장 화면 반영 → 재입장 → 정원 초과 안내 → 홈에서 재입장 → 나가기 → 방장 취소 → 링크 막힘, 혼자 시작, 남의 외출방 직접 열기 차단
+  - 렌더 QA 66캡처(17장면, 320/360/390/768/1440 × 라이트/다크): axe 0, 넘침 0, 키보드 순서 확인, Impeccable detect 0. `design/reviews/T08/`
+  - 번들(gzip): 진입 약 150KB(T07 대비 +3KB), 외출 화면 청크 각 약 3KB
+- 리뷰 중 고친 것: 하단 요약 글자 겹침, 320px 배지 깨짐, 끝내는 곳 표시 위치, 상태 화면 h1 누락
+- mock과 실API 구분: 화면 e2e·렌더 QA는 **테스트 fixture**다. 실제 DB 흐름은 로컬 스택 통합 테스트와 `e2e:local`로 확인했다. 호스팅 Supabase로는 실행하지 않았다
+- 미확인·차단
+  - 호스팅 반영: 마이그레이션 `20261208000009`가 호스팅에 아직 없다. 사용자 PC에서 `pnpm deploy:hosted` 필요
+  - 실시간 반영(T09), 실제 기기 공유 시트(`navigator.share`)·클립보드, 화면 읽기 프로그램
+  - 익명 로그인 Captcha: 호스팅 대시보드에서 아직 끔(2026-12-07 기록). 외출방 만들기는 DB가 사용자당 시간당 10개로 막지만, 익명 사용자를 새로 만드는 것 자체는 막지 않는다. 공개 전 Captcha(Turnstile 등) 켜기 결정 필요
+  - 지도 제공처·웹 정적 호스팅(사용자 결정, T07부터 유지)
+- 다음 작업: T09 실시간·취향 입력
 
 ## 작업 기록 템플릿
 

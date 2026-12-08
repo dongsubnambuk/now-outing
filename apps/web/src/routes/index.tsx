@@ -1,5 +1,6 @@
 // 홈(T07): 기준 위치 정하기 → 하고 싶은 것 → 가까운 축제·공연 → 가까운 곳 → 둘러보기.
-// 승인 디자인 C(라이트)/D(다크) 구조를 따른다. 외출 조건(끝나는 시각·인원) 히어로는 조건 입력 단계(T08)에서 넣는다(ADR-029).
+// 승인 디자인 C(라이트)/D(다크) 구조를 따른다. 외출 조건은 /outing/new에서 정한다(T08).
+// 참여 중인 외출방이 있으면 맨 위에 보여 다시 들어갈 수 있게 한다(list_my_sessions, ADR-030).
 // 레퍼런스: R-H3(검색 다음 카테고리), R-H4(지역 헤더), R2-W1(연회색 바탕 + 흰 카드), R2-W2(질문형 제목), R-M1·R-M2(위치 없음 상태).
 import { originToParams, type SearchOrigin } from '@now/domain';
 import {
@@ -30,6 +31,7 @@ import { originSearchSchema } from '../features/discovery/search.ts';
 import { CoverageNotice, PlaceSources } from '../features/discovery/sources.tsx';
 import { useOrigin } from '../features/discovery/useOrigin.ts';
 import { eventToView, placeToView, seoulMonthDay } from '../features/discovery/view.ts';
+import { ActiveOutings } from '../features/outing/ActiveOutings.tsx';
 
 export const Route = createFileRoute('/')({
   validateSearch: originSearchSchema,
@@ -56,6 +58,7 @@ function Home() {
     <>
       <TopBar trailing={<LocationButton label={resolved?.label ?? null} onClick={() => setSheet(true)} />} />
       <main className={resolved ? 'app-main app-main--bar' : 'app-main'}>
+        <ActiveOutings />
         {resolved ? (
           <Discover resolved={resolved} today={today} onOpen={setDetail} />
         ) : (
@@ -67,9 +70,16 @@ function Home() {
           <Link
             to="/explore"
             search={originToParams(resolved.origin)}
-            className="now-btn now-btn--primary now-btn--lg now-btn--block"
+            className="now-btn now-btn--secondary now-btn--lg"
           >
-            {resolved.label} 근처 둘러보기
+            둘러보기
+          </Link>
+          <Link
+            to="/outing/new"
+            search={originToParams(resolved.origin)}
+            className="now-btn now-btn--primary now-btn--lg"
+          >
+            외출 만들기
           </Link>
         </BottomBar>
       )}

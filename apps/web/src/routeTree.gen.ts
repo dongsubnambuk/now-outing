@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as JTokenRouteImport } from './routes/j.$token'
+import { Route as OutingIdRouteImport } from './routes/outing.$id'
+import { Route as OutingNewRouteImport } from './routes/outing.new'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +30,54 @@ const JTokenRoute = JTokenRouteImport.update({
   path: '/j/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OutingIdRoute = OutingIdRouteImport.update({
+  id: '/outing/$id',
+  path: '/outing/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OutingNewRoute = OutingNewRouteImport.update({
+  id: '/outing/new',
+  path: '/outing/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/explore': typeof ExploreRoute
   '/j/$token': typeof JTokenRoute
+  '/outing/$id': typeof OutingIdRoute
+  '/outing/new': typeof OutingNewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/explore': typeof ExploreRoute
   '/j/$token': typeof JTokenRoute
+  '/outing/$id': typeof OutingIdRoute
+  '/outing/new': typeof OutingNewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/explore': typeof ExploreRoute
   '/j/$token': typeof JTokenRoute
+  '/outing/$id': typeof OutingIdRoute
+  '/outing/new': typeof OutingNewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/explore' | '/j/$token'
+  fullPaths: '/' | '/explore' | '/j/$token' | '/outing/$id' | '/outing/new'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/explore' | '/j/$token'
-  id: '__root__' | '/' | '/explore' | '/j/$token'
+  to: '/' | '/explore' | '/j/$token' | '/outing/$id' | '/outing/new'
+  id:
+    '__root__' | '/' | '/explore' | '/j/$token' | '/outing/$id' | '/outing/new'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ExploreRoute: typeof ExploreRoute
   JTokenRoute: typeof JTokenRoute
+  OutingIdRoute: typeof OutingIdRoute
+  OutingNewRoute: typeof OutingNewRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +103,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/outing/$id': {
+      id: '/outing/$id'
+      path: '/outing/$id'
+      fullPath: '/outing/$id'
+      preLoaderRoute: typeof OutingIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/outing/new': {
+      id: '/outing/new'
+      path: '/outing/new'
+      fullPath: '/outing/new'
+      preLoaderRoute: typeof OutingNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +124,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ExploreRoute: ExploreRoute,
   JTokenRoute: JTokenRoute,
+  OutingIdRoute: OutingIdRoute,
+  OutingNewRoute: OutingNewRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

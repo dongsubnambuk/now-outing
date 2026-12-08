@@ -273,3 +273,119 @@ a.sec-more {
     transform: none;
   }
 }
+
+/* ── 외출 조건·참여 폼(T08) ── */
+.form-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--now-space-3);
+}
+.form-card > h2 {
+  font: var(--now-text-heading);
+  font-size: 1.0625rem;
+  font-weight: 800;
+}
+.form-card__row {
+  display: flex;
+  align-items: center;
+  gap: var(--now-space-3);
+}
+.form-card__row > span {
+  flex: none;
+  color: var(--now-color-text-secondary);
+  font: var(--now-text-label);
+}
+.form-card__hint {
+  color: var(--now-color-text-secondary);
+  font: var(--now-text-caption);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field__label {
+  color: var(--now-color-text-secondary);
+  font: var(--now-text-label);
+}
+.field__hint {
+  color: var(--now-color-text-secondary);
+  font: var(--now-text-caption);
+}
+.field__input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--now-space-4);
+  border: 1px solid var(--now-color-line-strong);
+  border-radius: var(--now-radius-control);
+  background: var(--now-color-surface-sunk);
+  color: var(--now-color-text);
+  /* 16px 미만이면 iOS가 확대한다 */
+  font: 400 1rem / 1.5 var(--now-font-sans);
+  transition: border-color var(--now-duration-color) ease;
+}
+.field__input::placeholder {
+  color: var(--now-color-text-tertiary);
+}
+.field__input:focus-visible {
+  border-color: var(--now-color-focus);
+  outline: 2px solid var(--now-color-focus);
+  outline-offset: 1px;
+}
+.field__input[aria-invalid='true'] {
+  border-color: var(--now-color-warn);
+}
+.form-issues {
+  display: flex;
+  flex-direction: column;
+  gap: var(--now-space-2);
+}
+
+/* ── 대기방 ── */
+.lobby-end {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--now-space-2);
+}
+
+/* ── 홈: 참여 중인 외출방 ── */
+.outing-rows {
+  margin: 0;
+  list-style: none;
+}
+.outing-rows li + li {
+  border-top: 1px solid var(--now-color-line);
+}
+.outing-row {
+  display: flex;
+  align-items: center;
+  gap: var(--now-space-3);
+  min-height: 64px;
+  color: var(--now-color-text);
+  text-decoration: none;
+}
+.outing-row__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.outing-row__body strong {
+  font: var(--now-text-heading);
+  font-size: 1rem;
+}
+.outing-row__body span {
+  color: var(--now-color-text-secondary);
+  font: var(--now-text-caption);
+}
+.outing-row > svg {
+  flex: none;
+  color: var(--now-color-text-tertiary);
+}
+.outing-row:focus-visible {
+  outline: 2px solid var(--now-color-focus);
+  outline-offset: 2px;
+  border-radius: var(--now-radius-md);
+}

@@ -1,17 +1,15 @@
 // T07 렌더 QA. 기본 e2e에서는 건너뛴다. NOW_RENDER_QA=1일 때만 돌고 design/reviews/T07에 캡처·보고서를 쓴다.
 // 화면 데이터는 테스트 fixture다(e2e/support.ts). 실데이터가 아니다.
 import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { type Browser, type BrowserContextOptions, expect, type Page, test } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 import { EMPTY_EVENTS, EMPTY_PLACES } from '../test/fixtures/discovery.ts';
-import { fixClock, type MockOptions, mockSupabase } from './support.ts';
+import { audit, open, type Theme } from './qa.ts';
+import { type MockOptions, mockSupabase } from './support.ts';
 
 const OUT = new URL('../../../design/reviews/T07/', import.meta.url);
-const AXE = createRequire(new URL('../../../packages/ui/package.json', import.meta.url)).resolve('axe-core/axe.min.js');
 
 test.skip(!process.env.NOW_RENDER_QA, 'NOW_RENDER_QA=1일 때만 실행');
 
-type Theme = 'light' | 'dark';
 interface Scene {
   name: string;
   url: string;
@@ -96,41 +94,6 @@ interface Row {
   overflowPx: number;
   axe: { id: string; impact: string | null; nodes: number; examples: string[] }[];
   file: string;
-}
-
-async function open(browser: Browser, theme: Theme, w: number, h: number) {
-  const opts: BrowserContextOptions = {
-    viewport: { width: w, height: h },
-    deviceScaleFactor: 2,
-    colorScheme: theme,
-    isMobile: w < 768,
-    hasTouch: w < 768,
-    locale: 'ko-KR',
-    timezoneId: 'Asia/Seoul',
-    reducedMotion: 'reduce',
-  };
-  const context = await browser.newContext(opts);
-  const page = await context.newPage();
-  page.on('pageerror', (e) => {
-    throw e;
-  });
-  await fixClock(page);
-  return { context, page };
-}
-
-async function audit(page: Page) {
-  await page.addScriptTag({ path: AXE });
-  return page.evaluate(async () => {
-    // biome-ignore lint/suspicious/noExplicitAny: 주입한 axe 전역
-    const r = await (window as any).axe.run(document, { resultTypes: ['violations'] });
-    type N = { target: string[]; any: { message: string }[] };
-    return (r.violations as { id: string; impact: string | null; nodes: N[] }[]).map((v) => ({
-      id: v.id,
-      impact: v.impact,
-      nodes: v.nodes.length,
-      examples: v.nodes.slice(0, 3).map((n) => `${n.target.join(' ')} — ${n.any[0]?.message ?? ''}`),
-    }));
-  });
 }
 
 for (const theme of ['light', 'dark'] as const) {

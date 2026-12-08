@@ -1,0 +1,30 @@
+BUTTON:뒤로
+BUTTON:기준 위치 바꾸기, 지금 서울 마포구
+BUTTON:14:00
+BUTTON:15:00
+BUTTON:16:00
+BUTTON:17:00
+BUTTON:18:00
+BUTTON:직접
+BUTTON:지금
+BUTTON:나중에
+BUTTON:혼자
+BUTTON:2명
+BUTTON:3명
+BUTTON:4명
+BUTTON:5명
+BUTTON:6명
+BUTTON:걸어서
+BUTTON:대중교통
+BUTTON:자동차
+BUTTON[radio]:출발한 곳으로 돌아와요
+  ↓ 선택: 아무 데서나 끝내요
+BUTTON:안 정함
+BUTTON:1만원
+BUTTON:2만원
+BUTTON:3만원
+BUTTON:5만원
+BUTTON:직접
+INPUT:예: 민지
+BUTTON:외출방 만들기
+Enter → /outing/5e55e55e-0000-4000-8000-000000000001
