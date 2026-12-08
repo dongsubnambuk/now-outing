@@ -9,7 +9,7 @@
 //       5) 첫 동기화 호출과 결과 확인  6) (.env.local에 VITE_SUPABASE_PUBLISHABLE_KEY가 있으면) places-nearby 익명 호출 확인
 // 비밀 값은 화면에 출력하지 않는다. 비밀을 담은 임시 파일은 OS 임시 폴더에 만들고 끝나면 지운다.
 // 실행할 때마다 EVENTS_SYNC_SECRET을 새로 만들어 함수 비밀과 Vault를 같이 바꾼다(둘이 어긋나지 않게).
-import { spawnSync } from 'node:child_process';
+import { type StdioOptions, spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -48,11 +48,11 @@ function supabase(
   console.log(`\n$ supabase ${(opt.shown ?? cmd).join(' ')}`);
   if (dryRun) return { status: 0, stdout: '' };
   const argv = ['exec', 'supabase', ...cmd].map((a) => (isWin && /\s/.test(a) ? `"${a}"` : a));
-  const r = spawnSync(isWin ? 'pnpm.cmd' : 'pnpm', argv, {
-    stdio: opt.capture ? ['inherit', 'pipe', 'inherit'] : 'inherit',
-    encoding: 'utf8',
-    shell: isWin,
-  });
+  const stdio: StdioOptions = opt.capture ? ['inherit', 'pipe', 'inherit'] : 'inherit';
+  // Windows는 셸로 한 줄 명령을 넘긴다(인자 배열 + shell:true는 Node DEP0190 경고). 인자는 위에서 따옴표 처리했다
+  const r = isWin
+    ? spawnSync(['pnpm.cmd', ...argv].join(' '), { stdio, encoding: 'utf8', shell: true })
+    : spawnSync('pnpm', argv, { stdio, encoding: 'utf8' });
   return { status: r.status ?? 1, stdout: r.stdout ?? '' };
 }
 

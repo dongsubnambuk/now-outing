@@ -398,6 +398,19 @@
 - 미확인: 호스팅 동기화 실행 기록(std-festival·std-event 저장 건수), places-nearby 응답
 - 다음 작업: 사용자 PC에서 `pnpm deploy:hosted --check` 재실행
 
+### 2026-12-08 / 호스팅 반영 3차 확인: 행사 동기화 성공
+- 결과(사용자 PC `pnpm deploy:hosted --check`)
+  - 첫 동기화 호출 성공, 2분 안에 실행 기록 완료
+  - std-festival: SUCCESS 저장 26
+  - std-event: SUCCESS 저장 151
+- 판단: 호스팅에서 pg_net → Edge Function `events-sync` → 표준데이터 API → 수집 RPC 경로가 실제로 동작한다(ADR-028 호스팅 반영 완료)
+  - 공연행사는 12-07 로컬 실측(152)보다 1건 적다. 기준일이 하루 지나 끝난 행사가 1건 생긴 것으로 추정한다(미확인)
+- 미확인
+  - places-nearby 호스팅 응답: `.env.local`에 `VITE_SUPABASE_PUBLISHABLE_KEY`가 없어 건너뛰었다. 함수 배포 자체는 1차 실행에서 성공
+  - 매일 03:17(Asia/Seoul) cron 자동 실행: 첫 예약 실행 뒤 `--check` 없이 실행 기록으로 확인 필요
+- 수정: Windows에서 인자 배열 + `shell:true`로 Node DEP0190 경고가 나와, 따옴표 처리한 한 줄 명령으로 넘긴다. 타입체크·Biome 통과, Linux에서 dry-run 확인. Windows 실행은 다음 사용자 실행에서 확인
+- 다음 작업: publishable 키를 `.env.local`에 넣고 `--check`로 places-nearby 확인, 이어서 T07(홈·발견·지역 선택)
+
 ## 작업 기록 템플릿
 
 - 날짜/작업 ID:
