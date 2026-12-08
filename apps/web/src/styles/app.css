@@ -1,9 +1,23 @@
-/* 앱 레이아웃 최소 규칙. 색·간격은 @now/ui 토큰만 쓴다 */
+/* 앱 레이아웃 규칙. 색·간격·글꼴은 @now/ui 토큰만 쓴다 */
 .app-main {
   display: flex;
   flex-direction: column;
   gap: var(--now-space-3);
   padding: 0 var(--now-gutter) var(--now-space-10);
+}
+
+/* 모바일 우선 한 단. 넓은 화면에서는 하단 바(BottomBar)·시트와 같은 폭으로 가운데에 둔다 */
+.app-main,
+.now-topbar {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--now-content-max);
+  margin-inline: auto;
+}
+
+/* 하단 고정 버튼(BottomBar, 버튼 56px + 위아래 여백)이 마지막 내용을 가리지 않게 */
+.app-main--bar {
+  padding-bottom: calc(96px + var(--now-space-6) + env(safe-area-inset-bottom));
 }
 
 .sr-only {
@@ -16,4 +30,246 @@
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* ── 홈: 위치 정하기 시작 카드 ── */
+.start {
+  display: flex;
+  flex-direction: column;
+  gap: var(--now-space-2);
+  padding: var(--now-space-6) var(--now-space-5) var(--now-space-5);
+}
+.start__art {
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: var(--now-space-2);
+}
+.start__art > * + * {
+  margin-left: -10px;
+}
+.start__title {
+  font: var(--now-text-title3);
+  letter-spacing: var(--now-tracking-heading);
+}
+.start__desc {
+  color: var(--now-color-text-secondary);
+  font: var(--now-text-body);
+}
+.start__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--now-space-2);
+  margin-top: var(--now-space-3);
+}
+
+/* ── 홈: 종류 바로가기 ── */
+.catlinks {
+  margin-top: var(--now-space-1);
+}
+
+/* ── 섹션 보조 ── */
+.sec {
+  display: flex;
+  flex-direction: column;
+  gap: var(--now-space-2);
+}
+.sec-cap {
+  margin: 0 4px;
+  /* 회색 바탕 위 13px 글자. tertiary는 4.18:1이라 secondary를 쓴다(axe, T07 리뷰) */
+  color: var(--now-color-text-secondary);
+  font: var(--now-text-caption);
+}
+a.sec-more {
+  color: var(--now-color-text-secondary);
+  text-decoration: none;
+}
+/* 목록은 흰 카드 안에 둔다(승인 방향 C: 연회색 바탕 + 흰 카드, R2-W1) */
+.rows {
+  display: flex;
+  flex-direction: column;
+  padding: var(--now-space-1) var(--now-space-4);
+  border-radius: var(--now-radius-card);
+  background: var(--now-color-surface);
+  box-shadow: var(--now-shadow-card);
+}
+.rows > .sec-cap {
+  margin: var(--now-space-3) 0 0;
+  color: var(--now-color-text-tertiary);
+}
+.rows > .now-notice,
+.rows > .now-source {
+  margin: var(--now-space-2) 0 var(--now-space-3);
+}
+
+/* ── 위치 시트 ── */
+.loc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--now-space-5);
+  margin-top: var(--now-space-3);
+}
+.loc__here {
+  display: flex;
+  flex-direction: column;
+  gap: var(--now-space-2);
+}
+.loc__why,
+.loc__basis,
+.loc__empty {
+  color: var(--now-color-text-tertiary);
+  font: var(--now-text-caption);
+}
+.loc__pick {
+  display: flex;
+  flex-direction: column;
+  gap: var(--now-space-2);
+  padding-top: var(--now-space-5);
+  border-top: 1px solid var(--now-color-line);
+}
+.loc__label {
+  font: var(--now-text-heading);
+}
+.loc__search {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--now-space-4);
+  border: 1px solid var(--now-color-line-strong);
+  border-radius: var(--now-radius-control);
+  background: var(--now-color-surface-sunk);
+  color: var(--now-color-text);
+  /* 16px 미만이면 iOS가 확대한다 */
+  font: 400 1rem / 1.5 var(--now-font-sans);
+  transition: border-color var(--now-duration-color) ease;
+}
+.loc__search::placeholder {
+  color: var(--now-color-text-tertiary);
+}
+.loc__search:focus-visible {
+  border-color: var(--now-color-focus);
+  outline: 2px solid var(--now-color-focus);
+  outline-offset: 1px;
+}
+.loc__results {
+  min-height: 120px;
+}
+.loc__empty {
+  padding: var(--now-space-4) 4px;
+}
+.loc__list,
+.loc__grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.loc__list {
+  display: flex;
+  flex-direction: column;
+}
+.loc__list .loc__area {
+  justify-content: flex-start;
+  border-radius: 0;
+  border-width: 0 0 1px;
+  background: none;
+}
+.loc__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.loc__area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--now-touch-min);
+  padding: 6px var(--now-space-2);
+  border: 1px solid var(--now-color-line);
+  border-radius: var(--now-radius-md);
+  background: var(--now-color-surface);
+  color: var(--now-color-text);
+  font: var(--now-text-label);
+  text-align: center;
+  word-break: keep-all;
+  cursor: pointer;
+  transition:
+    transform var(--now-duration-press) var(--now-ease-out),
+    background-color var(--now-duration-color) ease,
+    border-color var(--now-duration-color) ease;
+}
+.loc__list .loc__area {
+  min-height: 48px;
+  text-align: left;
+}
+.loc__area[aria-current='true'] {
+  border-color: var(--now-color-selected);
+  background: var(--now-color-selected);
+  color: var(--now-color-on-selected);
+}
+.loc__area:active {
+  transform: scale(0.97);
+}
+.loc__area:focus-visible {
+  outline: 2px solid var(--now-color-focus);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .loc__area:not([aria-current='true']):hover {
+    background: var(--now-color-surface-sunk);
+  }
+}
+
+/* ── 상세 시트 ── */
+.detail__eyebrow {
+  display: flex;
+  gap: 6px;
+}
+.detail__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 var(--now-space-4);
+}
+.detail__row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: var(--now-space-3);
+  padding: var(--now-space-3) 0;
+  border-bottom: 1px solid var(--now-color-line);
+}
+.detail__row:last-child {
+  border-bottom: 0;
+}
+.detail__row dt {
+  color: var(--now-color-text-tertiary);
+  font: var(--now-text-label);
+}
+.detail__row dd {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  font: var(--now-text-body);
+  overflow-wrap: anywhere;
+}
+.detail__list ~ * {
+  margin-top: var(--now-space-2);
+}
+.detail__sub {
+  color: var(--now-color-text-secondary);
+  font: var(--now-text-caption);
+}
+.detail__unknown {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--now-color-warn);
+  font: var(--now-text-label);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loc__area {
+    transition: none;
+  }
+  .loc__area:active {
+    transform: none;
+  }
 }

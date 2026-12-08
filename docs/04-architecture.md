@@ -41,7 +41,7 @@ now/
 └── reference/
 ```
 
-현재 구현(2026-12-07, T06): `apps/web`, `packages/contracts`, `packages/ui`, `packages/providers`, `packages/db`, `scripts/ingest`, `supabase/`, `experiments/*`. `packages/domain`은 T10에서 만든다. CI는 `.github/workflows/ci.yml`(ADR-023).
+현재 구현(2026-12-08, T07): `apps/web`, `packages/contracts`, `packages/domain`, `packages/ui`, `packages/providers`, `packages/db`, `scripts/ingest`, `supabase/`, `experiments/*`. `packages/domain`은 T07에서 시군구 목록·대표 좌표·기준 위치 해석으로 시작했다(순수 TS, 브라우저·서버 공용). planner·preference는 T10에서 더한다. CI는 `.github/workflows/ci.yml`(ADR-023).
 
 pnpm workspace. 공통 계약은 서버/클라이언트 공유 가능하되 DB service role·경로 인증키·원본 수집 코드는 분리. Edge runtime에서 Node 전용 API가 필요한 경우 별도 worker/CLI에 둔다. Start/Next 선택 시 apps/web 서버 라우트가 일부 API를 담당할 수 있지만 DB/RLS/순수 엔진·계약 경계는 유지. 같은 로직을 중복 구현하지 않는다.
 

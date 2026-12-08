@@ -27,7 +27,7 @@ test('모르는 경로는 앱의 404 화면을 보여 주고 처음으로 돌아
   await expect(page.getByText('페이지를 찾지 못했어요')).toBeVisible();
   await page.getByRole('link', { name: '처음으로' }).click();
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'NOW' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: '어디 근처에서 놀까요?' })).toBeVisible();
 });
 
 test('390px 폭에서 가로 넘침이 없다', async ({ page }) => {

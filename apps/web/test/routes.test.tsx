@@ -18,9 +18,47 @@ async function renderAt(path: string) {
 }
 
 describe('라우트', () => {
-  it('홈', async () => {
+  beforeEach(() => localStorage.clear());
+
+  it('홈: 위치가 없으면 기준 위치부터 묻는다', async () => {
     await renderAt('/');
-    expect(await screen.findByRole('heading', { level: 1, name: 'NOW' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: '어디 근처에서 놀까요?' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '현재 위치로 찾기' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '지역 직접 고르기' })).toBeInTheDocument();
+  });
+
+  it('홈: 마지막으로 고른 지역으로 연다(현재 위치는 기억하지 않는다)', async () => {
+    localStorage.setItem('now.lastArea', '11440');
+    const router = await renderAt('/');
+    expect(router.state.matches.at(-1)?.search).toEqual({ at: '11440' });
+    expect(await screen.findByRole('heading', { level: 1, name: /뭐 하고 싶어요/ })).toBeInTheDocument();
+    expect(screen.getAllByText(/서울 마포구/).length).toBeGreaterThan(0);
+  });
+
+  it('홈: 연결 설정이 없으면 다시 시도 없이 오류를 알린다', async () => {
+    await renderAt('/?at=11440');
+    expect((await screen.findAllByText('서비스 연결 설정이 없어요')).length).toBeGreaterThan(0);
+    expect(screen.queryByRole('button', { name: '다시 시도' })).toBeNull();
+  });
+
+  it('탐색: 잘못된 분류·반경은 버리고 연다', async () => {
+    const router = await renderAt('/explore?at=11440&cat=nope&r=750');
+    expect(router.state.matches.at(-1)?.search).toEqual({ at: '11440' });
+    expect(await screen.findByRole('heading', { level: 1, name: /서울 마포구 근처/ })).toBeInTheDocument();
+  });
+
+  it('탐색: 위치가 없으면 위치를 고르게 한다', async () => {
+    await renderAt('/explore');
+    expect(await screen.findByText('기준 위치가 없어요')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '위치 정하기' })).toBeInTheDocument();
+  });
+
+  it('공유 주소는 값을 JSON으로 감싸지 않는다', async () => {
+    const router = await renderAt('/explore?at=11440&cat=cafe&r=2000');
+    expect(router.state.matches.at(-1)?.search).toEqual({ at: '11440', cat: 'cafe', r: 2000 });
+    expect(router.state.location.href).toBe('/explore?at=11440&cat=cafe&r=2000');
+    const near = router.buildLocation({ to: '/', search: { near: '37.557,126.923' } });
+    expect(near.href).toBe('/?near=37.557%2C126.923');
   });
 
   it('초대 deep link는 토큰을 화면에 출력하지 않는다', async () => {
