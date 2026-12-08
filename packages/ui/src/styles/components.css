@@ -529,6 +529,20 @@
   outline-offset: -2px;
 }
 
+/* 4열 카테고리(T07 홈). 글자는 3자 이내로 쓴다 */
+.now-catgrid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.now-catgrid--4 .now-catbtn {
+  padding: 10px 2px var(--now-space-2);
+  font: var(--now-text-label);
+  font-weight: 700;
+}
+a.now-catbtn {
+  color: inherit;
+  text-decoration: none;
+}
+
 /* ── Place ── */
 .now-meta {
   font: var(--now-text-label);
@@ -1252,5 +1266,87 @@
   }
   .now-choice:hover:not([aria-checked='true']):not(:disabled) {
     border-color: var(--now-color-line-strong);
+  }
+}
+
+/* ── 누를 수 있는 카드·행(T07). 이름 버튼의 가상 요소가 카드 전체를 덮는다 ── */
+.now-pcard--open,
+.now-prow--open {
+  position: relative;
+}
+.now-stretch {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+.now-stretch::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.now-stretch:focus-visible {
+  outline: none;
+}
+.now-stretch:focus-visible::after {
+  outline: 3px solid var(--now-color-focus);
+  outline-offset: -3px;
+}
+.now-pcard--open .now-stretch::after {
+  border-radius: var(--now-radius-tile);
+}
+.now-pcard--open {
+  transition: transform var(--now-duration-press) var(--now-ease-out);
+}
+.now-pcard--open:active {
+  transform: scale(0.98);
+}
+.now-prow--open {
+  margin-inline: calc(-1 * var(--now-space-2));
+  padding-inline: var(--now-space-2);
+  border-radius: var(--now-radius-md);
+  transition: background-color var(--now-duration-color) ease;
+}
+.now-prow--open .now-stretch::after {
+  border-radius: var(--now-radius-md);
+}
+.now-prow--open:active {
+  background: var(--now-color-surface-sunk);
+}
+@media (hover: hover) and (pointer: fine) {
+  .now-prow--open:hover {
+    background: var(--now-color-surface-sunk);
+  }
+}
+.now-prow--open .now-add {
+  position: relative;
+  z-index: 1;
+}
+.now-prow__chev {
+  flex: none;
+  align-self: center;
+  color: var(--now-color-text-tertiary);
+}
+.now-prow__sub,
+.now-pcard__sub {
+  font: var(--now-text-label);
+  font-weight: 400;
+  color: var(--now-color-text-secondary);
+  overflow-wrap: anywhere;
+}
+.now-pcard__sub {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .now-pcard--open:active {
+    transform: none;
   }
 }

@@ -132,6 +132,26 @@ describe('StatusLine / PlaceRow', () => {
     expect(screen.getByRole('button', { name: '레트로 오락실 코스에 담기' })).toHaveAttribute('aria-pressed', 'true');
   });
 
+  it('경로가 없으면 직선거리를 쓰고, onOpen이면 이름이 행 전체 버튼이 된다(T07)', async () => {
+    const onOpen = vi.fn();
+    const cafe: PlaceView = {
+      id: 'c',
+      name: '골목 카페',
+      category: 'cafe',
+      distanceM: 1249,
+      status: { tone: 'unknown', label: '영업시간 미확인' },
+      price: { kind: 'unknown' },
+    };
+    const { container } = render(<PlaceRow place={cafe} onOpen={onOpen} />);
+    expect(screen.getByText(/직선 1\.2km/)).toBeInTheDocument();
+    expect(screen.queryByText(/도보/)).toBeNull();
+    expect(screen.queryByRole('button', { name: /코스에 담기/ })).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: '골목 카페' }));
+    expect(onOpen).toHaveBeenCalledOnce();
+    const r = await axe.run(container);
+    expect(r.violations).toEqual([]);
+  });
+
   it('unknown 외 상태는 점 표시를 쓴다', () => {
     const { container } = render(<StatusLine tone="ok">영업 중 · 20:00 종료</StatusLine>);
     expect(container.querySelector('.now-status__dot')).not.toBeNull();

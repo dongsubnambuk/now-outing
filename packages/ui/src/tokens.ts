@@ -53,6 +53,11 @@ export const themes = {
     'tile-play': '#DFF3F6',
     'tile-event': '#FFF0D2',
     'tile-karaoke': '#ECEFF3',
+    'tile-food': '#FFE8DE',
+    'tile-dessert': '#FCE7EF',
+    'tile-pub': '#E7EDF7',
+    'tile-sports': '#E2F3EF',
+    'tile-show': '#EEE8FB',
     'tile-all': '#F2F4F6',
     // 참여자 아바타(흰 글자 4.5:1 이상)
     'avatar-1': '#D23C14',
@@ -107,6 +112,11 @@ export const themes = {
     'tile-play': '#172A2E',
     'tile-event': '#2E2716',
     'tile-karaoke': '#23262C',
+    'tile-food': '#2F1E18',
+    'tile-dessert': '#2D1B24',
+    'tile-pub': '#1B212C',
+    'tile-sports': '#162826',
+    'tile-show': '#221D30',
     'tile-all': '#202228',
     // 참여자 아바타(흰 글자 4.5:1 이상)
     'avatar-1': '#D23C14',

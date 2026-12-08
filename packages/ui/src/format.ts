@@ -16,13 +16,20 @@ export function formatKRW(amount: number): string {
   return `${krw.format(amount)}원`;
 }
 
-export type Price = { kind: 'free' } | { kind: 'perPerson'; krw: number; approx?: boolean } | { kind: 'unknown' };
+export type Price =
+  | { kind: 'free' }
+  | { kind: 'perPerson'; krw: number; approx?: boolean }
+  /** 유료라는 것만 확인됨(금액은 원문 문장뿐이거나 없음) */
+  | { kind: 'paid' }
+  | { kind: 'unknown' };
 
 /** 가격 미확인을 숨기지 않는다. */
 export function formatPrice(price: Price): string {
   switch (price.kind) {
     case 'free':
       return '무료';
+    case 'paid':
+      return '유료 · 금액 확인 필요';
     case 'unknown':
       return '가격 미확인';
     case 'perPerson':
@@ -62,4 +69,15 @@ export function formatTravel(mode: TravelMode, seconds: number): string {
 /** 지도 핀처럼 공간이 좁을 때: 360 → "6분" */
 export function formatMinutes(seconds: number): string {
   return `${Math.round(seconds / 60)}분`;
+}
+
+/**
+ * 직선거리(m) → "직선 350m" / "직선 1.2km". 길 따라 걷는 거리·이동 시간이 아니다(경로 미확인).
+ * 1km 미만은 10m 단위, 10km 미만은 0.1km, 그 이상은 1km 단위.
+ */
+export function formatDistance(meters: number): string {
+  if (!Number.isFinite(meters) || meters < 0) throw new RangeError(`잘못된 거리: ${meters}`);
+  if (meters < 995) return `직선 ${Math.max(10, Math.round(meters / 10) * 10)}m`;
+  if (meters < 9950) return `직선 ${(Math.round(meters / 100) / 10).toFixed(1)}km`;
+  return `직선 ${Math.round(meters / 1000)}km`;
 }
