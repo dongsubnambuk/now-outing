@@ -385,6 +385,19 @@
 - 미확인: 호스팅에서의 실패 원인, 첫 동기화 결과, places-nearby 응답
 - 다음 작업: 사용자 PC에서 `pnpm deploy:hosted --check` 실행 결과 확인
 
+### 2026-12-07 / 호스팅 반영 2차 확인(`--check`, 사용자 PC)
+- 결과: 호출은 성공했다(`requested: true`, 05:56:35 UTC). 진단 값도 모두 정상이다
+  - last_migration 20261207000008, fn_exists true, fn_owner postgres, extensions pg_cron·pg_net
+  - vault_rows 2, vault_readable 2, url_ok true, secret_len 64, cron_jobs 1
+- 원인: 스크립트의 출력 해석 오류였다. CLI 3.4.0 `db query --output-format json`은 대상마다 형태가 다르다
+  - 로컬 스택: `{boundary, rows:[…], warning}`
+  - 호스팅(`--remote`): 행 배열 `[…]`
+  - 스크립트가 첫 `{`부터 읽어 배열 안 객체 하나만 잘라 해석에 실패했다. 1차 실행도 같은 이유로 멈춘 것으로 본다(호출 자체는 됐을 가능성이 높다)
+- 수정: 배열·객체·오류 세 형태를 모두 읽는다. 객체에 rows가 없으면 해석 실패로 본다
+- 확인(실제 실행): 호스팅 출력 원문·로컬 출력·오류·빈 배열·잘못된 출력 5가지로 해석 함수 실행, 로컬 스택 `--check` 재실행, 타입체크·Biome 통과
+- 미확인: 호스팅 동기화 실행 기록(std-festival·std-event 저장 건수), places-nearby 응답
+- 다음 작업: 사용자 PC에서 `pnpm deploy:hosted --check` 재실행
+
 ## 작업 기록 템플릿
 
 - 날짜/작업 ID:
