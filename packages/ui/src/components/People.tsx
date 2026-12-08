@@ -2,9 +2,10 @@ import type { ReactNode } from 'react';
 import { cx } from '../cx.ts';
 import { Icon } from './Icon.tsx';
 
-export type ParticipantState = 'done' | 'choosing' | 'invited';
+export type ParticipantState = 'joined' | 'done' | 'choosing' | 'invited';
 
 export const PARTICIPANT_STATE_LABEL: Record<ParticipantState, string> = {
+  joined: '들어왔어요',
   done: '선택 완료',
   choosing: '고르는 중',
   invited: '아직 안 열어봄',
@@ -45,6 +46,8 @@ export interface ParticipantView {
   id: string;
   name: string;
   host?: boolean;
+  /** 지금 보고 있는 사람 본인 */
+  me?: boolean;
   state: ParticipantState;
 }
 
@@ -67,6 +70,7 @@ export function ParticipantList({
             <Avatar name={p.name} state={p.state} />
             <span className="now-people__name">
               {p.name}
+              {p.me && <small>나</small>}
               {p.host && <small>방장</small>}
             </span>
             {action ?? (

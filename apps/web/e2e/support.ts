@@ -4,6 +4,7 @@
 import type { ActivitySearchResponse, PlacesNearbyResponse } from '@now/contracts';
 import type { Page, Route } from '@playwright/test';
 import { EVENTS_FIXTURE, PLACES_FIXTURE } from '../test/fixtures/discovery.ts';
+import { INVITE, SID } from '../test/fixtures/outing.ts';
 
 export const SUPABASE = 'https://e2e.supabase.test';
 
@@ -14,10 +15,17 @@ export interface MockOptions {
   places?:
     | Reply<PlacesNearbyResponse>
     | ((body: { radiusM: number; categories?: string[] }) => Reply<PlacesNearbyResponse>);
+  /**
+   * 외출방 RPC(T08) 응답. 이름 → 응답. 함수면 요청 본문을 받아 응답을 고른다.
+   * 기본값: list_my_sessions는 빈 목록, create_session·create_invite는 fixture, 나머지는 404(가로채지 않음)
+   */
+  rpc?: Record<string, Reply<unknown> | ((body: Record<string, unknown>) => Reply<unknown>)>;
 }
 
 export interface MockLog {
   rpc: Record<string, unknown>[];
+  /** 외출방 RPC 호출 기록(이름, 본문) */
+  calls: { name: string; body: Record<string, unknown> }[];
   places: { radiusM: number; categories?: string[]; latitude: number; longitude: number }[];
   signups: number;
 }
@@ -42,7 +50,12 @@ async function reply(route: Route, r: Reply<unknown>) {
 }
 
 export async function mockSupabase(page: Page, opt: MockOptions = {}): Promise<MockLog> {
-  const log: MockLog = { rpc: [], places: [], signups: 0 };
+  const log: MockLog = { rpc: [], calls: [], places: [], signups: 0 };
+  const rpcDefaults: NonNullable<MockOptions['rpc']> = {
+    list_my_sessions: { items: [] },
+    create_session: { sessionId: SID, version: 0 },
+    create_invite: INVITE,
+  };
   await page.route(`${SUPABASE}/**`, async (route) => {
     const req = route.request();
     if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors });
@@ -72,6 +85,15 @@ export async function mockSupabase(page: Page, opt: MockOptions = {}): Promise<M
       log.rpc.push(req.postDataJSON() as Record<string, unknown>);
       return reply(route, opt.events ?? EVENTS_FIXTURE);
     }
+    const rpcName = path.startsWith('/rest/v1/rpc/') ? path.slice('/rest/v1/rpc/'.length) : null;
+    if (rpcName) {
+      const handler = opt.rpc?.[rpcName] ?? rpcDefaults[rpcName];
+      if (handler !== undefined) {
+        const body = (req.postDataJSON() ?? {}) as Record<string, unknown>;
+        log.calls.push({ name: rpcName, body });
+        return reply(route, typeof handler === 'function' ? handler(body) : handler);
+      }
+    }
     if (path === '/functions/v1/places-nearby') {
       const body = req.postDataJSON() as MockLog['places'][number];
       log.places.push(body);
@@ -92,4 +114,9 @@ export async function mockSupabase(page: Page, opt: MockOptions = {}): Promise<M
 /** 화면 캡처·날짜 문구를 고정한다(2026-12-08 12:00 KST) */
 export async function fixClock(page: Page) {
   await page.clock.setFixedTime(new Date('2026-12-08T03:00:00Z'));
+}
+
+/** DB 함수 실패 응답(PostgREST: SQLSTATE PTnnn → HTTP nnn, message = 오류 코드) */
+export function dbError(code: string, status: number) {
+  return { status, body: { code: `PT${status}`, message: code, details: null, hint: null } };
 }

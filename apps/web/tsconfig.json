@@ -10,9 +10,11 @@
     "test",
     "test-int",
     "e2e",
+    "e2e-local",
     "vite.config.ts",
     "vitest.config.ts",
     "vitest.int.config.ts",
-    "playwright.config.ts"
+    "playwright.config.ts",
+    "playwright.local.config.ts"
   ]
 }

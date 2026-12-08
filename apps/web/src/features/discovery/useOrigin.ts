@@ -4,7 +4,7 @@ import { useNavigate } from '@tanstack/react-router';
 import { useCallback, useMemo } from 'react';
 import { writeLastArea } from './location.ts';
 
-export function useOrigin(search: { at?: string; near?: string }, to: '/' | '/explore') {
+export function useOrigin(search: { at?: string; near?: string }, to: '/' | '/explore' | '/outing/new') {
   const navigate = useNavigate();
   const { at, near } = search;
   const origin = useMemo(() => parseOrigin({ at, near }), [at, near]);

@@ -409,6 +409,9 @@ isOneToOne: false
 "leave_session":
 { Args: { "p_expected_version": number,"p_session_id": string }; Returns: Json
                            },
+"list_my_sessions":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "place_cache_claim":
 { Args: { "p_cell_ids": (string)[],"p_fetch_enabled": boolean,"p_lease_sec": number,"p_ttl_days": number,"p_user_hourly_cap": number,"p_user_id": string }; Returns: Json
                            },
@@ -420,6 +423,9 @@ isOneToOne: false
                            },
 "place_cache_store":
 { Args: { "p_api_calls": number,"p_cell_id": string,"p_data_as_of": string,"p_places": Json }; Returns: Json
+                           },
+"preview_invite":
+{ Args: { "p_token": string }; Returns: Json
                            },
 "search_activities":
 { Args: { "p_categories"?: (string)[],"p_from": string,"p_lat": number,"p_limit"?: number,"p_lng": number,"p_radius_m": number,"p_to": string }; Returns: Json

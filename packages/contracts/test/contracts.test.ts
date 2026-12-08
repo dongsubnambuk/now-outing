@@ -5,9 +5,11 @@ import {
   decideEvent,
   ERROR_STATUS,
   errorCodeFromRpc,
+  invitePreviewResponse,
   isRetryable,
   krw,
   latLng,
+  mySessionsResponse,
   realtimeEventSchema,
   sessionSnapshot,
   sessionState,
@@ -150,5 +152,40 @@ describe('세션 RPC 계약', () => {
     expect(sessionSnapshot.safeParse(snap).success).toBe(true);
     const leaked = { ...snap, members: [{ ...snap.members[0], userId: EID }] };
     expect(sessionSnapshot.safeParse(leaked).success).toBe(false);
+  });
+
+  it('초대 미리보기: 상태별 필드만 받고 위치·참여자 목록은 거부한다', () => {
+    const open = {
+      status: 'OPEN',
+      ownerNickname: '방장',
+      startsAt: '2026-12-07T01:00:00.000Z',
+      endsAt: '2026-12-07T04:00:00.000Z',
+      memberCount: 2,
+      maxMembers: 4,
+      inviteExpiresAt: '2026-12-07T03:00:00.000Z',
+    };
+    expect(invitePreviewResponse.safeParse(open).success).toBe(true);
+    expect(invitePreviewResponse.safeParse({ status: 'MEMBER', sessionId: SID }).success).toBe(true);
+    expect(invitePreviewResponse.safeParse({ status: 'EXPIRED' }).success).toBe(true);
+    expect(invitePreviewResponse.safeParse({ ...open, origin: { latitude: 35.5, longitude: 129.3 } }).success).toBe(
+      false,
+    );
+    expect(invitePreviewResponse.safeParse({ ...open, members: [] }).success).toBe(false);
+    // 만료 상태에 세션 ID를 실으면 거부(참여자가 아닌 사람에게 ID를 알리지 않는다)
+    expect(invitePreviewResponse.safeParse({ status: 'EXPIRED', sessionId: SID }).success).toBe(false);
+  });
+
+  it('내 외출방 목록은 10개까지', () => {
+    const item = {
+      sessionId: SID,
+      state: 'WAITING',
+      role: 'OWNER',
+      startsAt: '2026-12-07T01:00:00.000Z',
+      endsAt: '2026-12-07T04:00:00.000Z',
+      memberCount: 1,
+      maxMembers: 4,
+    };
+    expect(mySessionsResponse.safeParse({ items: [item] }).success).toBe(true);
+    expect(mySessionsResponse.safeParse({ items: Array(11).fill(item) }).success).toBe(false);
   });
 });

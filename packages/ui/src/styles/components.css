@@ -151,8 +151,16 @@
   padding: var(--now-space-3) var(--now-gutter) calc(var(--now-space-3) + env(safe-area-inset-bottom));
   background: linear-gradient(color-mix(in srgb, var(--now-color-bg) 0%, transparent), var(--now-color-bg) 30%);
 }
+/* 아래로 스크롤된 내용 위에 겹쳐도 읽히게 자체 바탕을 둔다(T08 리뷰) */
 .now-bottombar__note {
-  margin-bottom: var(--now-space-2);
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0 auto var(--now-space-2);
+  padding: 6px var(--now-space-3);
+  border-radius: var(--now-radius-pill);
+  background: var(--now-color-surface);
+  box-shadow: var(--now-shadow-card);
   text-align: center;
   font: var(--now-text-caption);
   color: var(--now-color-text-secondary);
@@ -717,6 +725,8 @@ a.now-catbtn {
   font-size: 1rem;
 }
 .now-people__name small {
+  display: inline-block;
+  white-space: nowrap;
   margin-left: 6px;
   padding: 2px 6px;
   border-radius: 6px;
@@ -730,6 +740,9 @@ a.now-catbtn {
   gap: 4px;
   font: var(--now-text-label);
   font-weight: 700;
+}
+.now-people__state--joined {
+  color: var(--now-color-text-secondary);
 }
 .now-people__state--done {
   color: var(--now-color-ok);

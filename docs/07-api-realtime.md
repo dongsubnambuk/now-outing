@@ -32,6 +32,8 @@
 
 현재 구현(T05, ADR-024): 세션 엔드포인트 일부는 Supabase PostgREST RPC(`/rest/v1/rpc/<함수>`)로 먼저 만들었다. `POST /sessions` → `create_session`, `GET /sessions/{id}` → `get_session_snapshot`, `POST /sessions/{id}/invites` → `create_invite`, `POST /invites/{token}/join` → `join_session`, `DELETE /sessions/{id}/members/me` → `leave_session`, `POST /sessions/{id}/cancel` → `cancel_session`. 응답 스키마는 `@now/contracts`의 `session-api.ts`. 오류는 HTTP 상태 + message 오류 코드이고 `{error:{...requestId}}` 봉투는 아직 없다(서버리스 API 계층에서 감싼다). 멱등 키는 HTTP 헤더가 아니라 `p_idempotency_key` 인자로 받는다.
 
+T08 추가(ADR-030): `GET /invites/{token}` → `preview_invite`(참여 전 링크 상태. MEMBER·OPEN·FULL·EXPIRED·CLOSED·STARTED. 위치·참여자 이름 목록은 주지 않고 OPEN일 때만 방장 이름·시간·인원), `GET /me/sessions` → `list_my_sessions`(참여 중인 진행 중 외출방 최대 10개, 재입장용). 둘 다 로그인 사용자(익명 포함)만 부를 수 있다. 실시간 구독은 아직 없고 대기방은 15초마다 스냅샷을 다시 읽는다(T09에서 Realtime으로 바꾼다).
+
 ## JSON 계약 예시 (가상)
 
 ```json
